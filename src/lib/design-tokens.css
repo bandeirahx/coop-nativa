@@ -93,13 +93,32 @@
 	--overlay-login: linear-gradient(rgba(40, 29, 30, 0.60), rgba(40, 29, 30, 0.60));
 
 	/* ------------------------------------------------------------------------
-	   TEXTURAS (background-image real — fotografias de agro, mantidas do redesign)
+	   FOTOGRAFIAS — todas as imagens existentes no projeto, organizadas por uso
 	   ------------------------------------------------------------------------ */
-	--tex-madeira: url('/images/textures/webp/madeira.webp');
-	--tex-graos: url('/images/textures/webp/graos.webp');
-	--tex-couro: url('/images/textures/webp/couro.webp');
-	--tex-folhas: url('/images/textures/webp/folhas.webp');
-	--tex-fruta: url('/images/textures/webp/fruta.webp');
-	--tex-terra: url('/images/textures/webp/terra.webp');
-	--tex-hero: url('/images/webp/hero.webp');
+	/* Herois (backgrounds grandes, modulos e landing) */
+	--img-hero-cooperados: url('/images/novas/heroes/cooperados.webp');
+	--img-hero-compras: url('/images/novas/heroes/compras.webp');
+	--img-hero-estoque: url('/images/novas/heroes/estoque.webp');
+	--img-hero-comercializacao: url('/images/novas/heroes/comercializacao.webp');
+	--img-hero-login: url('/images/novas/heroes/login.webp');
+	--img-hero-landing: url('/images/novas/heroes/landing.webp');
+	--img-hero-muda: url('/images/novas/heroes/muda.webp');
+
+	/* Cards (texturas menores para cards de destaque) */
+	--img-card-cooperados: url('/images/novas/cards/cooperados.webp');
+	--img-card-compras: url('/images/novas/cards/compras.webp');
+	--img-card-estoque: url('/images/novas/cards/estoque.webp');
+	--img-card-comercializacao: url('/images/novas/cards/comercializacao.webp');
+	--img-card-login: url('/images/novas/cards/login.webp');
+	--img-card-landing: url('/images/novas/cards/landing.webp');
+	--img-card-muda: url('/images/novas/cards/muda.webp');
+
+	/* Aliases de textura por modulo (reaproveitamento das mesmas fotos) */
+	--tex-madeira: var(--img-card-login);
+	--tex-graos: var(--img-card-compras);
+	--tex-couro: var(--img-card-estoque);
+	--tex-folhas: var(--img-card-comercializacao);
+	--tex-fruta: var(--img-card-landing);
+	--tex-terra: var(--img-card-cooperados);
+	--tex-hero: var(--img-hero-landing);
 }

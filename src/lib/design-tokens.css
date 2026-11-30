@@ -95,11 +95,11 @@
 	/* ------------------------------------------------------------------------
 	   TEXTURAS (background-image real — fotografias de agro, mantidas do redesign)
 	   ------------------------------------------------------------------------ */
-	--tex-madeira: url('/images/textures/madeira.webp');
-	--tex-graos: url('/images/textures/graos.webp');
-	--tex-couro: url('/images/textures/couro.webp');
-	--tex-folhas: url('/images/textures/folhas.webp');
-	--tex-fruta: url('/images/textures/fruta.webp');
-	--tex-terra: url('/images/textures/terra.webp');
+	--tex-madeira: url('/images/textures/webp/madeira.webp');
+	--tex-graos: url('/images/textures/webp/graos.webp');
+	--tex-couro: url('/images/textures/webp/couro.webp');
+	--tex-folhas: url('/images/textures/webp/folhas.webp');
+	--tex-fruta: url('/images/textures/webp/fruta.webp');
+	--tex-terra: url('/images/textures/webp/terra.webp');
 	--tex-hero: url('/images/webp/hero.webp');
 }

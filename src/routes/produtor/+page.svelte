@@ -14,7 +14,7 @@
 
 <svelte:head><title>Início · Nativa Coop</title></svelte:head>
 <section class="relative isolate mb-6 overflow-hidden rounded-[var(--radius-card)] p-6 text-branco">
-	<img src="/images/semente.jpg" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+	<img src="/images/webp/semente.webp" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
 	<div class="absolute inset-0 -z-10 bg-marrom-escuro/55"></div>
 	<p class="text-lg">Bom dia,</p>
 	<h1 class="!text-branco text-3xl font-extrabold">{$usuario?.nome.split(' ')[0]}!</h1>

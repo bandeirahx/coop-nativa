@@ -70,3 +70,20 @@ Fotos reaproveitadas quando necessário usam `background-position`, `background-
 > sem atribuição obrigatória, mas recomendada). Nenhuma imagem contém marcas,
 > pessoas identificáveis ou obras protegidas.
 
+### Fotos públicas adicionadas (Pexels License)
+
+| Arquivo | Uso | Autoria | Fonte |
+|---|---|---|---|
+| `produtor-campo.webp` | Hero do módulo Cooperados | Pexels (foto 28753124) | https://www.pexels.com/photo/28753124/ |
+| `graos-saco.webp` | Hero do módulo Compras (insumos) | Pexels (foto 9854639) | https://www.pexels.com/photo/9854639/ |
+| `armazem-graos.webp` | Hero do módulo Estoque | Pexels (foto 40958790) | https://www.pexels.com/photo/40958790/ |
+| `feira-verduras.webp` | Hero do módulo Comercialização | Pexels (foto 17160606) | https://www.pexels.com/photo/17160606/ |
+| `lavoura-entardecer.webp` | Hero da landing | Pexels (foto 33786603) | https://www.pexels.com/photo/33786603/ |
+| `galpao-sacos.webp` | Hero do login (foto escura) | Pexels (foto 12293641) | https://www.pexels.com/photo/12293641/ |
+| `maos-terra.webp` | Área do produtor / "como participar" | Pexels (foto 15182672) | https://www.pexels.com/photo/15182672/ |
+| `graos-feira.webp` | Galeria de texturas | Pexels (foto 17555574) | https://www.pexels.com/photo/17555574/ |
+| `caixotes-legumes.webp` | Galeria de texturas | Pexels (foto 12532621) | https://www.pexels.com/photo/12532621/ |
+| `graos-arroz.webp` | Galeria de texturas | Pexels (foto 164504) | https://www.pexels.com/photo/164504/ |
+| `peneira-sementes.webp` | Galeria de texturas | Pexels (foto 11722629) | https://www.pexels.com/photo/11722629/ |
+| `estufa-linhas.webp` | Imagem clara (fundo com texto escuro) | Pexels (foto 16678080) | https://www.pexels.com/photo/16678080/ |
+| `lavoura-aerea.webp` | Imagem clara (fundo com texto escuro) | Pexels (foto 32047262) | https://www.pexels.com/photo/32047262/ |

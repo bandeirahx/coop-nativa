@@ -80,7 +80,6 @@
 	titulo="Registrar distribuição"
 	subtitulo="Verifica cooperado, pedido autorizado e estoque antes de registrar (sem baixa de estoque)."
 	uc="RF10: Gerenciar Distribuição de Insumos · UC10.1"
-	textura="couro"
 >
 	{#snippet acoes()}{/snippet}
 </ModuloHero>
@@ -120,4 +119,3 @@
 		</Card>
 	{/if}
 {/if}
-

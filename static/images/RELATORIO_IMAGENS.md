@@ -90,25 +90,26 @@ Todas as fotografias existentes no projeto foram mapeadas e organizadas por uso 
 
 ---
 
-## 2. Imagens que precisam de reposição (RESOLVIDO — URLs prontas para download)
+## 2. Imagens que precisavam de reposição (CONCLUÍDO)
 
-As 10 imagens RAW abaixo de 800 px já têm substitutas identificadas no Pexels.
-As URLs diretas de download estão em `scripts/imagens-para-baixar.md`.
+As 10 imagens RAW abaixo de 800 px foram substituídas por fotos do Pexels com
+largura ≥ 2160 px, convertidas para WebP em `static/images/novas/heroes/` (1920px)
+e `static/images/novas/cards/` (800px).
 
-| # | Arquivo destino | Dimensões RAW atual | Status | Ação |
-|---|-----------------|---------------------|--------|------|
-| 1 | `penas.jpg` | 194 × 259 | URL pronta | Baixar via Pexels URL |
-| 2 | `folha-verde.jpg` | 365 × 547 | URL pronta | Baixar via Pexels URL |
-| 3 | `argila.jpg` | 525 × 350 | URL pronta | Baixar via Pexels URL |
-| 4 | `colmeia.jpg` | 515 × 388 | URL pronta | Baixar via Pexels URL |
-| 5 | `veias-folha.jpg` | 515 × 388 | URL pronta | Baixar via Pexels URL |
-| 6 | `folhagem.jpg` | 624 × 350 | URL pronta | Baixar via Pexels URL |
-| 7 | `pelagem.jpg` | 463 × 371 | URL pronta | Baixar via Pexels URL |
-| 8 | `areia.jpg` | 452 × 678 | URL pronta | Baixar via Pexels URL |
-| 9 | `aneis-arvore.jpg` | 547 × 365 | URL pronta | Baixar via Pexels URL |
-| 10 | `madeira-verde.jpg` | 678 × 452 | URL pronta | Baixar via Pexels URL |
+| # | Arquivo | Origem (Pexels) | WebP Hero | WebP Card |
+|---|---------|-----------------|-----------|-----------|
+| 1 | `penas.jpg` | raul-mex 36709960 | ✅ | ✅ |
+| 2 | `folha-verde.jpg` | lexie-blessing 18827180 | ✅ | ✅ |
+| 3 | `argila.jpg` | roy-photos 12103291 | ✅ | ✅ |
+| 4 | `colmeia.jpg` | hejpetrpepa 20012002 | ✅ | ✅ |
+| 5 | `veias-folha.jpg` | kaiya-inouye 33527424 | ✅ | ✅ |
+| 6 | `folhagem.jpg` | nikitapishchugin 31742956 | ✅ | ✅ |
+| 7 | `pelagem.jpg` | oficialwallace 29878485 | ✅ | ✅ |
+| 8 | `areia.jpg` | chabraoui-el-hachemi 39810673 | ✅ | ✅ |
+| 9 | `aneis-arvore.jpg` | wal_-172619 37308882 | ✅ | ✅ |
+| 10 | `madeira-verde.jpg` | jorgeural 5633679 | ✅ | ✅ |
 
-**Próximo passo:** Baixar as 10 imagens usando as URLs em `scripts/imagens-para-baixar.md`, salvar em `static/images/novas/raw/`, e rodar o script de conversão para WebP.
+**Scripts criados:** `scripts/converter-imagens.mjs` e `scripts/copiar-para-nomes-esperados.mjs`
 
 ---
 

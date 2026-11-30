@@ -35,6 +35,14 @@
 	--cor-fundo-principal: var(--cor-branco);
 	--cor-fundo-card: var(--cor-branco);
 
+	/* Aliases de compatibilidade (nomes antigos usados pelo layout.css) */
+	--cor-base-oliva: var(--cor-verde);
+	--cor-base-cafe: var(--cor-marrom);
+	--cor-base-marrom-profundo: var(--cor-marrom-escuro);
+	--cor-base-areia: var(--cor-branco);
+	--cor-texto-claro: var(--cor-branco);
+	--cor-borda-foco: var(--cor-verde);
+
 	/* ------------------------------------------------------------------------
 	   TIPOGRAFIA (Plus Jakarta Sans títulos / Inter corpo, via @fontsource)
 	   ------------------------------------------------------------------------ */
@@ -121,4 +129,29 @@
 	--tex-fruta: var(--img-card-landing);
 	--tex-terra: var(--img-card-cooperados);
 	--tex-hero: var(--img-hero-landing);
+
+	/* Raio do painel (usado por .painel, .estado-vazio, .card-foto) */
+	--raio-painel: 12px;
+
+	/* Sombra do modal */
+	--sombra-modal: 0 8px 32px rgb(40 29 30 / 0.18);
+
+	/* Tipografia - pesos e tracking */
+	--peso-titulo: 700;
+	--peso-titulo-forte: 800;
+	--tracking-titulo: -0.02em;
+
+	/* Transicoes */
+	--transicao: 200ms ease;
+	--transicao-rapida: 150ms ease;
+
+	/* Grao fotografico sutil (SVG embutido) */
+	--grao-opacidade: 0.05;
+	--grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+	/* Overlay de fundo (para .fundo-app e .sidebar) */
+	--overlay-fundo: linear-gradient(rgba(40, 29, 30, 0.65), rgba(40, 29, 30, 0.65));
+
+	/* Imagem de fundo default (fallback quando --mod-image nao e definido) */
+	--img-fundo: var(--img-hero-landing);
 }

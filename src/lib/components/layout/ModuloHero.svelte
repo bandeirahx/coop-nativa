@@ -22,7 +22,29 @@
 		metricas?: Snippet;
 	} = $props();
 
-	const classes = $derived(`hero-modulo ${modulo ? `mod-${modulo}` : ''} rounded-[var(--raio-painel)]`);
+	/* Imagem e overlay por módulo (URLs reais, nao referencias a variaveis CSS) */
+	const modImage = $derived({
+		cooperados: '/images/novas/heroes/cooperados.webp',
+		compras: '/images/novas/heroes/compras.webp',
+		estoque: '/images/novas/heroes/estoque.webp',
+		comercializacao: '/images/novas/heroes/comercializacao.webp'
+	}[modulo ?? ''] ?? '/images/novas/heroes/landing.webp');
+
+	const modOverlayA = $derived({
+		cooperados: 'color-mix(in srgb, #C4552A 75%, transparent)',
+		compras: 'color-mix(in srgb, #D9A020 72%, transparent)',
+		estoque: 'color-mix(in srgb, #7A2E2E 75%, transparent)',
+		comercializacao: 'color-mix(in srgb, #2E4A6B 75%, transparent)'
+	}[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-marrom-profundo) 70%, transparent)');
+
+	const modOverlayB = $derived({
+		cooperados: 'color-mix(in srgb, #C4552A 55%, transparent)',
+		compras: 'color-mix(in srgb, #D9A020 50%, transparent)',
+		estoque: 'color-mix(in srgb, #7A2E2E 55%, transparent)',
+		comercializacao: 'color-mix(in srgb, #2E4A6B 55%, transparent)'
+	}[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-cafe) 68%, transparent)');
+
+	const classes = $derived(`hero-modulo ${modulo ? `mod-${modulo}` : ''} rounded-[var(--raio-card)] textura-fundo`);
 
 	/* Métricas reais do módulo, exibidas quando a tela não fornece suas próprias. */
 	const total = $derived(
@@ -47,7 +69,7 @@
 
 <svelte:head><title>{titulo} · Nativa Coop</title></svelte:head>
 
-<section class={classes}>
+<section class={classes} style="--mod-image: {modImage}; --mod-overlay-a: {modOverlayA}; --mod-overlay-b: {modOverlayB};">
 	<div class="relative z-10 mx-auto flex max-w-6xl flex-col gap-3 px-6 py-4 sm:px-8">
 		<div>
 			{#if uc}<p class="mb-1 text-xs font-bold tracking-[0.18em] text-areia/85 uppercase">{uc}</p>{/if}

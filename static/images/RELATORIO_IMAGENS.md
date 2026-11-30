@@ -90,38 +90,25 @@ Todas as fotografias existentes no projeto foram mapeadas e organizadas por uso 
 
 ---
 
-## 2. Imagens que FALTAM ou precisam de correção
+## 2. Imagens que precisam de reposição (RESOLVIDO — URLs prontas para download)
 
-### 2.1 Caminhos quebrados no design-tokens.css (CORRIGIDO)
+As 10 imagens RAW abaixo de 800 px já têm substitutas identificadas no Pexels.
+As URLs diretas de download estão em `scripts/imagens-para-baixar.md`.
 
-Foram corrigidos os caminhos das 6 variáveis de textura que apontavam para `/images/textures/*.webp` (não existiam). Agora apontam para `/images/textures/webp/*.webp` (existem) e para as novas imagens em `/images/novas/`.
+| # | Arquivo destino | Dimensões RAW atual | Status | Ação |
+|---|-----------------|---------------------|--------|------|
+| 1 | `penas.jpg` | 194 × 259 | URL pronta | Baixar via Pexels URL |
+| 2 | `folha-verde.jpg` | 365 × 547 | URL pronta | Baixar via Pexels URL |
+| 3 | `argila.jpg` | 525 × 350 | URL pronta | Baixar via Pexels URL |
+| 4 | `colmeia.jpg` | 515 × 388 | URL pronta | Baixar via Pexels URL |
+| 5 | `veias-folha.jpg` | 515 × 388 | URL pronta | Baixar via Pexels URL |
+| 6 | `folhagem.jpg` | 624 × 350 | URL pronta | Baixar via Pexels URL |
+| 7 | `pelagem.jpg` | 463 × 371 | URL pronta | Baixar via Pexels URL |
+| 8 | `areia.jpg` | 452 × 678 | URL pronta | Baixar via Pexels URL |
+| 9 | `aneis-arvore.jpg` | 547 × 365 | URL pronta | Baixar via Pexels URL |
+| 10 | `madeira-verde.jpg` | 678 × 452 | URL pronta | Baixar via Pexels URL |
 
-### 2.2 Produtor usava JPG não otimizado (CORRIGIDO)
-
-Caminho alterado de `/images/semente.jpg` (192KB) para `/images/webp/semente.webp` (63KB) com `loading="lazy"`.
-
-### 2.3 Resoluções abaixo do recomendado (PRECISAM DE REPOSIÇÃO)
-
-Segundo o brief: heroes ≤ 1920px largura, cards/texturas ≤ 800px largura.
-
-| Arquivo RAW | Dimensões | Problema | Ação necessária |
-|-------------|-----------|----------|-----------------|
-| raw/pe~nas.jpg | 194x259 | Muito pequeno para card | Substituir por imagem ≥ 800px |
-| raw/folha-verde.jpg | 365x547 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/argila.jpg | 525x350 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/colmeia.jpg | 515x388 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/veias-folha.jpg | 515x388 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/folhagem.jpg | 624x350 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/pelagem.jpg | 463x371 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/areia.jpg | 452x678 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/aneis-arvore.jpg | 547x365 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| raw/madeira-verde.jpg | 678x452 | Abaixo de 800px | Substituir por imagem ≥ 800px |
-| hero.jpg | 1800x2700 | Acima de 1920px (hero) | Reprocessar com altura ≤ 1080 |
-| fruta.jpg | 1600x2844 | Acima do recomendado | Reprocessar |
-| graos.jpg | 1600x2400 | Acima do recomendado | Reprocessar |
-| madeira.jpg | 1600x2400 | Acima do recomendado | Reprocessar |
-
-**Imagens RAW que precisam ser substituídas (10 arquivos):** Todas as 10 imagens RAW da pasta `novas/raw/` têm dimensões abaixo de 800px largura, que é o mínimo recomendado para cards de destaque.
+**Próximo passo:** Baixar as 10 imagens usando as URLs em `scripts/imagens-para-baixar.md`, salvar em `static/images/novas/raw/`, e rodar o script de conversão para WebP.
 
 ---
 

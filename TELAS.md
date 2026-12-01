@@ -75,17 +75,17 @@ UC05.3: Editar Pedido de Insumo — rota /gestao/pedidos/13/editar
 
 RF06: Gerenciar Compras Coletivas
 UC06.1: Consolidar Solicitações — rota /gestao/consolidacao/nova
-    Consolidar solicitações: escolhe a campanha em consolidação e o sistema soma os pedidos por insumo.
+    Consolidar solicitações (Equipe Operacional ou Gestor): escolhe a campanha em consolidação e vê, por insumo, o código, a descrição, a unidade de medida e os pedidos com quantidade solicitada e saldo pendente; as quantidades vêm preenchidas e podem ser reduzidas ou esvaziadas. Se não houver pedidos ou saldo, mostra o aviso correspondente.
 UC06.2: Consultar Solicitações Consolidadas — rota /gestao/consolidacao
-    Consulta de consolidações: número, campanha, data, quantidade de insumos, valor estimado e situação, com link para ver cada consolidação.
+    Consulta de consolidações: filtros por campanha, situação (Aberta/Fechada) e período (de/até), botão "Limpar filtros", tabela com número, campanha, data, quantidade de insumos, valor estimado e situação, link "Ver" e contador de registros; sem resultados, mostra "Nenhuma consolidação encontrada para os filtros informados.".
 UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/3
-    Consolidação #3 (Pecuária leiteira – Ração): produtos somados com valor estimado e botões Atualizar quantidades e Gerar compra coletiva.
+    Consolidação #3 (Pecuária leiteira – Ração): produtos somados, com código, descrição, unidade e valor estimado, e botões Atualizar quantidades e Gerar compra coletiva (disponível à Equipe Operacional e ao Gestor).
 UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/3
-    Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro, total consolidado (30 sacos) e o Pedido #11 que compõe a quantidade.
+    Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro (código INS-005, unidade saco), total consolidado e os pedidos que compõem a quantidade.
 UC06.1.2: Identificar Lista de Pedidos — rota /gestao/consolidacao/3
     Identificação da lista de pedidos de cada produto na consolidação #3: cada pedido (cooperado e quantidade) que compõe o total consolidado.
 UC06.1.3: Atualizar Lista de Pedidos — rota /gestao/consolidacao/3
-    Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".
+    Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra, por insumo (código, descrição e unidade), cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".
 —: Compras coletivas — rota /gestao/compras
     Compras coletivas: número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva".
 —: Nova compra coletiva — rota /gestao/compras/nova

@@ -37,12 +37,12 @@ export const descricoes: Record<string, string> = {
 	'UC05.2|/produtor/pedidos': 'Meus pedidos (produtor, celular): pedidos do próprio produtor com campanha, data, valor e situação (aguardando pagamento, aprovado e pago, entregue).',
 	'UC05.3|/gestao/pedidos/13/editar': 'Edição do pedido #13 enquanto ainda pode ser alterado: campanha, cooperado e quantidades.',
 
-	'UC06.1|/gestao/consolidacao/nova': 'Consolidar solicitações: escolhe a campanha em consolidação e o sistema soma os pedidos por insumo.',
-	'UC06.2|/gestao/consolidacao': 'Consulta de consolidações: número, campanha, data, quantidade de insumos, valor estimado e situação, com link para ver cada consolidação.',
-	'UC06.3|/gestao/consolidacao/3': 'Consolidação #3 (Pecuária leiteira – Ração): produtos somados com valor estimado e botões Atualizar quantidades e Gerar compra coletiva.',
-	'UC06.1.1|/gestao/consolidacao/3': 'Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro, total consolidado (30 sacos) e o Pedido #11 que compõe a quantidade.',
+	'UC06.1|/gestao/consolidacao/nova': 'Consolidar solicitações (Equipe Operacional ou Gestor): escolhe a campanha em consolidação e vê, por insumo, o código, a descrição, a unidade de medida e os pedidos com quantidade solicitada e saldo pendente; as quantidades vêm preenchidas e podem ser reduzidas ou esvaziadas. Se não houver pedidos ou saldo, mostra o aviso correspondente.',
+	'UC06.2|/gestao/consolidacao': 'Consulta de consolidações: filtros por campanha, situação (Aberta/Fechada) e período (de/até), botão "Limpar filtros", tabela com número, campanha, data, quantidade de insumos, valor estimado e situação, link "Ver" e contador de registros; sem resultados, mostra "Nenhuma consolidação encontrada para os filtros informados.".',
+	'UC06.3|/gestao/consolidacao/3': 'Consolidação #3 (Pecuária leiteira – Ração): produtos somados, com código, descrição, unidade e valor estimado, e botões Atualizar quantidades e Gerar compra coletiva (disponível à Equipe Operacional e ao Gestor).',
+	'UC06.1.1|/gestao/consolidacao/3': 'Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro (código INS-005, unidade saco), total consolidado e os pedidos que compõem a quantidade.',
 	'UC06.1.2|/gestao/consolidacao/3': 'Identificação da lista de pedidos de cada produto na consolidação #3: cada pedido (cooperado e quantidade) que compõe o total consolidado.',
-	'UC06.1.3|/gestao/consolidacao/3': 'Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".',
+	'UC06.1.3|/gestao/consolidacao/3': 'Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra, por insumo (código, descrição e unidade), cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".',
 	'—|/gestao/compras': 'Compras coletivas: número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva".',
 	'—|/gestao/compras/nova': 'Nova compra coletiva: escolhe a consolidação e o fornecedor e registra a compra.',
 

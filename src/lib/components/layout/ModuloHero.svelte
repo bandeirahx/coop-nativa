@@ -23,26 +23,26 @@
 	} = $props();
 
 	/* Imagem e overlay por módulo (URLs reais, nao referencias a variaveis CSS) */
-	const modImage = $derived({
+	const modImage = $derived(({
 		cooperados: '/images/novas/heroes/cooperados.webp',
 		compras: '/images/novas/heroes/compras.webp',
 		estoque: '/images/novas/heroes/estoque.webp',
 		comercializacao: '/images/novas/heroes/comercializacao.webp'
-	}[modulo ?? ''] ?? '/images/novas/heroes/landing.webp');
+	} as Record<string, string>)[modulo ?? ''] ?? '/images/novas/heroes/landing.webp');
 
-	const modOverlayA = $derived({
+	const modOverlayA = $derived(({
 		cooperados: 'color-mix(in srgb, #C4552A 75%, transparent)',
 		compras: 'color-mix(in srgb, #D9A020 72%, transparent)',
 		estoque: 'color-mix(in srgb, #7A2E2E 75%, transparent)',
 		comercializacao: 'color-mix(in srgb, #2E4A6B 75%, transparent)'
-	}[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-marrom-profundo) 70%, transparent)');
+	} as Record<string, string>)[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-marrom-profundo) 70%, transparent)');
 
-	const modOverlayB = $derived({
+	const modOverlayB = $derived(({
 		cooperados: 'color-mix(in srgb, #C4552A 55%, transparent)',
 		compras: 'color-mix(in srgb, #D9A020 50%, transparent)',
 		estoque: 'color-mix(in srgb, #7A2E2E 55%, transparent)',
 		comercializacao: 'color-mix(in srgb, #2E4A6B 55%, transparent)'
-	}[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-cafe) 68%, transparent)');
+	} as Record<string, string>)[modulo ?? ''] ?? 'color-mix(in srgb, var(--cor-base-cafe) 68%, transparent)');
 
 	const classes = $derived(`hero-modulo ${modulo ? `mod-${modulo}` : ''} rounded-[var(--raio-card)] textura-fundo`);
 
@@ -57,13 +57,13 @@
 		modulo === 'cooperados' ? $cooperados.filter((c) => c.status === 'Ativo').length
 			: modulo === 'compras' ? $campanhas.filter((c) => c.status === 'Aberta').length
 			: modulo === 'estoque' ? $distribuicoes.filter((d) => d.status === 'Registrada').length
-			: modulo === 'comercializacao' ? $pedidosCom.filter((p) => p.status === 'Aprovado/Pago').length : 0
+			: modulo === 'comercializacao' ? $pedidosCom.filter((p) => p.status === 'Em preparação').length : 0
 	);
 	const atencao = $derived(
 		modulo === 'cooperados' ? $cooperados.filter((c) => c.status === 'Inativo').length
-			: modulo === 'compras' ? $pedidos.filter((p) => p.status === 'Pendente').length
+			: modulo === 'compras' ? $pedidos.filter((p) => p.status === 'Registrado').length
 			: modulo === 'estoque' ? $estoque.filter((e) => e.qtd < e.minimo).length
-			: modulo === 'comercializacao' ? $pedidosCom.filter((p) => p.status === 'Pendente').length : 0
+			: modulo === 'comercializacao' ? $pedidosCom.filter((p) => p.status === 'Registrado').length : 0
 	);
 </script>
 

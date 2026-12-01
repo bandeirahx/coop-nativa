@@ -16,6 +16,7 @@
 	let erros = $state<Record<string, string>>({});
 	let erro = $state('');
 	const linhas = $derived((void $pedidos, void $consolidacoes, campId ? linhasPendentes(+campId) : []));
+	const temPedidos = $derived($pedidos.some((p) => p.campanhaId === +campId && p.status !== 'Cancelado'));
 	// começa com o saldo pendente inteiro; o gestor reduz ou esvazia para consolidar só uma parte
 	$effect(() => { qtds = Object.fromEntries(linhas.map((l) => [l.chave, l.pendente])); erros = {}; erro = ''; });
 
@@ -33,7 +34,7 @@
 	}
 </script>
 
-<Guard perfis={['gestor']}>
+<Guard perfis={['gestor', 'operacional']}>
 	<PageHeader titulo="Consolidar solicitações" uc="RF06 · UC06.1 · UC06.1.1 · UC06.1.2" />
 	<form onsubmit={consolidar} novalidate class="flex flex-col gap-4">
 		<Card class="max-w-xl"><Select id="camp" icone={Megaphone} label="Campanha em consolidação" bind:value={campId} erro={erro} required
@@ -42,7 +43,9 @@
 		{#if campId && linhas.length}
 			<ConsolidacaoItens {linhas} bind:qtds {erros} />
 		{:else if campId}
-			<p role="alert" class="rounded-md bg-aviso-claro p-4 font-medium text-aviso-texto">Não há solicitações com saldo pendente nesta campanha.</p>
+			<p role="alert" class="rounded-md bg-aviso-claro p-4 font-medium text-aviso-texto">{temPedidos
+				? 'Os pedidos desta campanha já foram consolidados por completo. Não há quantidade disponível para uma nova consolidação.'
+				: 'Não há pedidos registrados nesta campanha para consolidação.'}</p>
 		{/if}
 		<div class="acoes flex justify-end gap-3"><Button variante="contorno" href="/gestao/consolidacao"><X size={18} aria-hidden="true" />Cancelar</Button>
 			<Button type="submit"><Layers size={18} aria-hidden="true" />Consolidar</Button></div>

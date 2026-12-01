@@ -8,6 +8,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { consolidacoes, campanhas, pedidos } from '#lib/stores/dados.ts';
 	import { usuario } from '#lib/stores/auth.ts';
+	import { podeEscrever } from '#lib/nav.ts';
 	import { gruposDe, valorGrupos, linhasPendentes, validarQuantidades, chaveItem } from '#lib/utils/consolidacao.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { nomeCampanha } from '#lib/utils/nomes.ts';
@@ -17,7 +18,7 @@
 	const c = $derived($consolidacoes.find((x) => x.id === Number(page.params.id)));
 	const camp = $derived($campanhas.find((x) => x.id === c?.campanhaId));
 	const grupos = $derived((void $pedidos, c ? gruposDe(c) : []));
-	const gestor = $derived($usuario?.perfil === 'gestor');
+	const gestor = $derived(podeEscrever($usuario?.perfil, 'consolidacao'));
 	// UC06.3: só com a campanha em consolidação e antes de a compra ser feita
 	const editavel = $derived(gestor && c?.status === 'Aberta' && camp?.status === 'Em consolidação');
 

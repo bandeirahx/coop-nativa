@@ -108,12 +108,12 @@ UC08.3: Conferir Insumos Recebidos — rota /gestao/recebimento/3/conferir
     Conferência do recebimento #3 (perfil operacional): confronta a quantidade prevista com a aceita, item a item, e exige descrição se houver divergência.
 
 RF09: Gerenciar Estoque
-UC09.1: Registrar Recebimento de Insumo (entrada no estoque) — rota /gestao/estoque/entrada
+UC09.1: Registrar Entrada de Insumo no Estoque — rota /gestao/estoque/entrada
     Entrada no estoque: escolhe um recebimento conferido e mostra, por insumo, o saldo atual, a quantidade de entrada e o saldo após a entrada.
 UC09.2: Consultar Estoque — rota /gestao/estoque
     Consulta de estoque: aba Saldos (insumo, saldo, mínimo e situação adequado ou estoque baixo) e aba Movimentações.
-UC09.3: Atualizar Quantidade em Estoque — rota /gestao/estoque
-    Atualização de quantidade em estoque: ao clicar em "Atualizar quantidade", abre a janela com o insumo, a nova quantidade e o motivo do ajuste (gera uma movimentação com identificador único).
+UC09.3: Processar Movimentação de Estoque — rota /gestao/estoque
+    Processamento de movimentações de estoque: aba "Movimentações (RN11)" com o histórico de entradas e saídas, cada uma com identificador único, data, tipo, insumo, quantidade e descrição.
 
 RF10: Gerenciar Distribuição de Insumos
 UC10.1: Registrar Distribuição — rota /gestao/distribuicao/nova
@@ -132,9 +132,9 @@ UC11.3: Consultar Produção — rota /gestao/producao
     Consulta de produção: busca e filtros por cooperado, situação (disponível, reservada, vendida) e período.
 
 RF12: Gerenciar Catálogo
-UC12.1: Cadastrar Produto no Catálogo — rota /gestao/catalogo/nova
+UC12.1: Cadastrar Produtos no Catálogo — rota /gestao/catalogo/nova
     Cadastro de produto no catálogo: nome, descrição, unidade de medida, preço unitário e situação.
-UC12.2: Atualizar Produto no Catálogo — rota /gestao/catalogo/1/editar
+UC12.2: Atualizar Produtos no Catálogo — rota /gestao/catalogo/1/editar
     Atualização de produto do catálogo (Soja), com o botão "Revisar alterações".
 UC12.3: Consultar Produtos no Catálogo — rota /gestao/catalogo
     Consulta do catálogo: busca e filtro por situação, e tabela com produto, unidade, preço e situação.

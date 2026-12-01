@@ -64,9 +64,12 @@ mkdirSync('prints', { recursive: true });
 // BROWSER_CHANNEL=msedge ou chrome usa o navegador instalado, sem baixar o do Playwright
 const browser = await chromium.launch({ args: ['--lang=pt-BR'], channel: process.env.BROWSER_CHANNEL });
 
+/** Telas mais altas que a janela, capturadas inteiras (chave `UC|rota`). */
+const paginaInteira = new Set(['UC13.3|/gestao/comercializacao/2/editar']);
+
 /** Telas que só aparecem depois de uma ação (chave `UC|rota`); a captura fica no tamanho da janela. */
 const acoesBase = {
-	'UC09.3|/gestao/estoque': async (p) => { await p.click('text=Atualizar quantidade >> nth=0'); await p.waitForSelector('text=Atualizar quantidade em estoque'); },
+	'UC09.3|/gestao/estoque': async (p) => { await p.click('text=Movimentações (RN11)'); await p.waitForSelector('text=Identificador'); },
 	'UC06.1.3|/gestao/consolidacao/3': async (p) => { await p.click('text=Atualizar quantidades'); await p.waitForSelector('text=Salvar consolidação'); }
 };
 
@@ -90,7 +93,7 @@ async function capturar(t, sufixo, acao, viewport = false) {
 	// o Chromium headless mostra <input type=date> como mm/dd/aaaa; exibe como dd/mm/aaaa só na captura
 	await page.evaluate(() => document.querySelectorAll('input[type=date]').forEach((el) => { if (el.value) { const [a, m, d] = el.value.split('-'); el.type = 'text'; el.value = `${d}/${m}/${a}`; } }));
 	await page.evaluate(() => window.scrollTo(0, 0)); // menu e topo fixos sairiam no meio da imagem
-	const cheia = !viewport && (mobile || !!acao || t.rota === '/' || t.rota === '/design');
+	const cheia = !viewport && (mobile || !!acao || t.rota === '/' || t.rota === '/design' || paginaInteira.has(`${t.uc}|${t.rota}`));
 	const nome = nomeArquivo(t).replace('.png', sufixo + '.png');
 	await page.screenshot({ path: `prints/${nome}`, fullPage: cheia });
 	await ctx.close();

@@ -36,14 +36,14 @@ export const telas: Tela[] = [
 		['UC08.1', 'Registrar Recebimento', '/gestao/recebimento/nova?compra=1'], ['UC08.2', 'Consultar Recebimento', '/gestao/recebimento'],
 		['UC08.3', 'Conferir Insumos Recebidos', '/gestao/recebimento/3/conferir', 'operacional']]),
 	...rf('RF09', 'Gerenciar Estoque', [
-		['UC09.1', 'Registrar Recebimento de Insumo (entrada no estoque)', '/gestao/estoque/entrada?recebimento=2'], ['UC09.2', 'Consultar Estoque', '/gestao/estoque'], ['UC09.3', 'Atualizar Quantidade em Estoque', '/gestao/estoque']]),
+		['UC09.1', 'Registrar Entrada de Insumo no Estoque', '/gestao/estoque/entrada?recebimento=2'], ['UC09.2', 'Consultar Estoque', '/gestao/estoque'], ['UC09.3', 'Processar Movimentação de Estoque', '/gestao/estoque']]),
 	...rf('RF10', 'Gerenciar Distribuição de Insumos', [
 		['UC10.1', 'Registrar Distribuição', '/gestao/distribuicao/nova'], ['UC10.2', 'Registrar Quantidade Distribuída', '/gestao/distribuicao/2/quantidade'],
 		['UC10.3', 'Consultar Distribuição', '/gestao/distribuicao']]),
 	...rf('RF11', 'Gerenciar Produção', [
 		['UC11.1', 'Cadastrar Produção', '/gestao/producao/nova'], ['UC11.2', 'Atualizar Produção', '/gestao/producao/1/editar'], ['UC11.3', 'Consultar Produção', '/gestao/producao']]),
 	...rf('RF12', 'Gerenciar Catálogo', [
-		['UC12.1', 'Cadastrar Produto no Catálogo', '/gestao/catalogo/nova'], ['UC12.2', 'Atualizar Produto no Catálogo', '/gestao/catalogo/1/editar'], ['UC12.3', 'Consultar Produtos no Catálogo', '/gestao/catalogo']]),
+		['UC12.1', 'Cadastrar Produtos no Catálogo', '/gestao/catalogo/nova'], ['UC12.2', 'Atualizar Produtos no Catálogo', '/gestao/catalogo/1/editar'], ['UC12.3', 'Consultar Produtos no Catálogo', '/gestao/catalogo']]),
 	...rf('RF13', 'Gerenciar Pedidos de Comercialização', [
 		['UC13.1', 'Registrar Pedido do Comprador', '/gestao/comercializacao/nova'], ['UC13.2', 'Consultar Pedido', '/gestao/comercializacao'],
 		['UC13.3', 'Atualizar Pedido', '/gestao/comercializacao/2/editar'], ['—', 'Compradores', '/gestao/compradores']])

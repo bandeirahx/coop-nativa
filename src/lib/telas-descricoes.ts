@@ -56,7 +56,7 @@ export const descricoes: Record<string, string> = {
 
 	'UC09.1|/gestao/estoque/entrada': 'Entrada no estoque: escolhe um recebimento conferido e mostra, por insumo, o saldo atual, a quantidade de entrada e o saldo após a entrada.',
 	'UC09.2|/gestao/estoque': 'Consulta de estoque: aba Saldos (insumo, saldo, mínimo e situação adequado ou estoque baixo) e aba Movimentações.',
-	'UC09.3|/gestao/estoque': 'Atualização de quantidade em estoque: ao clicar em "Atualizar quantidade", abre a janela com o insumo, a nova quantidade e o motivo do ajuste (gera uma movimentação com identificador único).',
+	'UC09.3|/gestao/estoque': 'Processamento de movimentações de estoque: aba "Movimentações (RN11)" com o histórico de entradas e saídas, cada uma com identificador único, data, tipo, insumo, quantidade e descrição.',
 
 	'UC10.1|/gestao/distribuicao/nova': 'Registro de distribuição: dados (cooperado, insumo, data) e verificação do sistema (cooperado ativo, insumo cadastrado, pedido autorizado com pagamento confirmado e estoque disponível).',
 	'UC10.2|/gestao/distribuicao/2/quantidade': 'Registro da quantidade distribuída na distribuição #2: cooperado e cotas, insumo, quantidade prevista, pedido, estoque disponível e limite restante pelas cotas (RN10).',

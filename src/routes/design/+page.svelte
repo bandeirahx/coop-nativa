@@ -25,7 +25,7 @@
 
 <svelte:head><title>Design System · Nativa Coop</title></svelte:head>
 
-<main class="mx-auto flex max-w-5xl flex-col gap-8 p-6">
+<main id="conteudo" tabindex="-1" class="mx-auto flex max-w-5xl flex-col gap-8 p-6">
 	<header class="flex flex-wrap items-center justify-between gap-4">
 		<Logo class="h-12 w-auto" />
 		<AccessibilityBar />
@@ -36,7 +36,7 @@
 		<div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
 			{#each cores as [nome, hex, uso]}
 				<div class="text-sm">
-					<div class="h-14 rounded-lg border border-borda" style="background:{hex}"></div>
+					<div class="h-14 rounded-md border border-borda" style="background:{hex}"></div>
 					<p class="mt-1 font-semibold">{nome}</p><p>{hex}</p><p class="text-marrom">{uso}</p>
 				</div>
 			{/each}
@@ -79,9 +79,9 @@
 
 	<Card titulo="Alertas e feedback">
 		<div class="flex flex-col gap-3">
-			<p class="flex items-center gap-2 rounded-lg bg-verde-claro p-3 font-medium text-verde-escuro"><CircleCheck size={20} aria-hidden="true" /> Cadastro salvo com sucesso.</p>
-			<p class="flex items-center gap-2 rounded-lg bg-aviso-claro p-3 font-medium text-aviso-texto"><TriangleAlert size={20} aria-hidden="true" /> Estoque abaixo do mínimo.</p>
-			<p class="flex items-center gap-2 rounded-lg bg-erro-claro p-3 font-medium text-erro"><CircleX size={20} aria-hidden="true" /> Quantidade acima do limite por cotas.</p>
+			<p class="flex items-center gap-2 rounded-md bg-verde-claro p-3 font-medium text-verde-escuro"><CircleCheck size={20} aria-hidden="true" /> Cadastro salvo com sucesso.</p>
+			<p class="flex items-center gap-2 rounded-md bg-aviso-claro p-3 font-medium text-aviso-texto"><TriangleAlert size={20} aria-hidden="true" /> Estoque abaixo do mínimo.</p>
+			<p class="flex items-center gap-2 rounded-md bg-erro-claro p-3 font-medium text-erro"><CircleX size={20} aria-hidden="true" /> Quantidade acima do limite por cotas.</p>
 		</div>
 		<div class="mt-4 flex flex-wrap gap-3">
 			<Button variante="contorno" onclick={() => toast('Salvo com sucesso!')}>Toast sucesso</Button>

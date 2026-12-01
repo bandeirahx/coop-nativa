@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Filtros from '#lib/components/ui/Filtros.svelte';
 	import PageHeader from '#lib/components/layout/PageHeader.svelte';
 	import Table from '#lib/components/ui/Table.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -10,7 +11,7 @@
 	import { movimentar } from '#lib/utils/estoque.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { data } from '#lib/utils/formato.ts';
-	import { TriangleAlert, CircleCheck, ArrowDownToLine, ArrowUpFromLine } from 'lucide-svelte';
+	import { TriangleAlert, CircleCheck, ArrowDownToLine, ArrowUpFromLine, Save, X, History, Pencil, Warehouse, ArrowUpDown, MessageSquare, Scale, Sprout } from 'lucide-svelte';
 
 	let aba = $state<'saldos' | 'mov'>('saldos');
 	let tipoF = $state(''), insF = $state('');
@@ -35,10 +36,13 @@
 	}
 </script>
 
-<PageHeader titulo="Estoque" uc="RF09: Gerenciar Estoque · UC09.2 · UC09.3" />
-<div class="mb-4 flex gap-2" role="tablist" aria-label="Estoque">
-	<button role="tab" aria-selected={aba === 'saldos'} class="min-h-11 rounded-lg px-4 font-semibold {aba === 'saldos' ? 'bg-marrom text-branco' : 'bg-branco text-marrom border border-borda'}" onclick={() => (aba = 'saldos')}>Saldos</button>
-	<button role="tab" aria-selected={aba === 'mov'} class="min-h-11 rounded-lg px-4 font-semibold {aba === 'mov' ? 'bg-marrom text-branco' : 'bg-branco text-marrom border border-borda'}" onclick={() => (aba = 'mov')}>Movimentações (RN11)</button>
+<PageHeader titulo="Estoque" uc="RF09: Gerenciar Estoque · UC09.2 · UC09.3">
+	{#snippet acoes()}<Button href="/gestao/estoque/entrada"><ArrowDownToLine size={18} aria-hidden="true" />Registrar entrada</Button>{/snippet}
+</PageHeader>
+<div class="mb-4 flex flex-wrap gap-x-6 border-b border-borda" role="group" aria-label="Visão do estoque">
+	{#each [['saldos', 'Saldos', Warehouse], ['mov', 'Movimentações (RN11)', History]] as const as [id, texto, Icone] (id)}
+		<button type="button" aria-pressed={aba === id} class="-mb-px inline-flex min-h-11 items-center gap-2 border-b-4 px-1 font-semibold {aba === id ? 'border-verde-escuro text-verde-escuro' : 'border-transparent text-marrom'}" onclick={() => (aba = id)}><Icone size={18} aria-hidden="true" />{texto}</button>
+	{/each}
 </div>
 
 {#if aba === 'saldos'}
@@ -47,15 +51,15 @@
 			{@const baixo = e.qtd < e.minimo}
 			<tr><td data-label="Insumo">{nomeInsumo(e.insumoId)}</td><td data-label="Saldo"><span><strong>{e.qtd}</strong> {unidadeInsumo(e.insumoId)}</span></td><td data-label="Mínimo">{e.minimo}</td>
 				<td data-label="Situação">{#if baixo}<span class="inline-flex items-center gap-1 font-semibold text-aviso-texto"><TriangleAlert size={16} aria-hidden="true" />Estoque baixo</span>{:else}<span class="inline-flex items-center gap-1 font-semibold text-verde-escuro"><CircleCheck size={16} aria-hidden="true" />Adequado</span>{/if}</td>
-				<td data-label="Ações"><Button variante="contorno" class="!min-h-9" onclick={() => abrirAjuste(e.insumoId, e.qtd)}>Atualizar quantidade</Button></td></tr>
+				<td data-label="Ações"><Button variante="contorno" class="!min-h-9" onclick={() => abrirAjuste(e.insumoId, e.qtd)}><Pencil size={16} aria-hidden="true" />Atualizar quantidade<span class="sr-only"> de {nomeInsumo(e.insumoId)}</span></Button></td></tr>
 		{/each}
 	</Table>
-	<p class="mt-3 text-xs text-marrom">Entradas ocorrem pelo recebimento de insumos (UC09.1) e saídas pela distribuição (UC10.2).</p>
+	<p class="mt-3 text-xs text-marrom">Entradas ocorrem depois da conferência do recebimento (UC09.1) e saídas pela distribuição (UC10.2).</p>
 {:else}
-	<div class="mb-4 grid gap-3 rounded-[var(--radius-card)] border border-borda bg-branco p-4 sm:grid-cols-3">
-		<Select id="mt" label="Tipo" placeholder="Todos" bind:value={tipoF} opcoes={[{ valor: 'entrada', texto: 'Entrada' }, { valor: 'saida', texto: 'Saída' }]} />
-		<Select id="mi" label="Insumo" placeholder="Todos" bind:value={insF} opcoes={$insumos.map((i) => ({ valor: i.id, texto: i.nome }))} />
-	</div>
+	<Filtros class="sm:grid-cols-3" ativos={[tipoF, insF].filter(Boolean).length}>
+		<Select id="mt" icone={ArrowUpDown} label="Tipo" placeholder="Todos" bind:value={tipoF} opcoes={[{ valor: 'entrada', texto: 'Entrada' }, { valor: 'saida', texto: 'Saída' }]} />
+		<Select id="mi" icone={Sprout} label="Insumo" placeholder="Todos" bind:value={insF} opcoes={$insumos.map((i) => ({ valor: i.id, texto: i.nome }))} />
+	</Filtros>
 	<Table colunas={['Identificador', 'Data', 'Tipo', 'Insumo', 'Quantidade', 'Descrição']} vazia={movs.length === 0}>
 		{#each movs as m}
 			<tr><td data-label="Identificador" class="font-mono">{m.id}</td><td data-label="Data">{data(m.data)}</td>
@@ -68,8 +72,8 @@
 <Modal bind:aberto={modal} titulo="Atualizar quantidade em estoque">
 	<form onsubmit={salvarAjuste} novalidate class="flex flex-col gap-4">
 		<p class="text-sm text-marrom">Insumo: <strong>{nomeInsumo(+ajuste.insumoId)}</strong>. O ajuste gera uma movimentação com identificador único.</p>
-		<Input id="nq" label="Nova quantidade" type="number" bind:value={ajuste.novaQtd} erro={erros.novaQtd} required />
-		<Input id="mo" label="Motivo do ajuste" bind:value={ajuste.motivo} erro={erros.motivo} required />
-		<div class="flex justify-end gap-2"><Button variante="contorno" onclick={() => (modal = false)}>Cancelar</Button><Button type="submit">Salvar</Button></div>
+		<Input id="nq" icone={Scale} label="Nova quantidade" type="number" bind:value={ajuste.novaQtd} erro={erros.novaQtd} required />
+		<Input id="mo" icone={MessageSquare} label="Motivo do ajuste" bind:value={ajuste.motivo} erro={erros.motivo} required />
+		<div class="acoes flex justify-end gap-2"><Button variante="contorno" onclick={() => (modal = false)}><X size={18} aria-hidden="true" />Cancelar</Button><Button type="submit"><Save size={18} aria-hidden="true" />Salvar</Button></div>
 	</form>
 </Modal>

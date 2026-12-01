@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ArrowLeft, Check, Save, X, Calendar, CircleCheck, CircleDollarSign, FileText, Hash, IdCard, Mail, MapPin, MapPinned, MessageSquare, Phone, Ruler, Scale, Sprout, User, Users } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import PageHeader from './PageHeader.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
@@ -13,6 +14,13 @@
 	import { mascaraTelefone } from '#lib/utils/validacao.ts';
 	import { get } from 'svelte/store';
 	import { untrack } from 'svelte';
+
+	const icones: Record<string, typeof User> = {
+		nome: User, documento: IdCard, cnpj: IdCard, telefone: Phone, email: Mail, endereco: MapPin, municipio: MapPin,
+		qtdCotas: Hash, status: CircleCheck, cooperadoId: Users, propriedadeId: MapPinned, produto: Sprout, tipoProducao: Sprout,
+		quantidade: Scale, areaTotal: Ruler, unidade: Ruler, periodo: Calendar, dataRegistro: Calendar, preco: CircleDollarSign,
+		descricao: FileText, justificativa: MessageSquare, tipoPessoa: Users
+	};
 
 	let { r, original }: { r: Recurso; original?: any } = $props();
 	const editando = untrack(() => !!original);
@@ -72,7 +80,7 @@
 	}
 </script>
 
-<PageHeader titulo={editando ? `Editar ${r.singular.toLowerCase()}` : rotuloNovo(r)} uc="{r.rf} · {uc}" />
+<PageHeader titulo={editando ? `Editar ${r.singular.toLowerCase()}` : rotuloNovo(r)} uc={r.semUc ? r.rf : `${r.rf} · ${uc}`} />
 
 <form onsubmit={enviar} novalidate>
 	<Card class="max-w-3xl">
@@ -80,20 +88,20 @@
 			{#each r.campos as c (c.chave)}
 				{#if c.tipo === 'virtual'}
 					{#if c.mostrarSe?.(v, original)}
-						<div class="sm:col-span-2"><Input id="c-{c.chave}" label={c.rotulo} bind:value={v[c.chave]} erro={erros[c.chave]} dica={c.dica} required /></div>
+						<div class="sm:col-span-2"><Input id="c-{c.chave}" icone={icones[c.chave]} label={c.rotulo} bind:value={v[c.chave]} erro={erros[c.chave]} dica={c.dica} required /></div>
 					{/if}
 				{:else if c.tipo === 'select' || c.tipo === 'selectNum'}
-					<Select id="c-{c.chave}" label={c.rotulo} bind:value={v[c.chave]} opcoes={c.opcoes?.() ?? []} erro={erros[c.chave]} dica={c.dica} required={c.obrigatorio} />
+					<Select id="c-{c.chave}" icone={icones[c.chave]} label={c.rotulo} bind:value={v[c.chave]} opcoes={c.opcoes?.() ?? []} erro={erros[c.chave]} dica={c.dica} required={c.obrigatorio} />
 				{:else}
-					<Input id="c-{c.chave}" label={c.rotulo} bind:value={v[c.chave]} erro={erros[c.chave]} dica={c.dica} required={c.obrigatorio}
+					<Input id="c-{c.chave}" icone={icones[c.chave]} label={c.rotulo} bind:value={v[c.chave]} erro={erros[c.chave]} dica={c.dica} required={c.obrigatorio}
 						type={c.tipo === 'numero' ? 'number' : c.tipo === 'data' ? 'date' : 'text'} step={c.passo}
 						oninput={() => aplicarMascara(c.chave, c.tipo)} />
 				{/if}
 			{/each}
 		</div>
-		<div class="mt-6 flex flex-wrap justify-end gap-3">
-			<Button variante="contorno" href="/gestao/{r.slug}">Cancelar</Button>
-			<Button type="submit" disabled={salvando}>{editando ? 'Revisar alterações' : 'Salvar'}</Button>
+		<div class="acoes mt-6 flex flex-wrap justify-end gap-3">
+			<Button variante="contorno" href="/gestao/{r.slug}"><X size={18} aria-hidden="true" />Cancelar</Button>
+			<Button type="submit" disabled={salvando}><Save size={18} aria-hidden="true" />{editando ? 'Revisar alterações' : 'Salvar'}</Button>
 		</div>
 	</Card>
 </form>
@@ -101,10 +109,10 @@
 <Modal bind:aberto={confirmar} titulo="Confirmar alterações">
 	<p class="mb-3 text-sm text-marrom">Confira o resumo antes de salvar:</p>
 	<ul class="mb-5 flex flex-col gap-2 text-sm">
-		{#each resumo as x}<li class="rounded-lg bg-marrom-claro p-2"><strong>{x.rotulo}:</strong> {x.de} → <strong>{x.para}</strong></li>{/each}
+		{#each resumo as x}<li class="rounded-md bg-marrom-claro p-2"><strong>{x.rotulo}:</strong> {x.de} → <strong>{x.para}</strong></li>{/each}
 	</ul>
-	<div class="flex justify-end gap-2">
-		<Button variante="contorno" onclick={() => (confirmar = false)}>Voltar</Button>
-		<Button disabled={salvando} onclick={() => { confirmar = false; salvar(); }}>Confirmar e salvar</Button>
+	<div class="acoes flex justify-end gap-2">
+		<Button variante="contorno" onclick={() => (confirmar = false)}><ArrowLeft size={18} aria-hidden="true" />Voltar</Button>
+		<Button disabled={salvando} onclick={() => { confirmar = false; salvar(); }}><Check size={18} aria-hidden="true" />Confirmar e salvar</Button>
 	</div>
 </Modal>

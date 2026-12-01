@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="logo.svg" alt="Logo Nativa Coop" width="160" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/logo-escuro.png" />
+  <img src="static/logo-claro.png" alt="Logo Nativa Coop" width="320" />
+</picture>
 
 # 🌱 Nativa Coop
 
@@ -141,7 +144,7 @@ O projeto já tem o arquivo `vercel.json`. Basta importar o repositório na [Ver
 
 | Nome | GitHub |
 | --- | --- |
-| Isadora Martins Barbosa | `@________` |
+| Isadora Martins Barbosa | [@cohhenn863](https://github.com/cohhenn863) |
 | Jacyane Carvalho Martins | [@Izzieee](https://github.com/Izzieee) |
 | Matheus Almeida Cirqueira | [@bandeirahx](https://github.com/bandeirahx) |
 | Raquel Aires Pimenta Silva | [@RaquelAires](https://github.com/RaquelAires) |

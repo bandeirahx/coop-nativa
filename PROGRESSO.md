@@ -10,7 +10,7 @@ Rodar: `npm install` · `npm run dev` · build: `npm run build`.
 - **RN10 (limite por cotas)**: limite do cooperado por insumo = `cotas × limitePorCota` definido em cada item da campanha. Mostra "limite restante" e bloqueia acima dele.
 - **RN09**: distribuição só com pedido "Aprovado/Pago". O pagamento é confirmado manualmente pelo Gestor no detalhe do pedido (o sistema não processa pagamento).
 - **RN11**: toda entrada (recebimento) e saída (distribuição/ajuste) cria movimentação `MOV-0001…` e atualiza o saldo. A baixa da distribuição ocorre uma única vez (UC10.2; botão desabilitado após confirmar; distribuição concluída não reabre).
-- **Contraste dos botões**: `#4F9808` com texto branco dá 3,6:1. Para manter a cor oficial e passar no WCAG AA, o texto dos botões é negrito ≥ 18,7px ("texto grande", exige 3:1). Textos pequenos em verde usam `verde-escuro`; avisos usam o token `aviso-texto` (`#8A5000`) para texto, mantendo `#B26A00` em bordas/ícones.
+- **Contraste dos botões**: o botão principal usa `verde-escuro` (`#3F7A06`) com texto branco (5,2:1), que passa no WCAG AA em qualquer tamanho. O `#4F9808` (3,6:1) só passaria com texto grande.
 - **Área do produtor**: início com 4 opções (Fazer pedido, Meus pedidos, Campanhas abertas, Minhas propriedades); Meus dados e Capacidade ficam na barra inferior / em "Meus dados".
 - **Imagens**: Unsplash (ver `CREDITOS_IMAGENS.md`). A logo tem muita margem branca; usada sem alteração.
 - **Login**: formulário valida CPF/CNPJ/e-mail e senha, mas não autentica de verdade; acesso pelos 3 botões de demonstração.
@@ -75,3 +75,32 @@ Exceções com mensagem na tela: documento inválido/duplicado, cotas inválidas
   - `...-excecao.png` (6): UC01.1 (CPF inválido), UC05.1 gestão (acima do limite por cotas), UC05.1 produtor (acima do limite), UC10.1 (pedido não autorizado, RN09), UC10.2 (quantidade acima do limite das cotas, RN10) e UC11.1 (cooperado inativo).
 - UC10.2 nos prints usa a distribuição #2 (Maria das Dores, limite 24) para o exemplo de exceção do limite por cotas.
 - Bug corrigido durante a captura: `/gestao/recebimento/nova?compra=2` quebrava ("Algo deu errado") por um `bind:value` indefinido no campo "Recebido".
+
+## Revisão de design e acessibilidade
+- Fontes: passaram a ser importadas em `+layout.svelte` (pelo CSS davam 404 e o site usava a fonte do sistema).
+- Acessibilidade: controles reunidos num painel "Acessibilidade" (texto, alto contraste, modo escuro); menu lateral do celular com foco controlado e Esc; foco vai ao primeiro campo com erro; contorno de campos com 3:1 (token `controle`); avisos podem ser fechados.
+- Visual: landing, login, painel, menu e início do produtor redesenhados; códigos UC no rodapé de cada tela; imagens em WebP.
+- Verificado com axe (WCAG 2.x A/AA) nas rotas principais; falta teste manual com leitor de tela.
+- Celular: navegação inferior na gestão, filtros recolhíveis, tabelas como fichas, ações em largura total e menu na landing.
+- Ícones (sempre com texto) em botões, títulos, campos, status e cartões.
+- Landing: novas seções de vantagens, dúvidas frequentes e chamada final, só com informações que o sistema já tem (o grupo deve revisar os textos).
+- Os arquivos em `prints/` são anteriores a esta revisão (gerar de novo com `npm run prints`).
+
+## Correções de regras (01/12)
+- Pedido de insumo nasce "Registrado" em todo o sistema (filtro, painel e área do produtor).
+- Consolidação guarda os pedidos incluídos: não repete pedidos e pedido consolidado não é editado (UC05.3). A consolidação parcial por quantidade (RF06) continua pendente.
+- RF10: entrega parcial permite registrar o restante; o pedido só vira "Distribuído" com todos os insumos entregues; não aceita entrega acima do pedido.
+- RF11: exige capacidade produtiva no cadastro; não permite reduzir abaixo do reservado.
+- Área do produtor usa a data de hoje nos prazos.
+- Dados de exemplo refeitos para ficarem coerentes; a chave do localStorage mudou (`nativa:v2:`), então os dados de teste antigos são ignorados.
+- (resolvido em seguida) Pendências em relação ao documento: etapas separadas de recebimento/conferência/entrada (RF08/09), estados "Em consolidação"/"Em compra", RN09 separado do status, edição do pedido de comercialização (UC13.3).
+
+## Alinhamento com o documento revisado
+- RN10: limite = cotas do cooperado ÷ total dos participantes × quantidade de referência. A campanha registra participantes e cotas; revisar a base pede justificativa.
+- Campanha: Aberta → Em consolidação → Em compra → Encerrada, ou Cancelada. Passa a "Em compra" quando não sobra saldo para consolidar (interpretação nossa).
+- RF06: consolidação parcial por quantidade, com saldo pendente e vínculo com o pedido.
+- RF08/09: registrar (UC08.1), conferir (UC08.3, só Equipe Operacional) e lançar no estoque (UC09.1) são etapas separadas.
+- RN09: confirmação de pagamento (referência, data, responsável) guardada à parte do status.
+- RF13: Registrado → Em preparação → Concluído; edição e cancelamento só em "Registrado".
+- Login pelo formulário com as contas de demonstração (senha `demo123`). Chave dos dados: `nativa:v3:`.
+- Não feito: RNF12 completo (histórico de usuário/data/hora em todas as alterações). O diagrama de navegação precisa ser atualizado com as telas novas.

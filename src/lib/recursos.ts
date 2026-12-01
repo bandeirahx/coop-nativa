@@ -2,6 +2,7 @@ import { get } from 'svelte/store';
 import * as d from '#lib/stores/dados.ts';
 import { validarCPF, validarCNPJ, mascaraCPF, mascaraCNPJ } from '#lib/utils/validacao.ts';
 import { moeda, data as fdata } from '#lib/utils/formato.ts';
+import { reservado } from '#lib/utils/disponibilidade.ts';
 
 export type Opcao = { valor: string | number; texto: string };
 export type Campo = {
@@ -15,6 +16,8 @@ export type Coluna = { rotulo: string; v: (x: any) => string | number; badge?: b
 export type Recurso = {
 	slug: string; titulo: string; singular: string; rf: string;
 	uc: { cadastrar?: string; editar?: string; consultar: string };
+	/** Tela de apoio, sem caso de uso próprio no documento: não exibe código UC. */
+	semUc?: boolean;
 	store: any; campos: Campo[]; colunas: Coluna[];
 	filtros?: { chave: string; rotulo: string; opcoes: () => Opcao[] }[];
 	periodo?: string;
@@ -166,14 +169,30 @@ export const recursos: Record<string, Recurso> = {
 		filtros: [{ chave: 'cooperadoId', rotulo: 'Cooperado', opcoes: coopOpcoes() }, { chave: 'status', rotulo: 'Situação', opcoes: () => ['Disponível', 'Reservada', 'Vendida'].map((s) => ({ valor: s, texto: s })) }],
 		periodo: 'dataRegistro',
 		padrao: () => ({ cooperadoId: '', produto: '', quantidade: '', unidade: '', dataRegistro: hoje(), status: 'Disponível' }),
-		regras: (v) => {
+		regras: (v, { original, todos }) => {
 			const e: Record<string, string> = {};
 			if (!vazio(v.cooperadoId)) {
 				const c = get(d.cooperados).find((x) => x.id === Number(v.cooperadoId));
 				if (!c) e.cooperadoId = 'Cooperado não encontrado.';
 				else if (c.status !== 'Ativo') e.cooperadoId = 'Este cooperado está inativo e não pode registrar produção.';
+				// pré-condição do UC11.1
+				else if (!original && !get(d.capacidades).some((k) => get(d.propriedades).some((p) => p.id === k.propriedadeId && p.cooperadoId === c.id)))
+					e.cooperadoId = 'Este cooperado não tem capacidade produtiva registrada.';
 			}
-			positivo(v, 'quantidade', 'A quantidade', e);
+			if (!original) positivo(v, 'quantidade', 'A quantidade', e);
+			else if (!vazio(v.quantidade)) {
+				if (Number(v.quantidade) < 0) e.quantidade = 'A quantidade não pode ser negativa.';
+				else {
+					// UC11.2: o total disponível não pode ficar abaixo do que já está reservado
+					const nome = String(original.produto).toLowerCase();
+					const soma = (lista: any[]) => lista.filter((p) => p.status === 'Disponível' && String(p.produto).toLowerCase() === nome).reduce((s, p) => s + Number(p.quantidade), 0);
+					const antes = soma(todos);
+					const depois = soma(todos.map((p) => (p.id === original.id ? { ...p, ...v } : p)));
+					const comprometido = reservado(original.produto);
+					if (depois < antes && depois < comprometido)
+						e.quantidade = `A alteração deixaria ${depois} disponíveis de ${original.produto}, abaixo do já reservado em pedidos (${comprometido}).`;
+				}
+			}
 			return e;
 		}
 	}),
@@ -199,7 +218,7 @@ export const recursos: Record<string, Recurso> = {
 		}
 	}),
 	compradores: criar({
-		slug: 'compradores', titulo: 'Compradores', singular: 'Comprador', rf: 'RF13: Gerenciar Pedidos de Comercialização',
+		slug: 'compradores', semUc: true, titulo: 'Compradores', singular: 'Comprador', rf: 'RF13: Gerenciar Pedidos de Comercialização',
 		uc: { cadastrar: 'UC13.1', editar: 'UC13.3', consultar: 'UC13.2' }, store: d.compradores,
 		nome: (x) => x.nome,
 		campos: [

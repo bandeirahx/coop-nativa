@@ -3,10 +3,10 @@
 	import Logo from '#lib/components/ui/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Input from '#lib/components/ui/Input.svelte';
-	import { entrar, areaDoPerfil, nomesPerfil, usuariosDemo, type Perfil } from '#lib/stores/auth.ts';
+	import { entrar, areaDoPerfil, nomesPerfil, usuariosDemo, loginsDemo, SENHA_DEMO, type Perfil } from '#lib/stores/auth.ts';
 	import { validarCPF, validarCNPJ } from '#lib/utils/validacao.ts';
 	import AccessibilityBar from '#lib/components/layout/AccessibilityBar.svelte';
-	import { UserCog, ClipboardList, Wheat } from 'lucide-svelte';
+	import { UserCog, ClipboardList, Wheat, ChevronRight, LogIn, Lock, User } from 'lucide-svelte';
 
 	let login = $state('');
 	let senha = $state('');
@@ -21,14 +21,15 @@
 	function enviar(e: SubmitEvent) {
 		e.preventDefault();
 		erroLogin = erroSenha = erroGeral = '';
-		const digitos = login.replace(/\D/g, '');
 		const ehEmail = login.includes('@');
 		if (!login) erroLogin = 'Informe seu CPF, CNPJ ou e-mail.';
 		else if (!ehEmail && !(validarCPF(login) || validarCNPJ(login))) erroLogin = 'CPF/CNPJ inválido. Verifique os números.';
 		if (!senha) erroSenha = 'Informe sua senha.';
 		if (erroLogin || erroSenha) return;
-		erroGeral = 'Usuário ou senha incorretos. Use um dos acessos de demonstração abaixo.';
-		void digitos;
+		const limpo = (t: string) => (t.includes('@') ? t.trim().toLowerCase() : t.replace(/\D/g, ''));
+		const perfil = (Object.keys(loginsDemo) as Perfil[]).find((p) => limpo(loginsDemo[p]) === limpo(login));
+		if (perfil && senha === SENHA_DEMO) return demo(perfil);
+		erroGeral = 'Usuário ou senha incorretos.';
 	}
 	const demos = [
 		{ p: 'gestor' as Perfil, icone: UserCog },
@@ -39,32 +40,46 @@
 
 <svelte:head><title>Entrar · Nativa Coop</title></svelte:head>
 
-<div class="grid min-h-screen md:grid-cols-2">
-	<aside class="relative hidden md:block">
-		<img src="/images/hero.jpg" alt="" class="absolute inset-0 h-full w-full object-cover" />
-		<div class="absolute inset-0 bg-marrom-escuro/50"></div>
-		<p class="absolute bottom-10 left-10 max-w-sm font-titulo text-3xl font-bold text-branco">Juntos, plantamos mais e compramos melhor.</p>
-	</aside>
+<div class="grid min-h-dvh md:grid-cols-2">
+	<div class="relative hidden md:block">
+		<img src="/images/hero.webp" alt="" class="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
+	</div>
 
-	<main class="flex min-w-0 flex-col justify-center gap-6 px-6 py-10 sm:px-16">
-		<div class="flex flex-wrap items-center justify-between gap-3"><a href="/"><Logo rotulo="Nativa Coop – página inicial" class="h-12 w-auto" /></a><AccessibilityBar /></div>
-		<h1 class="text-3xl">Entrar</h1>
+	<div class="flex min-w-0 flex-col px-4 py-4 sm:px-10">
+		<header class="flex items-center justify-between gap-3">
+			<a href="/"><Logo rotulo="Nativa Coop – página inicial" class="h-8 sm:h-9" /></a>
+			<AccessibilityBar />
+		</header>
 
-		<form onsubmit={enviar} class="flex flex-col gap-4" novalidate>
-			{#if erroGeral}<p role="alert" class="rounded-lg bg-erro-claro p-3 text-sm font-medium text-erro">{erroGeral}</p>{/if}
-			<Input id="login" label="CPF, CNPJ ou e-mail" bind:value={login} erro={erroLogin} autocomplete="username" required />
-			<Input id="senha" label="Senha" type="password" bind:value={senha} erro={erroSenha} autocomplete="current-password" required />
-			<a href="#esqueci" onclick={(e) => { e.preventDefault(); erroGeral = 'Recuperação de senha indisponível no protótipo.'; }} class="text-sm font-semibold text-verde-escuro underline">Esqueci minha senha</a>
-			<Button type="submit" grande>Entrar</Button>
-		</form>
-
-		<section aria-labelledby="demo" class="rounded-[var(--radius-card)] bg-verde-claro p-5">
-			<h2 id="demo" class="mb-3 text-base">Entrar como demonstração</h2>
-			<div class="flex flex-col gap-2">
-				{#each demos as d}
-					<Button variante="contorno" class="justify-start" onclick={() => demo(d.p)}><d.icone size={20} aria-hidden="true" />{nomesPerfil[d.p]} <span class="font-normal text-marrom">· {usuariosDemo[d.p].nome}</span></Button>
-				{/each}
+		<main id="conteudo" tabindex="-1" class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 py-8">
+			<div>
+				<h1 class="text-3xl">Entrar</h1>
+				<p class="mt-2 text-marrom">Campos com <span class="text-erro" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.</p>
 			</div>
-		</section>
-	</main>
+
+			<form onsubmit={enviar} class="flex flex-col gap-4" novalidate>
+				{#if erroGeral}<p role="alert" class="rounded-md bg-erro-claro p-3 text-sm font-medium text-erro">{erroGeral}</p>{/if}
+				<Input id="login" icone={User} label="CPF, CNPJ ou e-mail" bind:value={login} erro={erroLogin} autocomplete="username" required />
+				<Input id="senha" icone={Lock} label="Senha" type="password" bind:value={senha} erro={erroSenha} autocomplete="current-password" required />
+				<button type="button" onclick={() => (erroGeral = 'Recuperação de senha indisponível no protótipo.')} class="link self-start text-sm">Esqueci minha senha</button>
+				<Button type="submit" grande><LogIn size={18} aria-hidden="true" />Entrar</Button>
+			</form>
+
+			<section aria-labelledby="demo" class="border-t border-borda pt-6">
+				<h2 id="demo" class="mb-2 text-base">Entrar como demonstração</h2>
+				<p class="mb-2 text-sm text-marrom">Um clique abaixo, ou use no formulário a senha <strong>{SENHA_DEMO}</strong>.</p>
+				<ul class="divide-y divide-borda">
+					{#each demos as d (d.p)}
+						<li>
+							<button type="button" class="flex min-h-14 w-full items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-marrom-claro" onclick={() => demo(d.p)}>
+								<d.icone size={20} class="shrink-0 text-verde-escuro" aria-hidden="true" />
+								<span class="flex-1"><span class="block font-semibold">{nomesPerfil[d.p]}</span><span class="block text-sm text-marrom">{usuariosDemo[d.p].nome} · {loginsDemo[d.p]}</span></span>
+								<ChevronRight size={18} class="shrink-0 text-marrom" aria-hidden="true" />
+							</button>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		</main>
+	</div>
 </div>

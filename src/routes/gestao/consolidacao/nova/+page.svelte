@@ -1,37 +1,50 @@
 <script lang="ts">
+	import { Layers, Megaphone, X } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
+	import Guard from '#lib/components/layout/Guard.svelte';
 	import PageHeader from '#lib/components/layout/PageHeader.svelte';
-	import GruposConsolidados from '#lib/components/layout/GruposConsolidados.svelte';
+	import ConsolidacaoItens from '#lib/components/layout/ConsolidacaoItens.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
 	import Select from '#lib/components/ui/Select.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { campanhas, consolidacoes, pedidos } from '#lib/stores/dados.ts';
-	import { agrupar, valorGrupos } from '#lib/utils/consolidacao.ts';
+	import { linhasPendentes, validarQuantidades } from '#lib/utils/consolidacao.ts';
 	import { toast } from '#lib/stores/toast.ts';
-	import { moeda } from '#lib/utils/formato.ts';
+
 	let campId = $state('');
-	let excluidos = $state<number[]>([]);
+	let qtds = $state<Record<string, number | '' | null>>({});
+	let erros = $state<Record<string, string>>({});
 	let erro = $state('');
-	const grupos = $derived(campId ? agrupar(+campId, excluidos) : []);
-	$effect(() => { campId; excluidos = []; erro = ''; });
-	const alternar = (id: number) => (excluidos = excluidos.includes(id) ? excluidos.filter((x) => x !== id) : [...excluidos, id]);
-	function consolidar() {
+	const linhas = $derived((void $pedidos, void $consolidacoes, campId ? linhasPendentes(+campId) : []));
+	// começa com o saldo pendente inteiro; o gestor reduz ou esvazia para consolidar só uma parte
+	$effect(() => { qtds = Object.fromEntries(linhas.map((l) => [l.chave, l.pendente])); erros = {}; erro = ''; });
+
+	function consolidar(e: SubmitEvent) {
+		e.preventDefault();
+		erro = '';
 		if (!campId) return (erro = 'Escolha a campanha que será consolidada.');
-		void $pedidos;
-		if (!grupos.length) return (erro = 'Não há pedidos para consolidar nesta campanha.');
-		if (!grupos.some((g) => g.total > 0)) return (erro = 'Todos os pedidos foram removidos. Inclua ao menos um pedido.');
-		const id = consolidacoes.adicionar({ campanhaId: +campId, data: new Date().toISOString().slice(0, 10), status: 'Aberta', excluidos });
+		const r = validarQuantidades(linhas, qtds);
+		erros = r.erros;
+		if (Object.keys(r.erros).length) return toast('Corrija os campos destacados.', 'erro');
+		if (!r.itens.length) return toast('Informe a quantidade de pelo menos um item.', 'erro');
+		const id = consolidacoes.adicionar({ campanhaId: +campId, data: new Date().toISOString().slice(0, 10), status: 'Aberta', itens: r.itens });
 		toast('Solicitações consolidadas com sucesso.');
 		goto(`/gestao/consolidacao/${id}`);
 	}
 </script>
 
-<PageHeader titulo="Consolidar solicitações" uc="RF06 · UC06.1 · UC06.1.1 · UC06.1.2 · UC06.1.3" />
-<Card class="mb-6 max-w-xl"><Select id="camp" label="Campanha" bind:value={campId} opcoes={$campanhas.map((c) => ({ valor: c.id, texto: c.nome }))} erro={erro} required /></Card>
-{#if campId && grupos.length}
-	<GruposConsolidados {grupos} editavel aoAlternar={alternar} />
-	<div class="mt-4 flex flex-wrap items-center justify-between gap-3"><p class="font-titulo text-xl font-bold text-marrom">Valor estimado: {moeda(valorGrupos(grupos))}</p>
-		<Button onclick={consolidar}>Consolidar</Button></div>
-{:else if campId}
-	<p role="alert" class="rounded-lg bg-aviso-claro p-4 font-medium text-aviso-texto">Não há pedidos para consolidar nesta campanha.</p>
-{/if}
+<Guard perfis={['gestor']}>
+	<PageHeader titulo="Consolidar solicitações" uc="RF06 · UC06.1 · UC06.1.1 · UC06.1.2" />
+	<form onsubmit={consolidar} novalidate class="flex flex-col gap-4">
+		<Card class="max-w-xl"><Select id="camp" icone={Megaphone} label="Campanha em consolidação" bind:value={campId} erro={erro} required
+			dica="Para consolidar, encerre antes os pedidos na tela da campanha."
+			opcoes={$campanhas.filter((c) => c.status === 'Em consolidação').map((c) => ({ valor: c.id, texto: c.nome }))} /></Card>
+		{#if campId && linhas.length}
+			<ConsolidacaoItens {linhas} bind:qtds {erros} />
+		{:else if campId}
+			<p role="alert" class="rounded-md bg-aviso-claro p-4 font-medium text-aviso-texto">Não há solicitações com saldo pendente nesta campanha.</p>
+		{/if}
+		<div class="acoes flex justify-end gap-3"><Button variante="contorno" href="/gestao/consolidacao"><X size={18} aria-hidden="true" />Cancelar</Button>
+			<Button type="submit"><Layers size={18} aria-hidden="true" />Consolidar</Button></div>
+	</form>
+</Guard>

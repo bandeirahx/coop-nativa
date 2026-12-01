@@ -32,7 +32,7 @@ UC03.3: Capacidade produtiva (produtor) — rota /produtor/capacidade
 
 RF04: Gerenciar Campanhas de Compras
 UC04.1: Criar Campanha — rota /gestao/campanhas/nova
-UC04.2: Editar Campanha — rota /gestao/campanhas/1/editar
+UC04.2: Editar Campanha — rota /gestao/campanhas/4/editar
 UC04.3: Consultar Campanha — rota /gestao/campanhas
 UC04.3: Detalhe da Campanha — rota /gestao/campanhas/1
 UC04.3: Campanhas abertas (produtor) — rota /produtor/campanhas
@@ -42,13 +42,13 @@ UC05.1: Registrar Pedido de Insumo — rota /gestao/pedidos/nova
 UC05.2: Consultar Pedido de Insumo — rota /gestao/pedidos
 UC05.2: Detalhe do Pedido — rota /gestao/pedidos/3
 UC05.2: Meus pedidos (produtor) — rota /produtor/pedidos
-UC05.3: Editar Pedido de Insumo — rota /gestao/pedidos/3/editar
+UC05.3: Editar Pedido de Insumo — rota /gestao/pedidos/13/editar
 
 RF06: Gerenciar Compras Coletivas
 UC06.1: Consolidar Solicitações — rota /gestao/consolidacao/nova
 UC06.2: Consultar Solicitações Consolidadas — rota /gestao/consolidacao
-UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/2
-UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/2
+UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/3
+UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/3
 —: Compras coletivas — rota /gestao/compras
 —: Nova compra coletiva — rota /gestao/compras/nova
 
@@ -60,10 +60,10 @@ UC07.3: Consultar Fornecedor — rota /gestao/fornecedores
 RF08: Gerenciar Recebimento de Insumos
 UC08.1: Registrar Recebimento — rota /gestao/recebimento/nova
 UC08.2: Consultar Recebimento — rota /gestao/recebimento
-UC08.3: Conferir Insumos Recebidos — rota /gestao/recebimento/1
+UC08.3: Conferir Insumos Recebidos — rota /gestao/recebimento/3/conferir
 
 RF09: Gerenciar Estoque
-UC09.1: Registrar Recebimento de Insumo (entrada no estoque) — rota /gestao/recebimento/nova
+UC09.1: Registrar Recebimento de Insumo (entrada no estoque) — rota /gestao/estoque/entrada
 UC09.2: Consultar Estoque — rota /gestao/estoque
 UC09.3: Atualizar Quantidade em Estoque — rota /gestao/estoque
 
@@ -85,5 +85,5 @@ UC12.3: Consultar Produtos no Catálogo — rota /gestao/catalogo
 RF13: Gerenciar Pedidos de Comercialização
 UC13.1: Registrar Pedido do Comprador — rota /gestao/comercializacao/nova
 UC13.2: Consultar Pedido — rota /gestao/comercializacao
-UC13.3: Atualizar Pedido — rota /gestao/comercializacao/2
+UC13.3: Atualizar Pedido — rota /gestao/comercializacao/2/editar
 —: Compradores — rota /gestao/compradores

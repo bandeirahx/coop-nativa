@@ -70,6 +70,9 @@ async function capturar(t, sufixo, acao) {
 	if (usuarios[t.perfil]) await ctx.addInitScript((u) => localStorage.setItem('nativa:usuario', JSON.stringify(u)), usuarios[t.perfil]);
 	const page = await ctx.newPage();
 	await page.goto(base + t.rota);
+	// espera a tela de verdade (sem isso, um carregamento lento vira print em branco)
+	await page.waitForSelector('h1', { timeout: 20000 });
+	await page.waitForLoadState('networkidle');
 	await page.waitForTimeout(900);
 	// barra inferior fixa do produtor sairia no meio da captura de página inteira
 	await page.addStyleTag({ content: 'nav[aria-label="Menu do produtor"]{position:static !important}' });

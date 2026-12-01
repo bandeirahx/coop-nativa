@@ -18,9 +18,9 @@
 <Guard perfis={['agricultor']}>
 	<div class="min-h-dvh bg-marrom-claro pb-24 text-[1.125rem] leading-[1.6] md:pb-8">
 		<header class="border-b border-borda bg-branco">
-			<div class="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2">
-				<a href="/produtor"><Logo rotulo="Nativa Coop – início" class="h-8 sm:h-9" /></a>
-				<div class="flex items-center gap-2">
+			<div class="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2">
+				<a href="/produtor"><Logo rotulo="Nativa Coop – início" class="h-6 min-[400px]:h-7 sm:h-9" /></a>
+				<div class="ml-auto flex items-center gap-1">
 					<AccessibilityBar />
 					<button type="button" class="btn-barra" onclick={() => { sair(); goto('/login'); }}><LogOut size={20} aria-hidden="true" /><span>Sair</span></button>
 				</div>

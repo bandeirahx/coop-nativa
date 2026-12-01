@@ -116,7 +116,7 @@
 		</Card>
 		<Card titulo="Cooperados participantes" icone={Users}>
 			<fieldset>
-				<legend class="mb-3 text-sm text-marrom">As cotas de cada participante são registradas agora e definem o limite dele (RN10).</legend>
+				<legend class="mb-3 text-sm text-marrom">As cotas de cada participante são registradas agora e definem os limites (RN10).</legend>
 				{#if erros.participantes}<p role="alert" class="mb-3 text-sm font-medium text-erro">{erros.participantes}</p>{/if}
 				<div class="grid gap-2 sm:grid-cols-2">
 					{#each candidatos as c (c.id)}

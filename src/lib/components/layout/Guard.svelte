@@ -9,7 +9,7 @@
 {#if $usuario && perfis.includes($usuario.perfil)}
 	{@render children()}
 {:else}
-	<main class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+	<main id="conteudo" tabindex="-1" class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
 		<ShieldAlert size={48} class="text-erro" aria-hidden="true" />
 		<h1 class="text-2xl">Acesso não permitido</h1>
 		<p class="text-marrom">

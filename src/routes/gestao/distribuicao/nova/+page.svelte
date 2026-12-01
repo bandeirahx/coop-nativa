@@ -8,7 +8,7 @@
 	import { saldo } from '#lib/utils/estoque.ts';
 	import { nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
-	import { CircleCheck, CircleX, CircleAlert } from 'lucide-svelte';
+	import { CircleCheck, CircleX, CircleAlert, ArrowLeft, ArrowRight, Check, List, Scale, X, ClipboardList, ShieldCheck, Calendar, Sprout, Users } from 'lucide-svelte';
 
 	type Verif = { rotulo: string; ok: boolean; msg: string };
 	let coopId = $state(''), insId = $state('');
@@ -78,36 +78,36 @@
 <PageHeader titulo="Registrar distribuição" uc="RF10: Gerenciar Distribuição de Insumos · UC10.1" />
 {#if registrada}
 	<Card class="max-w-2xl">
-		<p class="flex items-start gap-2 rounded-lg bg-aviso-claro p-4 font-medium text-aviso-texto"><CircleAlert size={22} class="mt-0.5 shrink-0" aria-hidden="true" />
+		<p class="flex items-start gap-2 rounded-md bg-aviso-claro p-4 font-medium text-aviso-texto"><CircleAlert size={22} class="mt-0.5 shrink-0" aria-hidden="true" />
 			<span>Distribuição #{registrada} registrada, mas <strong>ainda não houve baixa no estoque</strong>. A baixa acontece ao registrar a quantidade distribuída (UC10.2).</span></p>
-		<div class="mt-5 flex flex-wrap gap-3"><Button href="/gestao/distribuicao/{registrada}/quantidade">Registrar quantidade distribuída</Button><Button variante="contorno" href="/gestao/distribuicao">Ir para a lista</Button></div>
+		<div class="mt-5 flex flex-wrap gap-3"><Button href="/gestao/distribuicao/{registrada}/quantidade"><Scale size={18} aria-hidden="true" />Registrar quantidade distribuída</Button><Button variante="contorno" href="/gestao/distribuicao"><List size={18} aria-hidden="true" />Ir para a lista</Button></div>
 	</Card>
 {:else}
 	<form onsubmit={continuar} novalidate class="flex max-w-2xl flex-col gap-6">
-		<Card titulo="1. Dados da distribuição"><div class="grid gap-4 sm:grid-cols-2">
-			<Select id="coop" label="Cooperado" bind:value={coopId} erro={erros.coop} required opcoes={$cooperados.map((c) => ({ valor: c.id, texto: `${c.nome}${c.status === 'Inativo' ? ' (inativo)' : ''}` }))} />
-			<Select id="ins" label="Insumo" bind:value={insId} erro={erros.ins} required opcoes={$insumos.map((i) => ({ valor: i.id, texto: i.nome }))} />
-			<Input id="dt" label="Data da distribuição" type="date" bind:value={dataDist} erro={erros.data} required />
+		<Card titulo="1. Dados da distribuição" icone={ClipboardList}><div class="grid gap-4 sm:grid-cols-2">
+			<Select id="coop" icone={Users} label="Cooperado" bind:value={coopId} erro={erros.coop} required opcoes={$cooperados.map((c) => ({ valor: c.id, texto: `${c.nome}${c.status === 'Inativo' ? ' (inativo)' : ''}` }))} />
+			<Select id="ins" icone={Sprout} label="Insumo" bind:value={insId} erro={erros.ins} required opcoes={$insumos.map((i) => ({ valor: i.id, texto: i.nome }))} />
+			<Input id="dt" icone={Calendar} label="Data da distribuição" type="date" bind:value={dataDist} erro={erros.data} required />
 		</div>
-		{#if !verificacao}<div class="mt-5 flex justify-end gap-3"><Button variante="contorno" href="/gestao/distribuicao">Cancelar</Button><Button type="submit">Continuar</Button></div>{/if}</Card>
+		{#if !verificacao}<div class="acoes mt-5 flex justify-end gap-3"><Button variante="contorno" href="/gestao/distribuicao"><X size={18} aria-hidden="true" />Cancelar</Button><Button type="submit"><ArrowRight size={18} aria-hidden="true" />Continuar</Button></div>{/if}</Card>
 	</form>
 
 	{#if verificacao}
-		<Card titulo="2. Verificação do sistema" class="mt-6 max-w-2xl">
+		<Card titulo="2. Verificação do sistema" icone={ShieldCheck} class="mt-6 max-w-2xl">
 			<ul class="flex flex-col gap-3" aria-live="polite">
 				{#each verificacao as x}
-					<li class="flex items-start gap-3 rounded-lg p-3 {x.ok ? 'bg-verde-claro' : 'bg-erro-claro'}">
+					<li class="flex items-start gap-3 rounded-md p-3 {x.ok ? 'bg-verde-claro' : 'bg-erro-claro'}">
 						{#if x.ok}<CircleCheck size={22} class="mt-0.5 shrink-0 text-verde-escuro" aria-label="Verificado" />{:else}<CircleX size={22} class="mt-0.5 shrink-0 text-erro" aria-label="Com problema" />{/if}
 						<div><p class="font-semibold {x.ok ? 'text-verde-escuro' : 'text-erro'}">{x.rotulo}</p><p class="text-sm {x.ok ? 'text-marrom' : 'font-medium text-erro'}">{x.msg}</p></div>
 					</li>
 				{/each}
 			</ul>
 			{#if tudoOk && pedidoAutorizado}
-				<p class="mt-4 flex items-start gap-2 rounded-lg bg-aviso-claro p-3 text-sm font-medium text-aviso-texto"><CircleAlert size={20} class="mt-0.5 shrink-0" aria-hidden="true" /><span>Nesta etapa <strong>não há baixa no estoque</strong>. A baixa só ocorre ao registrar a quantidade distribuída (UC10.2).</span></p>
+				<p class="mt-4 flex items-start gap-2 rounded-md bg-aviso-claro p-3 text-sm font-medium text-aviso-texto"><CircleAlert size={20} class="mt-0.5 shrink-0" aria-hidden="true" /><span>Nesta etapa <strong>não há baixa no estoque</strong>. A baixa só ocorre ao registrar a quantidade distribuída (UC10.2).</span></p>
 			{/if}
-			<div class="mt-5 flex flex-wrap justify-end gap-3">
-				<Button variante="contorno" onclick={() => (verificacao = null)}>Voltar e corrigir</Button>
-				{#if tudoOk}<Button onclick={confirmar}>Confirmar registro</Button>{/if}
+			<div class="acoes mt-5 flex flex-wrap justify-end gap-3">
+				<Button variante="contorno" onclick={() => (verificacao = null)}><ArrowLeft size={18} aria-hidden="true" />Voltar e corrigir</Button>
+				{#if tudoOk}<Button onclick={confirmar}><Check size={18} aria-hidden="true" />Confirmar registro</Button>{/if}
 			</div>
 		</Card>
 	{/if}

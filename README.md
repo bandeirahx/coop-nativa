@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="logo.svg" alt="Logo Nativa Coop" width="160" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/logo-escuro.png" />
+  <img src="static/logo-claro.png" alt="Logo Nativa Coop" width="320" />
+</picture>
 
 # 🌱 Nativa Coop
 

@@ -1,9 +1,3 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/plus-jakarta-sans/600.css';
-@import '@fontsource/plus-jakarta-sans/700.css';
-@import '@fontsource/plus-jakarta-sans/800.css';
 @import 'tailwindcss';
 
 @theme {
@@ -15,6 +9,8 @@
 	--color-marrom-escuro: #281d1e;
 	--color-marrom-claro: #f5f2f2;
 	--color-borda: #e7e2e3;
+	/* contorno de campos e botões: 3:1 sobre o fundo (WCAG 1.4.11) */
+	--color-controle: #8d7f82;
 	--color-erro: #c62828;
 	--color-erro-claro: #fdeeee;
 	--color-aviso: #b26a00;
@@ -22,34 +18,49 @@
 	--color-aviso-texto: #8a5000;
 	--font-sans: 'Inter', system-ui, sans-serif;
 	--font-titulo: 'Plus Jakarta Sans', 'Inter', sans-serif;
-	--radius-card: 12px;
-	--shadow-suave: 0 1px 2px rgb(40 29 30 / 0.06), 0 2px 8px rgb(40 29 30 / 0.05);
+	--radius-card: 8px;
+	--shadow-flutuante: 0 8px 28px rgb(40 29 30 / 0.16);
 }
 
 html {
-	font-size: calc(16px * var(--escala-fonte, 1));
+	/* porcentagem respeita o tamanho de fonte escolhido pelo usuário no navegador */
+	font-size: calc(100% * var(--escala-fonte, 1));
+	scroll-padding-block: 5rem 6rem; /* o foco não fica escondido atrás de barras fixas */
 }
 body {
 	background: var(--color-branco);
 	color: var(--color-marrom-escuro);
 	font-family: var(--font-sans);
-	overflow-x: hidden;
+	overflow-wrap: break-word;
 }
+/* com texto ampliado, colunas de grid e flex podem encolher em vez de estourar a tela */
+:where(.grid, .flex) > * { min-width: 0; }
+h1, h2, h3, p, a, span, dd { overflow-wrap: anywhere; }
 h1, h2, h3, h4 {
 	font-family: var(--font-titulo);
 	color: var(--color-marrom);
 	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+p { text-wrap: pretty; }
+td, dd { font-variant-numeric: tabular-nums; }
+[tabindex='-1']:focus { outline: none; }
+/* sobre superfícies escuras o contorno de foco precisa ser claro */
+.fundo-escuro :focus-visible, html.alto-contraste .fundo-escuro :focus-visible { outline-color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+/* links de ação em tabelas e textos */
+@layer components {
+	.link { color: var(--color-verde-escuro); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.5rem; }
+	.link:hover { text-decoration-thickness: 2px; }
 }
 :focus-visible {
 	outline: 3px solid var(--color-marrom-escuro);
 	outline-offset: 2px;
 	border-radius: 4px;
-}
-
-/* Evita que qualquer elemento force rolagem horizontal em telas estreitas */
-@media (max-width: 639px) {
-	* { box-sizing: border-box; }
-	.min-w-0 { min-width: 0; }
 }
 
 /* Alto contraste: preto/branco com verde escuro */
@@ -59,6 +70,7 @@ html.alto-contraste {
 	--color-marrom: #000000;
 	--color-marrom-escuro: #000000;
 	--color-borda: #000000;
+	--color-controle: #000000;
 	--color-verde-claro: #ffffff;
 	--color-marrom-claro: #ffffff;
 }
@@ -66,14 +78,12 @@ html.alto-contraste :focus-visible {
 	outline-color: #b26a00;
 }
 
-/* Logo (SVG inline): cores por variável, trocam com o tema */
-:root {
-	--logo-texto: #2e1a17; --logo-solo: #3a221e;
-	--fe1: #7cb90f; --fe2: #2d7a05; --fd1: #3bb30a; --fd2: #007a00;
-}
-html.escuro, .logo-escuro {
-	--logo-texto: #f4ece9; --logo-solo: #d6b49c;
-	--fe1: #a3e635; --fe2: #4d9a0e; --fd1: #6fd01c; --fd2: #2f9a12;
+/* Logo: versão para fundo claro ou escuro. Em @layer para as utilitárias (hidden, h-*) prevalecerem */
+@layer components {
+	.logo { display: inline-block; }
+	.logo img { display: block; width: auto; height: 100%; object-fit: contain; }
+	.logo .logo-escuro, html.escuro .logo .logo-claro, .logo.logo-sobre-escuro .logo-claro { display: none; }
+	html.escuro .logo .logo-escuro, .logo.logo-sobre-escuro .logo-escuro { display: block; }
 }
 
 /* Modo escuro */
@@ -84,6 +94,7 @@ html.escuro {
 	--color-marrom-escuro: #f4ece9;
 	--color-marrom-claro: #261e1f;
 	--color-borda: #43373a;
+	--color-controle: #8c7b7f;
 	--color-verde: #5fae12;
 	--color-verde-escuro: #9fdc5a;
 	--color-verde-claro: #1e2c12;
@@ -92,52 +103,80 @@ html.escuro {
 	--color-aviso: #ffb74d;
 	--color-aviso-claro: #3a2a0d;
 	--color-aviso-texto: #ffd08a;
-	--shadow-suave: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+	--shadow-flutuante: 0 8px 28px rgb(0 0 0 / 0.6);
 }
 /* Superfícies sólidas que levam texto branco continuam escuras no tema escuro */
 html.escuro .text-branco, html.escuro .focus\:text-branco:focus { color: #ffffff; }
 html.escuro .\!text-branco, html.escuro .text-branco\! { --color-branco: #ffffff; }
 html.escuro [class*='text-branco/'] { color: rgb(255 255 255 / 0.75); }
 html.escuro .bg-verde { background-color: #3f7a06; }
+html.escuro .bg-erro { background-color: #b3261e; color: #ffffff; }
 html.escuro .bg-verde-escuro, html.escuro .hover\:bg-verde-escuro:hover, html.escuro .focus-visible\:bg-verde-escuro:focus-visible { background-color: #2f5e04; }
 html.escuro .bg-marrom { background-color: #3a2c2f; }
 html.escuro .bg-marrom-escuro, html.escuro .hover\:bg-marrom-escuro:hover, html.escuro .focus\:bg-marrom-escuro:focus { background-color: #0b0707; }
 html.escuro [class*='bg-marrom-escuro/'], html.escuro dialog::backdrop { background-color: rgb(0 0 0 / 0.65); }
 html.escuro.alto-contraste {
-	--color-branco: #000000; --color-marrom: #ffffff; --color-marrom-escuro: #ffffff; --color-borda: #ffffff;
+	--color-branco: #000000; --color-marrom: #ffffff; --color-marrom-escuro: #ffffff; --color-borda: #ffffff; --color-controle: #ffffff;
 	--color-verde-claro: #000000; --color-marrom-claro: #000000; --color-verde: #6fd01c; --color-verde-escuro: #b6f06a;
 }
 
-/* Tabelas viram cards empilhados no celular, cada linha em um bloco com borda */
+/* Celular: cada linha da tabela vira uma ficha. A 1ª célula é o título e as ações viram botões */
 @media (max-width: 639px) {
-	table.resp thead { display: none; }
-	table.resp, table.resp tbody, table.resp tr { display: block; width: 100%; }
+	/* cabeçalho some só visualmente: leitores de tela continuam anunciando as colunas */
+	table.resp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	table.resp, table.resp caption, table.resp tbody { display: block; width: 100%; }
+	table.resp tbody { background: transparent; }
 	table.resp tr {
 		display: block;
+		background: var(--color-branco);
 		border: 1px solid var(--color-borda);
 		border-radius: var(--radius-card);
-		margin: 0 0 0.75rem 0;
-		padding: 0;
+		margin-bottom: 0.75rem;
 		overflow: hidden;
 	}
 	table.resp td {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		border: none;
-		border-bottom: 1px solid var(--color-marrom-claro);
-		padding: 0.6rem 1rem !important;
+		gap: 1rem;
 		width: 100%;
-		text-align: left;
+		padding: 0.5rem 1rem !important;
+		text-align: right;
 	}
-	table.resp td:last-child { border-bottom: none; }
-	/* quando há data-label, mostra o rótulo à esquerda e o valor à direita */
 	table.resp td::before {
 		content: attr(data-label);
-		font-weight: 700;
-		font-size: 0.75rem;
+		font-weight: 500;
+		font-size: 0.875rem;
 		color: var(--color-marrom);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		text-align: left;
 	}
+	table.resp td:first-child { border-bottom: 1px solid var(--color-borda); font-weight: 700; font-size: 1rem; padding-block: 0.75rem !important; }
+	table.resp td[colspan] { justify-content: center; text-align: center; }
+	table.resp td[colspan]::before, table.resp td[data-label='Ações']::before { content: none; }
+	table.resp td[data-label='Ações'] { padding-block: 0.75rem !important; }
+	table.resp td[data-label='Ações'] > span { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+	table.resp td[data-label='Ações'] :is(a, button) {
+		display: flex;
+		width: 100%;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		border: 1px solid var(--color-controle);
+		border-radius: 0.375rem;
+		text-decoration: none;
+	}
+
+	/* ações de formulário e de topo: largura total, fáceis de tocar */
+	.acoes { flex-direction: column-reverse; align-items: stretch; }
+	.acoes > * { width: 100%; }
+	.acoes-topo { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.acoes-topo > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* botão de barra no celular: ícone em cima, nome embaixo */
+@layer components {
+	.btn-barra { display: inline-flex; min-height: 3rem; min-width: 3rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; border-radius: 0.375rem; padding: 0.25rem 0.375rem; font-size: 0.6875rem; line-height: 1.1; font-weight: 600; color: var(--color-marrom); }
+	.btn-barra:hover { background: var(--color-marrom-claro); }
+	@media (min-width: 640px) { .btn-barra { flex-direction: row; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.75rem; font-size: 0.875rem; } }
 }

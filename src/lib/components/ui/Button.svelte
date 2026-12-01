@@ -8,17 +8,18 @@
 		href?: string;
 		children: Snippet;
 	};
-	let { variante = 'primario', grande = false, href, children, class: cls = '', ...resto }: Props = $props();
+	let { variante = 'primario', grande = false, href, children, class: cls = '', type = 'button', ...resto }: Props = $props();
 
 	const base =
-		'inline-flex items-center justify-center gap-2 rounded-lg font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
-	const tam = $derived(grande ? 'min-h-14 px-6 text-[1.25rem]' : 'min-h-11 px-4 text-[1.17rem]');
+		'inline-flex items-center justify-center gap-2 rounded-md border text-center font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-50';
+	const tam = $derived(grande ? 'min-h-13 px-6 py-2 text-lg' : 'min-h-11 px-4 py-2 text-[0.9375rem]');
+	// verde-escuro com texto branco: contraste 5,2:1 (AA em qualquer tamanho)
 	const cor = $derived(
 		{
-			primario: 'bg-verde text-branco hover:bg-verde-escuro focus-visible:bg-verde-escuro',
-			secundario: 'bg-marrom text-branco hover:bg-marrom-escuro',
-			contorno: 'border border-borda bg-branco text-marrom hover:bg-marrom-claro',
-			perigo: 'bg-erro text-branco hover:opacity-90'
+			primario: 'border-transparent bg-verde-escuro text-branco hover:brightness-85',
+			secundario: 'border-transparent bg-marrom text-branco hover:bg-marrom-escuro',
+			contorno: 'border-controle bg-branco text-marrom-escuro hover:bg-marrom-claro',
+			perigo: 'border-transparent bg-erro text-branco hover:brightness-85'
 		}[variante]
 	);
 </script>
@@ -26,5 +27,5 @@
 {#if href}
 	<a {href} class="{base} {tam} {cor} {cls}">{@render children()}</a>
 {:else}
-	<button class="{base} {tam} {cor} {cls}" {...resto}>{@render children()}</button>
+	<button {type} class="{base} {tam} {cor} {cls}" {...resto}>{@render children()}</button>
 {/if}

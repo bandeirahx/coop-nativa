@@ -6,7 +6,7 @@
 	import { compras } from '#lib/stores/dados.ts';
 	import { nomeFornecedor } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
-	import { Plus } from 'lucide-svelte';
+	import { Plus, Eye } from 'lucide-svelte';
 </script>
 
 <PageHeader titulo="Compras coletivas" uc="RF06: Gerenciar Compras Coletivas">
@@ -16,6 +16,6 @@
 	{#each $compras as c}
 		<tr><td data-label="Nº">#{c.id}</td><td data-label="Consolidação">#{c.consolidacaoId}</td><td data-label="Fornecedor">{nomeFornecedor(c.fornecedorId)}</td><td data-label="Data">{data(c.data)}</td>
 			<td data-label="Valor total">{moeda(c.valorTotal)}</td><td data-label="Situação"><Badge status={c.status === 'Pendente' ? 'Pendente' : 'Recebida'} /></td>
-			<td data-label="Ações"><a class="font-semibold text-verde-escuro underline" href="/gestao/compras/{c.id}">Ver</a></td></tr>
+			<td data-label="Ações"><a class="link" href="/gestao/compras/{c.id}"><Eye size={16} aria-hidden="true" />Ver<span class="sr-only"> compra {c.id}</span></a></td></tr>
 	{/each}
 </Table>

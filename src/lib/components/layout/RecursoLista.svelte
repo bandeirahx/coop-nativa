@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Filtros from '#lib/components/ui/Filtros.svelte';
 	import PageHeader from './PageHeader.svelte';
 	import Table from '#lib/components/ui/Table.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
@@ -9,7 +10,7 @@
 	import { podeEscrever } from '#lib/nav.ts';
 	import { rotuloNovo, type Recurso } from '#lib/recursos.ts';
 	import { untrack } from 'svelte';
-	import { Plus, Eye } from 'lucide-svelte';
+	import { Plus, Eye, Eraser, Calendar, Search, Filter } from 'lucide-svelte';
 
 	let { r }: { r: Recurso } = $props();
 	const itens = $derived(r.store);
@@ -35,26 +36,26 @@
 	{#snippet acoes()}{#if escreve && r.uc.cadastrar}<Button href="/gestao/{r.slug}/nova"><Plus size={18} aria-hidden="true" />{rotuloNovo(r)}</Button>{/if}{/snippet}
 </PageHeader>
 
-<div class="mb-4 grid gap-3 rounded-[var(--radius-card)] border border-borda bg-branco p-4 sm:grid-cols-2 lg:grid-cols-4">
-	<Input id="busca" label="Buscar" placeholder="Digite para buscar" bind:value={busca} />
+<Filtros class="sm:grid-cols-2 lg:grid-cols-4" ativos={[busca, de, ate, ...Object.values(filtros)].filter(Boolean).length}>
+	<Input id="busca" icone={Search} label="Buscar" placeholder="Digite para buscar" bind:value={busca} />
 	{#each r.filtros ?? [] as f}
-		<Select id="f-{f.chave}" label={f.rotulo} placeholder="Todos" opcoes={f.opcoes()} bind:value={filtros[f.chave]} />
+		<Select id="f-{f.chave}" icone={Filter} label={f.rotulo} placeholder="Todos" opcoes={f.opcoes()} bind:value={filtros[f.chave]} />
 	{/each}
 	{#if r.periodo}
-		<Input id="de" label="Período – de" type="date" bind:value={de} />
-		<Input id="ate" label="Período – até" type="date" bind:value={ate} />
+		<Input id="de" icone={Calendar} label="Período – de" type="date" bind:value={de} />
+		<Input id="ate" icone={Calendar} label="Período – até" type="date" bind:value={ate} />
 	{/if}
-	<div class="flex items-end"><Button variante="contorno" onclick={limpar}>Limpar filtros</Button></div>
-</div>
+	<div class="flex items-end"><Button variante="contorno" onclick={limpar}><Eraser size={18} aria-hidden="true" />Limpar filtros</Button></div>
+</Filtros>
 
-<Table colunas={[...r.colunas.map((c) => c.rotulo), 'Ações']} vazia={lista.length === 0} vazio="Nenhum registro encontrado.">
+<Table legenda={r.titulo} colunas={[...r.colunas.map((c) => c.rotulo), 'Ações']} vazia={lista.length === 0} vazio="Nenhum registro encontrado.">
 	{#each lista as x (x.id)}
 		<tr>
 			{#each r.colunas as c}
 				<td data-label={c.rotulo}>{#if c.badge}<Badge status={String(c.v(x))} />{:else}{c.v(x)}{/if}</td>
 			{/each}
-			<td data-label="Ações"><a href="/gestao/{r.slug}/{x.id}" class="inline-flex items-center gap-1 font-semibold text-verde-escuro underline"><Eye size={16} aria-hidden="true" />Ver<span class="sr-only"> {r.nome(x)}</span></a></td>
+			<td data-label="Ações"><a href="/gestao/{r.slug}/{x.id}" class="link"><Eye size={16} aria-hidden="true" />Ver<span class="sr-only"> {r.nome(x)}</span></a></td>
 		</tr>
 	{/each}
 </Table>
-<p class="mt-3 text-xs text-marrom">{lista.length} registro(s)</p>
+<p class="mt-3 text-sm text-marrom" role="status">{lista.length === 1 ? '1 registro' : `${lista.length} registros`}</p>

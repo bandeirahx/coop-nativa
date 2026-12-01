@@ -10,7 +10,7 @@
 	import { usuario } from '#lib/stores/auth.ts';
 	import { nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
-	import { ArrowLeft, Pencil } from 'lucide-svelte';
+	import { ArrowLeft, Pencil, Info } from 'lucide-svelte';
 	const c = $derived($campanhas.find((x) => x.id === Number(page.params.id)));
 </script>
 
@@ -19,7 +19,7 @@
 		{#snippet acoes()}<Button href="/gestao/campanhas" variante="contorno"><ArrowLeft size={16} aria-hidden="true" />Voltar</Button>
 			{#if $usuario?.perfil === 'gestor'}<Button href="/gestao/campanhas/{c.id}/editar"><Pencil size={16} aria-hidden="true" />Editar</Button>{/if}{/snippet}
 	</PageHeader>
-	<Card titulo="Dados" class="mb-6 max-w-3xl">
+	<Card titulo="Dados" icone={Info} class="mb-6 max-w-3xl">
 		<dl class="grid gap-4 sm:grid-cols-3">
 			<div><dt class="text-sm font-semibold text-marrom">Início</dt><dd>{data(c.dataInicio)}</dd></div>
 			<div><dt class="text-sm font-semibold text-marrom">Término</dt><dd>{data(c.dataFim)}</dd></div>

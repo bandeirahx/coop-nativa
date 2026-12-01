@@ -6,7 +6,7 @@
 	import { recebimentos, compras } from '#lib/stores/dados.ts';
 	import { nomeFornecedor } from '#lib/utils/nomes.ts';
 	import { data } from '#lib/utils/formato.ts';
-	import { Plus, TriangleAlert } from 'lucide-svelte';
+	import { Plus, TriangleAlert, Eye } from 'lucide-svelte';
 	const diverge = (r: any) => r.itens.some((i: any) => i.recebida !== i.prevista);
 </script>
 
@@ -18,6 +18,6 @@
 		{@const c = $compras.find((x) => x.id === r.compraId)}
 		<tr><td data-label="Nº">#{r.id}</td><td data-label="Compra">#{r.compraId}</td><td data-label="Fornecedor">{c ? nomeFornecedor(c.fornecedorId) : '—'}</td><td data-label="Data">{data(r.data)}</td>
 			<td data-label="Conferência">{#if diverge(r)}<span class="inline-flex items-center gap-1 font-semibold text-aviso-texto"><TriangleAlert size={16} aria-hidden="true" />Com divergência</span>{:else}<Badge status="Aprovado/Pago" />{/if}</td>
-			<td data-label="Ações"><a class="font-semibold text-verde-escuro underline" href="/gestao/recebimento/{r.id}">Ver</a></td></tr>
+			<td data-label="Ações"><a class="link" href="/gestao/recebimento/{r.id}"><Eye size={16} aria-hidden="true" />Ver<span class="sr-only"> recebimento {r.id}</span></a></td></tr>
 	{/each}
 </Table>

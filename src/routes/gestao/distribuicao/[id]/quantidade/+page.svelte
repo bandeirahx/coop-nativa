@@ -11,7 +11,7 @@
 	import { limiteCotas } from '#lib/utils/regras.ts';
 	import { nomeCoop, nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
-	import { ArrowLeft } from 'lucide-svelte';
+	import { ArrowLeft, PackageCheck, X, Scale } from 'lucide-svelte';
 
 	const d = $derived($distribuicoes.find((x) => x.id === Number(page.params.id)));
 	const item = $derived(d?.itens[0]);
@@ -69,14 +69,14 @@
 					<div><dt class="text-sm font-semibold text-marrom">Pedido</dt><dd>#{d.pedidoId} · {pedido?.status}</dd></div>
 				</dl>
 				<div class="mt-5 grid gap-3 sm:grid-cols-2">
-					<div class="rounded-lg bg-verde-claro p-4"><p class="text-sm font-semibold text-marrom">Estoque disponível</p><p class="font-titulo text-3xl font-extrabold text-verde-escuro">{disponivel}</p></div>
-					<div class="rounded-lg bg-verde-claro p-4"><p class="text-sm font-semibold text-marrom">Limite restante pelas cotas (RN10)</p><p class="font-titulo text-3xl font-extrabold text-verde-escuro">{restante}</p><p class="text-xs text-marrom">limite {limite} − já entregue {jaEntregue}</p></div>
+					<div class="rounded-md bg-verde-claro p-4"><p class="text-sm font-semibold text-marrom">Estoque disponível</p><p class="font-titulo text-3xl font-extrabold text-verde-escuro">{disponivel}</p></div>
+					<div class="rounded-md bg-verde-claro p-4"><p class="text-sm font-semibold text-marrom">Limite restante pelas cotas (RN10)</p><p class="font-titulo text-3xl font-extrabold text-verde-escuro">{restante}</p><p class="text-xs text-marrom">limite {limite} − já entregue {jaEntregue}</p></div>
 				</div>
 			</Card>
 			<Card>
-				{#if erro}<p role="alert" class="mb-4 rounded-lg bg-erro-claro p-3 text-sm font-medium text-erro">{erro}</p>{/if}
-				<Input id="qtd" label="Quantidade distribuída" type="number" bind:value={qtd} required dica="A baixa no estoque será feita uma única vez ao confirmar." />
-				<div class="mt-5 flex justify-end gap-3"><Button variante="contorno" href="/gestao/distribuicao">Cancelar</Button><Button type="submit" disabled={confirmado}>Confirmar distribuição</Button></div>
+				{#if erro}<p role="alert" class="mb-4 rounded-md bg-erro-claro p-3 text-sm font-medium text-erro">{erro}</p>{/if}
+				<Input id="qtd" icone={Scale} label="Quantidade distribuída" type="number" bind:value={qtd} required dica="A baixa no estoque será feita uma única vez ao confirmar." />
+				<div class="acoes mt-5 flex justify-end gap-3"><Button variante="contorno" href="/gestao/distribuicao"><X size={18} aria-hidden="true" />Cancelar</Button><Button type="submit" disabled={confirmado}><PackageCheck size={18} aria-hidden="true" />Confirmar distribuição</Button></div>
 			</Card>
 		</form>
 	{/if}

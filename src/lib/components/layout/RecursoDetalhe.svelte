@@ -9,7 +9,7 @@
 	import { logCotas, cooperados } from '#lib/stores/dados.ts';
 	import { data } from '#lib/utils/formato.ts';
 	import { valorLegivel, type Recurso } from '#lib/recursos.ts';
-	import { Pencil, ArrowLeft } from 'lucide-svelte';
+	import { Pencil, ArrowLeft, History, Info } from 'lucide-svelte';
 
 	let { r, id }: { r: Recurso; id: number } = $props();
 	const todos = $derived(r.store);
@@ -29,7 +29,7 @@
 			{#if escreve && r.uc.editar}<Button href="/gestao/{r.slug}/{x.id}/editar"><Pencil size={16} aria-hidden="true" />Editar</Button>{/if}
 		{/snippet}
 	</PageHeader>
-	<Card titulo="Dados" class="max-w-3xl">
+	<Card titulo="Dados" icone={Info} class="max-w-3xl">
 		<dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
 			{#each r.campos.filter((c) => c.tipo !== 'virtual') as c}
 				<div><dt class="text-sm font-semibold text-marrom">{c.rotulo}</dt>
@@ -38,7 +38,7 @@
 		</dl>
 	</Card>
 	{#if r.slug === 'cooperados'}
-		<Card titulo="Histórico de alterações de cotas" class="mt-6 max-w-3xl">
+		<Card titulo="Histórico de alterações de cotas" icone={History} class="mt-6 max-w-3xl">
 			{#if historico.length === 0}<p class="text-sm text-marrom">Nenhuma alteração de cotas registrada.</p>
 			{:else}<ul class="divide-y divide-borda text-sm">
 				{#each historico as l}<li class="py-2"><strong>{l.de} → {l.para} cotas</strong> · {l.por} em {data(l.em)}<br /><span class="text-marrom">Justificativa: {l.justificativa}</span></li>{/each}

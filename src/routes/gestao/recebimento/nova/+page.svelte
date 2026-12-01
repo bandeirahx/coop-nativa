@@ -11,7 +11,7 @@
 	import { movimentar } from '#lib/utils/estoque.ts';
 	import { nomeFornecedor, nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
-	import { TriangleAlert, CircleCheck } from 'lucide-svelte';
+	import { TriangleAlert, CircleCheck, PackageCheck, X, ClipboardCheck, MessageSquare, ShoppingCart } from 'lucide-svelte';
 
 	let compraId = $state(page.url.searchParams.get('compra') ?? '');
 	let obs = $state('');
@@ -40,14 +40,14 @@
 
 <PageHeader titulo="Registrar recebimento" uc="RF08 · UC08.1 · UC08.3 (conferência) · RF09 · UC09.1" />
 <form onsubmit={salvar} novalidate class="flex max-w-4xl flex-col gap-6">
-	<Card><Select id="compra" label="Compra coletiva pendente" bind:value={compraId} erro={erro} required
+	<Card><Select id="compra" icone={ShoppingCart} label="Compra coletiva pendente" bind:value={compraId} erro={erro} required
 		opcoes={$compras.filter((c) => c.status === 'Pendente').map((c) => ({ valor: c.id, texto: `#${c.id} · ${nomeFornecedor(c.fornecedorId)}` }))} /></Card>
 	{#if compra}
-		<Card titulo="Conferência item a item">
+		<Card titulo="Conferência item a item" icone={ClipboardCheck}>
 			<div class="flex flex-col gap-3">
 				{#each previstas as g}
 					{@const rec = Number(recebidas[g.insumoId] || 0)}
-					<div class="grid items-center gap-3 rounded-lg bg-marrom-claro p-3 sm:grid-cols-[2fr_1fr_1fr_1.2fr]">
+					<div class="grid items-center gap-3 border-b border-borda pb-4 sm:grid-cols-[2fr_1fr_1fr_1.2fr]">
 						<p class="font-semibold">{nomeInsumo(g.insumoId)}</p>
 						<p class="text-sm"><span class="font-semibold text-marrom">Previsto</span><br />{g.total} {unidadeInsumo(g.insumoId)}</p>
 						<Input id="r{g.insumoId}" label="Recebido" type="number" value={recebidas[g.insumoId] ?? ''} oninput={(e) => (recebidas[g.insumoId] = e.currentTarget.value === '' ? '' : Number(e.currentTarget.value))} />
@@ -56,8 +56,8 @@
 					</div>
 				{/each}
 			</div>
-			<div class="mt-4"><Input id="obs" label="Observação" bind:value={obs} dica="Descreva divergências ou avarias, se houver." /></div>
+			<div class="mt-4"><Input id="obs" icone={MessageSquare} label="Observação" bind:value={obs} dica="Descreva divergências ou avarias, se houver." /></div>
 		</Card>
 	{/if}
-	<div class="flex justify-end gap-3"><Button variante="contorno" href="/gestao/recebimento">Cancelar</Button><Button type="submit" disabled={salvando}>Confirmar recebimento</Button></div>
+	<div class="acoes flex justify-end gap-3"><Button variante="contorno" href="/gestao/recebimento"><X size={18} aria-hidden="true" />Cancelar</Button><Button type="submit" disabled={salvando}><PackageCheck size={18} aria-hidden="true" />Confirmar recebimento</Button></div>
 </form>

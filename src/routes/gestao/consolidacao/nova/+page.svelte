@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Layers, Megaphone } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import PageHeader from '#lib/components/layout/PageHeader.svelte';
 	import GruposConsolidados from '#lib/components/layout/GruposConsolidados.svelte';
@@ -27,11 +28,11 @@
 </script>
 
 <PageHeader titulo="Consolidar solicitações" uc="RF06 · UC06.1 · UC06.1.1 · UC06.1.2 · UC06.1.3" />
-<Card class="mb-6 max-w-xl"><Select id="camp" label="Campanha" bind:value={campId} opcoes={$campanhas.map((c) => ({ valor: c.id, texto: c.nome }))} erro={erro} required /></Card>
+<Card class="mb-6 max-w-xl"><Select id="camp" icone={Megaphone} label="Campanha" bind:value={campId} opcoes={$campanhas.map((c) => ({ valor: c.id, texto: c.nome }))} erro={erro} required /></Card>
 {#if campId && grupos.length}
 	<GruposConsolidados {grupos} editavel aoAlternar={alternar} />
 	<div class="mt-4 flex flex-wrap items-center justify-between gap-3"><p class="font-titulo text-xl font-bold text-marrom">Valor estimado: {moeda(valorGrupos(grupos))}</p>
-		<Button onclick={consolidar}>Consolidar</Button></div>
+		<Button onclick={consolidar}><Layers size={18} aria-hidden="true" />Consolidar</Button></div>
 {:else if campId}
-	<p role="alert" class="rounded-lg bg-aviso-claro p-4 font-medium text-aviso-texto">Não há pedidos para consolidar nesta campanha.</p>
+	<p role="alert" class="rounded-md bg-aviso-claro p-4 font-medium text-aviso-texto">Não há pedidos para consolidar nesta campanha.</p>
 {/if}

@@ -82,6 +82,10 @@ UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/3
     Consolidação #3 (Pecuária leiteira – Ração): produtos somados com valor estimado e botões Atualizar quantidades e Gerar compra coletiva.
 UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/3
     Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro, total consolidado (30 sacos) e o Pedido #11 que compõe a quantidade.
+UC06.1.2: Identificar Lista de Pedidos — rota /gestao/consolidacao/3
+    Identificação da lista de pedidos de cada produto na consolidação #3: cada pedido (cooperado e quantidade) que compõe o total consolidado.
+UC06.1.3: Atualizar Lista de Pedidos — rota /gestao/consolidacao/3
+    Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".
 —: Compras coletivas — rota /gestao/compras
     Compras coletivas: número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva".
 —: Nova compra coletiva — rota /gestao/compras/nova
@@ -109,7 +113,7 @@ UC09.1: Registrar Recebimento de Insumo (entrada no estoque) — rota /gestao/es
 UC09.2: Consultar Estoque — rota /gestao/estoque
     Consulta de estoque: aba Saldos (insumo, saldo, mínimo e situação adequado ou estoque baixo) e aba Movimentações.
 UC09.3: Atualizar Quantidade em Estoque — rota /gestao/estoque
-    Atualização de quantidade em estoque: o botão "Atualizar quantidade" em cada insumo da tela de saldos.
+    Atualização de quantidade em estoque: ao clicar em "Atualizar quantidade", abre a janela com o insumo, a nova quantidade e o motivo do ajuste (gera uma movimentação com identificador único).
 
 RF10: Gerenciar Distribuição de Insumos
 UC10.1: Registrar Distribuição — rota /gestao/distribuicao/nova

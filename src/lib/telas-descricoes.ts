@@ -1,6 +1,6 @@
 import type { Tela } from './telas.ts';
 
-/** Descrição de cada tela, indexada por `UC|rota` (UC06.1.1/UC06.3 e UC09.2/UC09.3 compartilham a mesma rota). */
+/** Descrição de cada tela, indexada por `UC|rota` (várias telas compartilham a mesma rota). */
 export const descricoes: Record<string, string> = {
 	'—|/': 'Página pública da cooperativa: apresentação da Nativa Coop, botões "Quero ser cooperado" e "Acessar o sistema", números da cooperativa (cooperados, municípios, produção da safra) e galeria de fotos.',
 	'—|/login': 'Entrada do sistema: campos de CPF, CNPJ ou e-mail e senha, link "Esqueci minha senha" e acesso de demonstração com os três perfis (gestor, equipe operacional e agricultor).',
@@ -41,6 +41,8 @@ export const descricoes: Record<string, string> = {
 	'UC06.2|/gestao/consolidacao': 'Consulta de consolidações: número, campanha, data, quantidade de insumos, valor estimado e situação, com link para ver cada consolidação.',
 	'UC06.3|/gestao/consolidacao/3': 'Consolidação #3 (Pecuária leiteira – Ração): produtos somados com valor estimado e botões Atualizar quantidades e Gerar compra coletiva.',
 	'UC06.1.1|/gestao/consolidacao/3': 'Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro, total consolidado (30 sacos) e o Pedido #11 que compõe a quantidade.',
+	'UC06.1.2|/gestao/consolidacao/3': 'Identificação da lista de pedidos de cada produto na consolidação #3: cada pedido (cooperado e quantidade) que compõe o total consolidado.',
+	'UC06.1.3|/gestao/consolidacao/3': 'Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".',
 	'—|/gestao/compras': 'Compras coletivas: número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva".',
 	'—|/gestao/compras/nova': 'Nova compra coletiva: escolhe a consolidação e o fornecedor e registra a compra.',
 
@@ -54,7 +56,7 @@ export const descricoes: Record<string, string> = {
 
 	'UC09.1|/gestao/estoque/entrada': 'Entrada no estoque: escolhe um recebimento conferido e mostra, por insumo, o saldo atual, a quantidade de entrada e o saldo após a entrada.',
 	'UC09.2|/gestao/estoque': 'Consulta de estoque: aba Saldos (insumo, saldo, mínimo e situação adequado ou estoque baixo) e aba Movimentações.',
-	'UC09.3|/gestao/estoque': 'Atualização de quantidade em estoque: o botão "Atualizar quantidade" em cada insumo da tela de saldos.',
+	'UC09.3|/gestao/estoque': 'Atualização de quantidade em estoque: ao clicar em "Atualizar quantidade", abre a janela com o insumo, a nova quantidade e o motivo do ajuste (gera uma movimentação com identificador único).',
 
 	'UC10.1|/gestao/distribuicao/nova': 'Registro de distribuição: dados (cooperado, insumo, data) e verificação do sistema (cooperado ativo, insumo cadastrado, pedido autorizado com pagamento confirmado e estoque disponível).',
 	'UC10.2|/gestao/distribuicao/2/quantidade': 'Registro da quantidade distribuída na distribuição #2: cooperado e cotas, insumo, quantidade prevista, pedido, estoque disponível e limite restante pelas cotas (RN10).',

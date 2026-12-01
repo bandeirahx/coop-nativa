@@ -1,8 +1,12 @@
 // Captura prints de todas as telas (gestão 1440x900, produtor 390x844) em prints/
 // Uso: npm run dev (em outro terminal) e depois npm run prints
 import { chromium } from 'playwright';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { telas, nomeArquivo } from '../src/lib/telas.ts';
+import { descricaoDe, excecoes } from '../src/lib/telas-descricoes.ts';
+
+const perfis = { publico: 'Público', gestor: 'Gestor', operacional: 'Operacional', agricultor: 'Agricultor (produtor)' };
+const registros = [];
 
 const base = process.env.BASE_URL ?? 'http://localhost:5173';
 const usuarios = {
@@ -84,6 +88,11 @@ async function capturar(t, sufixo, acao) {
 	const nome = nomeArquivo(t).replace('.png', sufixo + '.png');
 	await page.screenshot({ path: `prints/${nome}`, fullPage: cheia });
 	await ctx.close();
+	const textoBase = descricaoDe(t);
+	const descricao = sufixo === '-preenchido' ? `${textoBase} Capturada com o formulário preenchido com dados de exemplo.`
+		: sufixo === '-excecao' ? `${textoBase} Fluxo de exceção: ${excecoes[t.rota] ?? 'mostra a mensagem de erro do caso de uso.'}`
+		: textoBase;
+	registros.push({ t, nome, sufixo, mobile, cheia, descricao });
 	console.log('✔', nome);
 }
 
@@ -94,3 +103,16 @@ for (const t of telas) {
 	if (v?.excecao) await capturar(t, '-excecao', v.excecao);
 }
 await browser.close();
+
+// índice dos prints: nome da tela, requisito/caso de uso, rota, perfil, tamanho e descrição
+const variante = { '': 'Tela', '-preenchido': 'Preenchida', '-excecao': 'Exceção' };
+let md = '# Prints das telas — Nativa Coop\n\nGerado por `npm run prints` (não editar à mão). Telas de gestão em 1440×900; telas do produtor em 390×844 (celular). Descrições em `src/lib/telas-descricoes.ts`.\n';
+let atual = '';
+for (const { t, nome, sufixo, mobile, cheia, descricao } of registros) {
+	const cab = t.rf === 'Geral' ? 'Geral — páginas públicas e design' : `${t.rf} — ${t.rfTitulo}`;
+	if (cab !== atual) { md += `\n## ${cab}\n\n| Print | Tela | UC | Variante | Rota | Perfil | Formato | Descrição |\n|---|---|---|---|---|---|---|---|\n`; atual = cab; }
+	const formato = `${mobile ? '390×844' : '1440×900'}${cheia ? ' (página inteira)' : ''}`;
+	md += `| [${nome}](${nome}) | ${t.titulo} | ${t.uc} | ${variante[sufixo]} | \`${t.rota}\` | ${perfis[t.perfil]} | ${formato} | ${descricao.replaceAll('|', '/')} |\n`;
+}
+writeFileSync('prints/README.md', md);
+console.log('prints/README.md gerado com', registros.length, 'prints');

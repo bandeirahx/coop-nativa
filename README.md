@@ -41,7 +41,7 @@ O protótipo é navegável e usa dados simulados no `localStorage`, sem backend.
 | **Painel de gestão** | **Início do produtor** |
 | ![Painel de gestão](prints/Geral-Painel-de-gestao.png) | ![Início do produtor](prints/Geral-Inicio-do-produtor.png) |
 
-A lista completa das telas por requisito está em [TELAS.md](TELAS.md) e as capturas ficam na pasta [prints/](prints).
+A lista completa das telas por requisito, com a descrição de cada uma, está em [TELAS.md](TELAS.md). As capturas ficam na pasta [prints/](prints), com o índice [prints/README.md](prints/README.md) (nome, caso de uso, rota, perfil e descrição de cada print).
 
 ## 🧩 Módulos
 

@@ -63,7 +63,7 @@ Exceções com mensagem na tela: documento inválido/duplicado, cotas inválidas
 
 ## Material para o documento
 - `/telas`: índice navegável por RF → UC. `TELAS.md`: lista no formato do grupo (`npm run telas`).
-- `npm run prints` (com `npm run dev` ligado): 79 capturas em `prints/` (gestão 1440×900, produtor 390×844).
+- `npm run prints` (com `npm run dev` ligado): 75 capturas em `prints/` (gestão 1440×900, produtor 390×844) e o índice `prints/README.md` com nome, UC, rota, perfil e descrição de cada uma.
 
 ## Ajustes pós-entrega (prints e UC10.1)
 - [x] `scripts/prints.mjs`: contexto com `locale: pt-BR` e `timezoneId: America/Araguaina`. Como o Chromium headless ainda exibe `<input type=date>` como mm/dd/aaaa, o script troca esses campos por texto dd/mm/aaaa só no momento da captura.
@@ -84,7 +84,7 @@ Exceções com mensagem na tela: documento inválido/duplicado, cotas inválidas
 - Celular: navegação inferior na gestão, filtros recolhíveis, tabelas como fichas, ações em largura total e menu na landing.
 - Ícones (sempre com texto) em botões, títulos, campos, status e cartões.
 - Landing: novas seções de vantagens, dúvidas frequentes e chamada final, só com informações que o sistema já tem (o grupo deve revisar os textos).
-- Os arquivos em `prints/` são anteriores a esta revisão (gerar de novo com `npm run prints`).
+- Os prints em `prints/` foram regenerados em 01/12 com as telas atuais. Cada um tem nome, UC, rota, perfil e descrição em `prints/README.md`; as descrições ficam em `src/lib/telas-descricoes.ts`.
 
 ## Correções de regras (01/12)
 - Pedido de insumo nasce "Registrado" em todo o sistema (filtro, painel e área do produtor).

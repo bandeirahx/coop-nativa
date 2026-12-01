@@ -144,7 +144,7 @@ O projeto já tem o arquivo `vercel.json`. Basta importar o repositório na [Ver
 
 | Nome | GitHub |
 | --- | --- |
-| Isadora Martins Barbosa | `@________` |
+| Isadora Martins Barbosa | [@cohhenn863](https://github.com/cohhenn863) |
 | Jacyane Carvalho Martins | [@Izzieee](https://github.com/Izzieee) |
 | Matheus Almeida Cirqueira | [@bandeirahx](https://github.com/bandeirahx) |
 | Raquel Aires Pimenta Silva | [@RaquelAires](https://github.com/RaquelAires) |

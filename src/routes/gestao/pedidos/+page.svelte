@@ -7,12 +7,12 @@
 	import Select from '#lib/components/ui/Select.svelte';
 	import { pedidos, campanhas, cooperados } from '#lib/stores/dados.ts';
 	import { usuario } from '#lib/stores/auth.ts';
-	import { totalPedido } from '#lib/utils/regras.ts';
+	import { totalPedido, situacaoPedido } from '#lib/utils/regras.ts';
 	import { nomeCoop, nomeCampanha } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
 	import { Plus, Eye, CircleCheck, Megaphone, Users } from 'lucide-svelte';
 	let camp = $state(''), coop = $state(''), st = $state('');
-	const lista = $derived($pedidos.filter((p) => (!camp || p.campanhaId === +camp) && (!coop || p.cooperadoId === +coop) && (!st || p.status === st)));
+	const lista = $derived($pedidos.filter((p) => (!camp || p.campanhaId === +camp) && (!coop || p.cooperadoId === +coop) && (!st || situacaoPedido(p) === st)));
 </script>
 
 <PageHeader titulo="Pedidos de insumos" uc="RF05: Gerenciar Pedidos de Insumos · UC05.2">
@@ -26,7 +26,7 @@
 <Table colunas={['Nº', 'Cooperado', 'Campanha', 'Data', 'Valor total', 'Situação', 'Ações']} vazia={lista.length === 0}>
 	{#each lista as p}
 		<tr><td data-label="Nº">#{p.id}</td><td data-label="Cooperado">{nomeCoop(p.cooperadoId)}</td><td data-label="Campanha">{nomeCampanha(p.campanhaId)}</td><td data-label="Data">{data(p.data)}</td>
-			<td data-label="Valor total">{moeda(totalPedido(p))}</td><td data-label="Situação"><Badge status={p.status} /></td>
+			<td data-label="Valor total">{moeda(totalPedido(p))}</td><td data-label="Situação"><Badge status={situacaoPedido(p)} /></td>
 			<td data-label="Ações"><a class="link" href="/gestao/pedidos/{p.id}"><Eye size={16} aria-hidden="true" />Ver<span class="sr-only"> pedido {p.id}</span></a></td></tr>
 	{/each}
 </Table>

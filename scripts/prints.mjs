@@ -7,6 +7,7 @@ import { telas, nomeArquivo } from '../src/lib/telas.ts';
 const base = process.env.BASE_URL ?? 'http://localhost:5173';
 const usuarios = {
 	gestor: { nome: 'Helena Barros', perfil: 'gestor' },
+	operacional: { nome: 'Carlos Menezes', perfil: 'operacional' },
 	agricultor: { nome: 'José Almeida', perfil: 'agricultor', cooperadoId: 1 }
 };
 
@@ -29,14 +30,14 @@ const variantes = {
 	},
 	'/gestao/propriedades/nova': { preenchido: (p) => preencher(p, { '#c-cooperadoId': 2, '#c-nome': 'Sítio Santa Luzia', '#c-endereco': 'Estrada Vicinal, km 5', '#c-municipio': 'Gurupi', '#c-areaTotal': 25, '#c-tipoProducao': 'Milho e feijão' }) },
 	'/gestao/capacidade/nova': { preenchido: (p) => preencher(p, { '#c-propriedadeId': 3, '#c-produto': 'Feijão', '#c-quantidade': 60, '#c-unidade': 'sacas', '#c-periodo': 'Safra 2025/2026' }) },
-	'/gestao/campanhas/nova': { preenchido: (p) => preencher(p, { '#nome': 'Safra 2026/2027 – Adubação', '#ini': '2026-12-01', '#fim': '2027-01-15', '#ins0': 2, '#pre0': 218, '#lim0': 6 }) },
+	'/gestao/campanhas/nova': { preenchido: (p) => preencher(p, { '#nome': 'Safra 2026/2027 – Adubação', '#ini': '2026-12-01', '#fim': '2027-01-15', '#ins0': 2, '#pre0': 218, '#ref0': 558 }).then(() => p.click('text=Marcar todos')) },
 	'/gestao/pedidos/nova': {
-		preenchido: async (p) => { await preencher(p, { '#camp': 1, '#coop': 2 }); await preencher(p, { '#q1': 5, '#q2': 8 }); },
-		excecao: async (p) => { await preencher(p, { '#camp': 1, '#coop': 5 }); await preencher(p, { '#q1': 999 }); await enviar(p); } // acima do limite por cotas (RN10)
+		preenchido: async (p) => { await preencher(p, { '#camp': 4, '#coop': 2 }); await preencher(p, { '#q1': 5, '#q2': 8 }); },
+		excecao: async (p) => { await preencher(p, { '#camp': 4, '#coop': 5 }); await preencher(p, { '#q1': 999 }); await enviar(p); } // acima do limite por cotas (RN10)
 	},
 	'/gestao/consolidacao/nova': { preenchido: (p) => preencher(p, { '#camp': 2 }) },
 	'/gestao/fornecedores/nova': { preenchido: (p) => preencher(p, { '#c-nome': 'Sementes do Planalto Ltda', '#c-cnpj': '11444777000161', '#c-telefone': '63932155500', '#c-email': 'vendas@sementesplanalto.example' }) },
-	'/gestao/recebimento/nova?compra=2': { preenchido: (p) => preencher(p, { '#obs': 'Carga conferida na chegada, sem avarias.' }) },
+	'/gestao/recebimento/nova?compra=1': { preenchido: (p) => preencher(p, { '#obs': 'Entrega do saldo pendente.' }) },
 	'/gestao/distribuicao/nova': {
 		preenchido: async (p) => { await preencher(p, { '#coop': 2, '#ins': 5 }); await p.click('text=Continuar'); await p.waitForSelector('text=2. Verificação do sistema'); },
 		excecao: async (p) => { await preencher(p, { '#coop': 3, '#ins': 1 }); await p.click('text=Continuar'); await p.waitForSelector('text=2. Verificação do sistema'); } // pedido não autorizado (RN09)
@@ -56,7 +57,8 @@ const variantes = {
 
 rmSync('prints', { recursive: true, force: true });
 mkdirSync('prints', { recursive: true });
-const browser = await chromium.launch({ args: ['--lang=pt-BR'] });
+// BROWSER_CHANNEL=msedge ou chrome usa o navegador instalado, sem baixar o do Playwright
+const browser = await chromium.launch({ args: ['--lang=pt-BR'], channel: process.env.BROWSER_CHANNEL });
 
 async function capturar(t, sufixo, acao) {
 	const mobile = t.perfil === 'agricultor';
@@ -74,6 +76,7 @@ async function capturar(t, sufixo, acao) {
 	if (acao) { await acao(page); await page.waitForTimeout(400); }
 	// o Chromium headless mostra <input type=date> como mm/dd/aaaa; exibe como dd/mm/aaaa só na captura
 	await page.evaluate(() => document.querySelectorAll('input[type=date]').forEach((el) => { if (el.value) { const [a, m, d] = el.value.split('-'); el.type = 'text'; el.value = `${d}/${m}/${a}`; } }));
+	await page.evaluate(() => window.scrollTo(0, 0)); // menu e topo fixos sairiam no meio da imagem
 	const cheia = mobile || !!acao || t.rota === '/' || t.rota === '/design';
 	const nome = nomeArquivo(t).replace('.png', sufixo + '.png');
 	await page.screenshot({ path: `prints/${nome}`, fullPage: cheia });

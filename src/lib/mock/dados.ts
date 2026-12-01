@@ -44,34 +44,39 @@ export const insumos: T.Insumo[] = [
 	{ id: 6, nome: 'Semente de milho', descricao: 'Saco de 20 kg', unidade: 'saco' }
 ];
 
+const todosAtivos: T.Participante[] = [{ cooperadoId: 1, cotas: 10 }, { cooperadoId: 2, cotas: 6 }, { cooperadoId: 3, cotas: 15 }, { cooperadoId: 4, cotas: 30 }, { cooperadoId: 5, cotas: 4 }, { cooperadoId: 6, cotas: 20 }, { cooperadoId: 7, cotas: 8 }];
+
 export const campanhas: T.Campanha[] = [
-	{ id: 1, nome: 'Safra 2025/2026 – Plantio', dataInicio: '2026-10-01', dataFim: '2026-12-20', status: 'Aberta',
-		itens: [{ insumoId: 1, precoUnit: 480, limitePorCota: 4 }, { insumoId: 2, precoUnit: 215, limitePorCota: 6 }, { insumoId: 3, precoUnit: 160, limitePorCota: 2 }, { insumoId: 4, precoUnit: 390, limitePorCota: 1 }] },
-	{ id: 2, nome: 'Pecuária leiteira – Ração', dataInicio: '2026-11-05', dataFim: '2026-12-05', status: 'Aberta',
-		itens: [{ insumoId: 5, precoUnit: 98, limitePorCota: 10 }] },
-	{ id: 3, nome: 'Safrinha 2026 – Milho', dataInicio: '2026-02-01', dataFim: '2026-03-10', status: 'Encerrada',
-		itens: [{ insumoId: 6, precoUnit: 310, limitePorCota: 3 }, { insumoId: 2, precoUnit: 205, limitePorCota: 5 }] }
+	{ id: 1, nome: 'Safra 2025/2026 – Plantio', dataInicio: '2026-10-01', dataFim: '2026-10-14', status: 'Em compra', participantes: todosAtivos, revisoes: [],
+		itens: [{ insumoId: 1, precoUnit: 480, referencia: 372 }, { insumoId: 2, precoUnit: 215, referencia: 558 }, { insumoId: 3, precoUnit: 160, referencia: 186 }, { insumoId: 4, precoUnit: 390, referencia: 93 }] },
+	{ id: 2, nome: 'Pecuária leiteira – Ração', dataInicio: '2026-11-05', dataFim: '2026-11-25', status: 'Em consolidação', participantes: [{ cooperadoId: 1, cotas: 10 }, { cooperadoId: 2, cotas: 6 }, { cooperadoId: 3, cotas: 15 }, { cooperadoId: 6, cotas: 20 }], revisoes: [],
+		itens: [{ insumoId: 5, precoUnit: 98, referencia: 510 }] },
+	{ id: 3, nome: 'Safrinha 2026 – Milho', dataInicio: '2026-02-01', dataFim: '2026-03-10', status: 'Encerrada', participantes: [{ cooperadoId: 1, cotas: 10 }, { cooperadoId: 6, cotas: 20 }], revisoes: [],
+		itens: [{ insumoId: 6, precoUnit: 310, referencia: 90 }, { insumoId: 2, precoUnit: 205, referencia: 150 }] },
+	{ id: 4, nome: 'Safra 2026/2027 – Adubação', dataInicio: '2026-11-20', dataFim: '2027-01-15', status: 'Aberta', participantes: todosAtivos, revisoes: [],
+		itens: [{ insumoId: 1, precoUnit: 495, referencia: 372 }, { insumoId: 2, precoUnit: 218, referencia: 558 }, { insumoId: 3, precoUnit: 165, referencia: 186 }] }
 ];
 
 export const pedidos: T.PedidoInsumo[] = [
-	{ id: 1, cooperadoId: 1, campanhaId: 1, data: '2026-10-05', status: 'Aprovado/Pago', itens: [{ insumoId: 1, quantidade: 20, valorUnit: 480 }, { insumoId: 2, quantidade: 30, valorUnit: 215 }] },
-	{ id: 2, cooperadoId: 2, campanhaId: 1, data: '2026-10-06', status: 'Aprovado/Pago', itens: [{ insumoId: 1, quantidade: 12, valorUnit: 480 }] },
+	{ id: 1, cooperadoId: 1, campanhaId: 1, data: '2026-10-05', status: 'Registrado', autorizacao: { referencia: 'COMP-0001', data: '2026-10-16', responsavel: 'Helena Barros' }, itens: [{ insumoId: 1, quantidade: 20, valorUnit: 480 }, { insumoId: 2, quantidade: 30, valorUnit: 215 }] },
+	{ id: 2, cooperadoId: 2, campanhaId: 1, data: '2026-10-06', status: 'Registrado', autorizacao: { referencia: 'COMP-0002', data: '2026-10-16', responsavel: 'Helena Barros' }, itens: [{ insumoId: 1, quantidade: 12, valorUnit: 480 }] },
 	{ id: 3, cooperadoId: 3, campanhaId: 1, data: '2026-10-08', status: 'Registrado', itens: [{ insumoId: 1, quantidade: 50, valorUnit: 480 }, { insumoId: 3, quantidade: 20, valorUnit: 160 }] },
-	{ id: 4, cooperadoId: 4, campanhaId: 1, data: '2026-10-09', status: 'Aprovado/Pago', itens: [{ insumoId: 2, quantidade: 150, valorUnit: 215 }, { insumoId: 4, quantidade: 20, valorUnit: 390 }] },
+	{ id: 4, cooperadoId: 4, campanhaId: 1, data: '2026-10-09', status: 'Registrado', autorizacao: { referencia: 'COMP-0004', data: '2026-10-17', responsavel: 'Helena Barros' }, itens: [{ insumoId: 2, quantidade: 150, valorUnit: 215 }, { insumoId: 4, quantidade: 20, valorUnit: 390 }] },
 	{ id: 5, cooperadoId: 5, campanhaId: 1, data: '2026-10-12', status: 'Registrado', itens: [{ insumoId: 2, quantidade: 15, valorUnit: 215 }] },
 	{ id: 6, cooperadoId: 6, campanhaId: 1, data: '2026-10-14', status: 'Cancelado', itens: [{ insumoId: 1, quantidade: 40, valorUnit: 480 }] },
-	{ id: 7, cooperadoId: 2, campanhaId: 2, data: '2026-11-07', status: 'Aprovado/Pago', itens: [{ insumoId: 5, quantidade: 40, valorUnit: 98 }] },
+	{ id: 7, cooperadoId: 2, campanhaId: 2, data: '2026-11-07', status: 'Registrado', autorizacao: { referencia: 'COMP-0007', data: '2026-11-12', responsavel: 'Helena Barros' }, itens: [{ insumoId: 5, quantidade: 40, valorUnit: 98 }] },
 	{ id: 8, cooperadoId: 3, campanhaId: 2, data: '2026-11-08', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 100, valorUnit: 98 }] },
-	{ id: 9, cooperadoId: 1, campanhaId: 3, data: '2026-02-10', status: 'Distribuído', itens: [{ insumoId: 6, quantidade: 25, valorUnit: 310 }] },
-	{ id: 10, cooperadoId: 6, campanhaId: 3, data: '2026-02-12', status: 'Distribuído', itens: [{ insumoId: 6, quantidade: 55, valorUnit: 310 }, { insumoId: 2, quantidade: 80, valorUnit: 205 }] },
+	{ id: 9, cooperadoId: 1, campanhaId: 3, data: '2026-02-10', status: 'Distribuído', autorizacao: { referencia: 'COMP-0009', data: '2026-02-15', responsavel: 'Helena Barros' }, itens: [{ insumoId: 6, quantidade: 25, valorUnit: 310 }] },
+	{ id: 10, cooperadoId: 6, campanhaId: 3, data: '2026-02-12', status: 'Distribuído', autorizacao: { referencia: 'COMP-0010', data: '2026-02-15', responsavel: 'Helena Barros' }, itens: [{ insumoId: 6, quantidade: 55, valorUnit: 310 }, { insumoId: 2, quantidade: 80, valorUnit: 205 }] },
 	{ id: 11, cooperadoId: 1, campanhaId: 2, data: '2026-11-15', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 30, valorUnit: 98 }] },
-	{ id: 12, cooperadoId: 6, campanhaId: 2, data: '2026-11-24', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 20, valorUnit: 98 }] }
+	{ id: 12, cooperadoId: 6, campanhaId: 2, data: '2026-11-24', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 20, valorUnit: 98 }] },
+	{ id: 13, cooperadoId: 5, campanhaId: 4, data: '2026-11-28', status: 'Registrado', itens: [{ insumoId: 2, quantidade: 12, valorUnit: 218 }] }
 ];
 
 export const consolidacoes: T.Consolidacao[] = [
-	{ id: 1, campanhaId: 1, data: '2026-10-15', status: 'Fechada', candidatos: [1, 2, 3, 4, 5], excluidos: [] },
-	{ id: 2, campanhaId: 2, data: '2026-11-10', status: 'Fechada', candidatos: [7, 8], excluidos: [] },
-	{ id: 3, campanhaId: 2, data: '2026-11-20', status: 'Aberta', candidatos: [11], excluidos: [] }
+	{ id: 1, campanhaId: 1, data: '2026-10-15', status: 'Fechada', itens: [{ pedidoId: 1, insumoId: 1, quantidade: 20 }, { pedidoId: 1, insumoId: 2, quantidade: 30 }, { pedidoId: 2, insumoId: 1, quantidade: 12 }, { pedidoId: 3, insumoId: 1, quantidade: 50 }, { pedidoId: 3, insumoId: 3, quantidade: 20 }, { pedidoId: 4, insumoId: 2, quantidade: 150 }, { pedidoId: 4, insumoId: 4, quantidade: 20 }, { pedidoId: 5, insumoId: 2, quantidade: 15 }] },
+	{ id: 2, campanhaId: 2, data: '2026-11-10', status: 'Fechada', itens: [{ pedidoId: 7, insumoId: 5, quantidade: 40 }, { pedidoId: 8, insumoId: 5, quantidade: 100 }] },
+	{ id: 3, campanhaId: 2, data: '2026-11-20', status: 'Aberta', itens: [{ pedidoId: 11, insumoId: 5, quantidade: 30 }] }
 ];
 
 export const fornecedores: T.Fornecedor[] = [
@@ -81,12 +86,17 @@ export const fornecedores: T.Fornecedor[] = [
 ];
 
 export const compras: T.CompraColetiva[] = [
-	{ id: 1, consolidacaoId: 1, fornecedorId: 1, data: '2026-10-20', status: 'Recebida', valorTotal: 92285 },
-	{ id: 2, consolidacaoId: 2, fornecedorId: 3, data: '2026-11-12', status: 'Pendente', valorTotal: 13720 }
+	{ id: 1, consolidacaoId: 1, fornecedorId: 1, data: '2026-10-20', status: 'Recebida parcialmente', valorTotal: 92285 },
+	{ id: 2, consolidacaoId: 2, fornecedorId: 3, data: '2026-11-12', status: 'Recebida parcialmente', valorTotal: 13720 }
 ];
 
 export const recebimentos: T.Recebimento[] = [
-	{ id: 1, compraId: 1, data: '2026-10-22', observacao: '5 sacos de adubo avariados no transporte.', itens: [{ insumoId: 1, prevista: 82, recebida: 82 }, { insumoId: 2, prevista: 195, recebida: 190 }, { insumoId: 3, prevista: 20, recebida: 20 }, { insumoId: 4, prevista: 20, recebida: 20 }] }
+	{ id: 1, compraId: 1, data: '2026-10-22', observacao: '5 sacos de adubo avariados no transporte.', status: 'Lançado no estoque', divergencia: '5 sacos de adubo recusados por avaria.', conferidoPor: 'Carlos Menezes', entradaPor: 'Carlos Menezes',
+		itens: [{ insumoId: 1, prevista: 82, entregue: 82, conferida: 82 }, { insumoId: 2, prevista: 195, entregue: 195, conferida: 190 }, { insumoId: 3, prevista: 20, entregue: 20, conferida: 20 }, { insumoId: 4, prevista: 20, entregue: 20, conferida: 20 }] },
+	{ id: 2, compraId: 2, data: '2026-11-26', observacao: 'Primeira entrega.', status: 'Conferido', divergencia: 'Entrega parcial: restante a caminho.', conferidoPor: 'Carlos Menezes',
+		itens: [{ insumoId: 5, prevista: 140, entregue: 80, conferida: 80 }] },
+	{ id: 3, compraId: 2, data: '2026-11-30', observacao: 'Segunda entrega.', status: 'Pendente de conferência',
+		itens: [{ insumoId: 5, prevista: 60, entregue: 60, conferida: null }] }
 ];
 
 export const estoque: T.EstoqueItem[] = [
@@ -136,7 +146,7 @@ export const compradores: T.Comprador[] = [
 ];
 
 export const pedidosCom: T.PedidoCom[] = [
-	{ id: 1, compradorId: 1, data: '2026-11-02', status: 'Aprovado/Pago', itens: [{ produto: 'Feijão', quantidade: 20, valorUnit: 290 }] },
-	{ id: 2, compradorId: 2, data: '2026-11-05', status: 'Pendente', itens: [{ produto: 'Leite', quantidade: 500, valorUnit: 2.4 }] },
-	{ id: 3, compradorId: 3, data: '2026-11-09', status: 'Pendente', itens: [{ produto: 'Mel', quantidade: 60, valorUnit: 38 }] }
+	{ id: 1, compradorId: 1, data: '2026-11-02', status: 'Concluído', itens: [{ produto: 'Feijão', quantidade: 20, valorUnit: 290 }] },
+	{ id: 2, compradorId: 2, data: '2026-11-05', status: 'Registrado', itens: [{ produto: 'Leite', quantidade: 500, valorUnit: 2.4 }] },
+	{ id: 3, compradorId: 3, data: '2026-11-09', status: 'Em preparação', itens: [{ produto: 'Mel', quantidade: 60, valorUnit: 38 }] }
 ];

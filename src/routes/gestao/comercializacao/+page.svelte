@@ -19,7 +19,7 @@
 </PageHeader>
 <Filtros class="sm:grid-cols-3" ativos={[comp, st].filter(Boolean).length}>
 	<Select id="fc" icone={Handshake} label="Comprador" placeholder="Todos" bind:value={comp} opcoes={$compradores.map((c) => ({ valor: c.id, texto: c.nome }))} />
-	<Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={st} opcoes={['Pendente', 'Aprovado/Pago', 'Cancelado'].map((s) => ({ valor: s, texto: s }))} />
+	<Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={st} opcoes={['Registrado', 'Em preparação', 'Concluído', 'Cancelado'].map((s) => ({ valor: s, texto: s }))} />
 </Filtros>
 <Table colunas={['Nº', 'Comprador', 'Data', 'Itens', 'Valor total', 'Situação', 'Ações']} vazia={lista.length === 0}>
 	{#each lista as p}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DoorOpen, DoorClosed, Clock, BadgeCheck, PackageCheck, Ban, CircleCheck, CircleMinus, Bookmark, ClipboardCheck, Lock } from 'lucide-svelte';
+	import { Layers, ShoppingCart, ClipboardList, Warehouse, DoorOpen, DoorClosed, Clock, BadgeCheck, PackageCheck, Ban, CircleCheck, CircleMinus, Bookmark, ClipboardCheck, Lock } from 'lucide-svelte';
 	export type Status = 'Aberta' | 'Encerrada' | 'Registrado' | 'Pendente' | 'Aprovado/Pago' | 'Distribuído' | 'Cancelado';
 	let { status }: { status: Status | string } = $props();
 	const ok = 'bg-verde-claro text-verde-escuro border-verde';
@@ -20,7 +20,16 @@
 		Reservada: { c: espera, i: Bookmark },
 		Registrada: { c: espera, i: ClipboardCheck },
 		Recebida: { c: ok, i: PackageCheck },
-		Fechada: { c: neutro, i: Lock }
+		Fechada: { c: neutro, i: Lock },
+		'Em consolidação': { c: espera, i: Layers },
+		'Em compra': { c: espera, i: ShoppingCart },
+		Cancelada: { c: 'bg-erro-claro text-erro border-erro', i: Ban },
+		'Pendente de conferência': { c: espera, i: ClipboardList },
+		Conferido: { c: espera, i: ClipboardCheck },
+		'Lançado no estoque': { c: ok, i: Warehouse },
+		'Recebida parcialmente': { c: espera, i: PackageCheck },
+		'Em preparação': { c: espera, i: PackageCheck },
+		Concluído: { c: ok, i: CircleCheck }
 	};
 	const m = $derived(estilos[status] ?? estilos.Encerrada);
 </script>

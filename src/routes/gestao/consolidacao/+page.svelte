@@ -4,6 +4,7 @@
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { consolidacoes } from '#lib/stores/dados.ts';
+	import { usuario } from '#lib/stores/auth.ts';
 	import { gruposDe, valorGrupos } from '#lib/utils/consolidacao.ts';
 	import { nomeCampanha } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
@@ -11,7 +12,7 @@
 </script>
 
 <PageHeader titulo="Consolidação de pedidos" uc="RF06: Gerenciar Compras Coletivas · UC06.2">
-	{#snippet acoes()}<Button href="/gestao/consolidacao/nova"><Plus size={18} aria-hidden="true" />Consolidar solicitações</Button>{/snippet}
+	{#snippet acoes()}{#if $usuario?.perfil === 'gestor'}<Button href="/gestao/consolidacao/nova"><Plus size={18} aria-hidden="true" />Consolidar solicitações</Button>{/if}{/snippet}
 </PageHeader>
 <Table colunas={['Nº', 'Campanha', 'Data', 'Insumos', 'Valor estimado', 'Situação', 'Ações']} vazia={$consolidacoes.length === 0}>
 	{#each $consolidacoes as c}

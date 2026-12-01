@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { campanhas } from '#lib/stores/dados.ts';
+	import { meuCoop } from '#lib/stores/produtor.ts';
 	import StatusGrande from '#lib/components/ui/StatusGrande.svelte';
 	import { nomeInsumo } from '#lib/utils/nomes.ts';
 	import { data } from '#lib/utils/formato.ts';
@@ -7,7 +8,7 @@
 	const hojeMs = new Date(new Date().toLocaleDateString('en-CA')).getTime();
 	const dias = (fim: string) => Math.ceil((new Date(fim).getTime() - hojeMs) / 86400000);
 	const prazo = (n: number) => (n < 0 ? 'prazo encerrado' : n === 0 ? 'último dia' : n === 1 ? 'falta 1 dia' : `faltam ${n} dias`);
-	const abertas = $derived($campanhas.filter((c) => c.status === 'Aberta'));
+	const abertas = $derived($campanhas.filter((c) => c.status === 'Aberta' && c.participantes.some((x) => x.cooperadoId === $meuCoop?.id)));
 </script>
 
 <svelte:head><title>Campanhas abertas · Nativa Coop</title></svelte:head>
@@ -24,4 +25,4 @@
 		</li>
 	{/each}
 </ul>
-<p class="order-last mt-8 text-right text-xs text-marrom">UC04.3 · UC05.1</p>
+<p class="order-last mt-8 text-right text-xs text-marrom">UC04.3</p>

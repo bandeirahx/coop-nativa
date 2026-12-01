@@ -5,7 +5,7 @@
 	import { entrar, type Perfil } from '#lib/stores/auth.ts';
 	import Button from '#lib/components/ui/Button.svelte';
 	const grupos = Object.entries(Object.groupBy(telas, (t) => `${t.rf}: ${t.rfTitulo}`));
-	const rotuloPerfil = { gestor: 'Gestor', agricultor: 'Agricultor', publico: 'Público' };
+	const rotuloPerfil = { gestor: 'Gestor', operacional: 'Operacional', agricultor: 'Agricultor', publico: 'Público' };
 	const usar = (p: Perfil) => entrar(p);
 </script>
 

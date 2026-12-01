@@ -26,7 +26,7 @@
 	const linhas = $derived(
 		camp && coop
 			? camp.itens.map((i) => {
-					const limite = limiteCotas(coop, camp, i.insumoId);
+					const limite = limiteCotas(camp, coop.id, i.insumoId, unidadeInsumo(i.insumoId));
 					const usado = jaPedido($pedidos, coop.id, camp.id, i.insumoId, original?.id);
 					const restante = Math.max(0, limite - usado);
 					const q = Number(qtds[i.insumoId] || 0);
@@ -43,6 +43,8 @@
 		if (!camp) er.camp = 'Escolha uma campanha aberta.';
 		if (!coop) er.coop = 'Escolha o cooperado.';
 		else if (coop.status !== 'Ativo') er.coop = 'Este cooperado está inativo e não pode fazer pedidos.';
+		else if (camp && !camp.participantes.some((p) => p.cooperadoId === coop.id)) er.coop = 'Este cooperado não participa da campanha.';
+		if (!editando && camp && camp.status !== 'Aberta') er.camp = 'Esta campanha não está recebendo pedidos.';
 		for (const l of linhas) {
 			const bruto = qtds[l.insumoId];
 			if (bruto !== undefined && bruto !== '' && Number(bruto) < 0) er[`q${l.insumoId}`] = 'Quantidade inválida.';
@@ -69,7 +71,7 @@
 			<Select id="coop" icone={Users} label="Cooperado" bind:value={coopId} erro={erros.coop} required disabled={editando}
 				opcoes={$cooperados.map((c) => ({ valor: c.id, texto: `${c.nome}${c.status === 'Inativo' ? ' (inativo)' : ''}` }))} />
 		</div>
-		{#if coop}<p class="mt-3 text-sm text-marrom">Cotas do cooperado: <strong>{coop.qtdCotas}</strong>. O limite de cada insumo é proporcional às cotas (RN10).</p>{/if}
+		{#if coop}<p class="mt-3 text-sm text-marrom">{#if camp?.participantes.some((p) => p.cooperadoId === coop.id)}Cotas registradas na campanha: <strong>{camp.participantes.find((p) => p.cooperadoId === coop.id)?.cotas}</strong>. O limite é proporcional a essas cotas sobre a quantidade de referência (RN10).{:else if camp}Este cooperado não participa da campanha.{/if}</p>{/if}
 	</Card>
 
 	{#if camp && coop}

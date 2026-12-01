@@ -93,4 +93,14 @@ Exceções com mensagem na tela: documento inválido/duplicado, cotas inválidas
 - RF11: exige capacidade produtiva no cadastro; não permite reduzir abaixo do reservado.
 - Área do produtor usa a data de hoje nos prazos.
 - Dados de exemplo refeitos para ficarem coerentes; a chave do localStorage mudou (`nativa:v2:`), então os dados de teste antigos são ignorados.
-- Pendências em relação ao documento: etapas separadas de recebimento/conferência/entrada (RF08/09), estados "Em consolidação"/"Em compra", RN09 separado do status, edição do pedido de comercialização (UC13.3).
+- (resolvido em seguida) Pendências em relação ao documento: etapas separadas de recebimento/conferência/entrada (RF08/09), estados "Em consolidação"/"Em compra", RN09 separado do status, edição do pedido de comercialização (UC13.3).
+
+## Alinhamento com o documento revisado
+- RN10: limite = cotas do cooperado ÷ total dos participantes × quantidade de referência. A campanha registra participantes e cotas; revisar a base pede justificativa.
+- Campanha: Aberta → Em consolidação → Em compra → Encerrada, ou Cancelada. Passa a "Em compra" quando não sobra saldo para consolidar (interpretação nossa).
+- RF06: consolidação parcial por quantidade, com saldo pendente e vínculo com o pedido.
+- RF08/09: registrar (UC08.1), conferir (UC08.3, só Equipe Operacional) e lançar no estoque (UC09.1) são etapas separadas.
+- RN09: confirmação de pagamento (referência, data, responsável) guardada à parte do status.
+- RF13: Registrado → Em preparação → Concluído; edição e cancelamento só em "Registrado".
+- Login pelo formulário com as contas de demonstração (senha `demo123`). Chave dos dados: `nativa:v3:`.
+- Não feito: RNF12 completo (histórico de usuário/data/hora em todas as alterações). O diagrama de navegação precisa ser atualizado com as telas novas.

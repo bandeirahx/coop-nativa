@@ -17,7 +17,7 @@
 <PageHeader titulo="Campanhas" uc="RF04: Gerenciar Campanhas de Compras · UC04.3">
 	{#snippet acoes()}{#if podeEscrever($usuario?.perfil, 'campanhas')}<Button href="/gestao/campanhas/nova"><Plus size={18} aria-hidden="true" />Nova campanha</Button>{/if}{/snippet}
 </PageHeader>
-<Filtros class="max-w-xs" ativos={[status].filter(Boolean).length}><Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={status} opcoes={[{ valor: 'Aberta', texto: 'Aberta' }, { valor: 'Encerrada', texto: 'Encerrada' }]} /></Filtros>
+<Filtros class="max-w-xs" ativos={[status].filter(Boolean).length}><Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={status} opcoes={['Aberta', 'Em consolidação', 'Em compra', 'Encerrada', 'Cancelada'].map((s) => ({ valor: s, texto: s }))} /></Filtros>
 <Table colunas={['Campanha', 'Início', 'Término', 'Insumos', 'Situação', 'Ações']} vazia={lista.length === 0}>
 	{#each lista as c}
 		<tr><td data-label="Campanha">{c.nome}</td><td data-label="Início">{data(c.dataInicio)}</td><td data-label="Término">{data(c.dataFim)}</td><td data-label="Insumos">{c.itens.length}</td>

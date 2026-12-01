@@ -8,4 +8,4 @@
 	const c = $derived(get(campanhas).find((x) => x.id === Number(page.params.id)));
 </script>
 
-<Guard perfis={['gestor']}>{#if c}{#key c.id}<CampanhaForm original={c} />{/key}{:else}<EmptyState titulo="Campanha não encontrada" />{/if}</Guard>
+<Guard perfis={['gestor']}>{#if c && (c.status === 'Encerrada' || c.status === 'Cancelada')}<EmptyState titulo="Campanha não pode ser editada" texto={`A campanha está "${c.status}".`} />{:else if c}{#key c.id}<CampanhaForm original={c} />{/key}{:else}<EmptyState titulo="Campanha não encontrada" />{/if}</Guard>

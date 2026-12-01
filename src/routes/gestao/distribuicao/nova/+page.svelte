@@ -6,7 +6,7 @@
 	import Button from '#lib/components/ui/Button.svelte';
 	import { distribuicoes, cooperados, pedidos, insumos } from '#lib/stores/dados.ts';
 	import { saldo } from '#lib/utils/estoque.ts';
-	import { faltaEntregar } from '#lib/utils/regras.ts';
+	import { faltaEntregar, autorizado, situacaoPedido } from '#lib/utils/regras.ts';
 	import { nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { CircleCheck, CircleX, CircleAlert, ArrowLeft, ArrowRight, Check, List, Scale, X, ClipboardList, ShieldCheck, Calendar, Sprout, Users } from 'lucide-svelte';
@@ -44,7 +44,7 @@
 
 		const doCoop = $pedidos.filter((p) => p.cooperadoId === +coopId && p.itens.some((i) => i.insumoId === +insId));
 		const emAberto = (pid: number) => $distribuicoes.some((d) => d.pedidoId === pid && d.status === 'Registrada' && d.itens.some((i) => i.insumoId === +insId));
-		const pagos = doCoop.filter((p) => p.status === 'Aprovado/Pago');
+		const pagos = doCoop.filter(autorizado);
 		const aprovado = pagos.find((p) => !emAberto(p.id) && faltaEntregar(p, +insId, $distribuicoes) > 0);
 		const falta = aprovado ? faltaEntregar(aprovado, +insId, $distribuicoes) : 0;
 		const rotulo = 'Pedido autorizado com pagamento confirmado';
@@ -55,7 +55,7 @@
 		} else if (pagos.length) {
 			v.push({ rotulo, ok: false, msg: 'Este insumo já foi entregue por completo.' });
 		} else if (doCoop.length) {
-			v.push({ rotulo, ok: false, msg: `Pedido #${doCoop[0].id} não autorizado para entrega: situação "${doCoop[0].status}". Exige pedido Aprovado/Pago (RN09).` });
+			v.push({ rotulo, ok: false, msg: `Pedido #${doCoop[0].id} não autorizado para entrega: situação "${situacaoPedido(doCoop[0])}". Exige confirmação de pagamento registrada (RN09).` });
 		} else {
 			v.push({ rotulo, ok: false, msg: 'Este cooperado não possui pedido deste insumo.' });
 		}

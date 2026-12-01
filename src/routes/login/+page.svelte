@@ -3,7 +3,7 @@
 	import Logo from '#lib/components/ui/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Input from '#lib/components/ui/Input.svelte';
-	import { entrar, areaDoPerfil, nomesPerfil, usuariosDemo, type Perfil } from '#lib/stores/auth.ts';
+	import { entrar, areaDoPerfil, nomesPerfil, usuariosDemo, loginsDemo, SENHA_DEMO, type Perfil } from '#lib/stores/auth.ts';
 	import { validarCPF, validarCNPJ } from '#lib/utils/validacao.ts';
 	import AccessibilityBar from '#lib/components/layout/AccessibilityBar.svelte';
 	import { UserCog, ClipboardList, Wheat, ChevronRight, LogIn, Lock, User } from 'lucide-svelte';
@@ -21,14 +21,15 @@
 	function enviar(e: SubmitEvent) {
 		e.preventDefault();
 		erroLogin = erroSenha = erroGeral = '';
-		const digitos = login.replace(/\D/g, '');
 		const ehEmail = login.includes('@');
 		if (!login) erroLogin = 'Informe seu CPF, CNPJ ou e-mail.';
 		else if (!ehEmail && !(validarCPF(login) || validarCNPJ(login))) erroLogin = 'CPF/CNPJ inválido. Verifique os números.';
 		if (!senha) erroSenha = 'Informe sua senha.';
 		if (erroLogin || erroSenha) return;
-		erroGeral = 'Usuário ou senha incorretos. Use um dos acessos de demonstração abaixo.';
-		void digitos;
+		const limpo = (t: string) => (t.includes('@') ? t.trim().toLowerCase() : t.replace(/\D/g, ''));
+		const perfil = (Object.keys(loginsDemo) as Perfil[]).find((p) => limpo(loginsDemo[p]) === limpo(login));
+		if (perfil && senha === SENHA_DEMO) return demo(perfil);
+		erroGeral = 'Usuário ou senha incorretos.';
 	}
 	const demos = [
 		{ p: 'gestor' as Perfil, icone: UserCog },
@@ -66,12 +67,13 @@
 
 			<section aria-labelledby="demo" class="border-t border-borda pt-6">
 				<h2 id="demo" class="mb-2 text-base">Entrar como demonstração</h2>
+				<p class="mb-2 text-sm text-marrom">Um clique abaixo, ou use no formulário a senha <strong>{SENHA_DEMO}</strong>.</p>
 				<ul class="divide-y divide-borda">
 					{#each demos as d (d.p)}
 						<li>
 							<button type="button" class="flex min-h-14 w-full items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-marrom-claro" onclick={() => demo(d.p)}>
 								<d.icone size={20} class="shrink-0 text-verde-escuro" aria-hidden="true" />
-								<span class="flex-1"><span class="block font-semibold">{nomesPerfil[d.p]}</span><span class="block text-sm text-marrom">{usuariosDemo[d.p].nome}</span></span>
+								<span class="flex-1"><span class="block font-semibold">{nomesPerfil[d.p]}</span><span class="block text-sm text-marrom">{usuariosDemo[d.p].nome} · {loginsDemo[d.p]}</span></span>
 								<ChevronRight size={18} class="shrink-0 text-marrom" aria-hidden="true" />
 							</button>
 						</li>

@@ -10,12 +10,12 @@
 	const cards = $derived([
 		{ t: 'Cooperados ativos', v: $cooperados.filter((c) => c.status === 'Ativo').length, i: Users, href: '/gestao/cooperados' },
 		{ t: 'Campanhas abertas', v: $campanhas.filter((c) => c.status === 'Aberta').length, i: Megaphone, href: '/gestao/campanhas' },
-		{ t: 'Pedidos aguardando pagamento', v: $pedidos.filter((p) => p.status === 'Registrado').length, i: Hourglass, href: '/gestao/pedidos' },
+		{ t: 'Pedidos aguardando pagamento', v: $pedidos.filter((p) => p.status === 'Registrado' && !p.autorizacao).length, i: Hourglass, href: '/gestao/pedidos' },
 		{ t: 'Insumos abaixo do mínimo', v: baixos.length, i: TriangleAlert, href: '/gestao/estoque' },
 		{ t: 'Distribuições pendentes', v: $distribuicoes.filter((d) => d.status === 'Registrada').length, i: PackageOpen, href: '/gestao/distribuicao' }
 	]);
 	const ultimas = $derived([...$movimentacoes].reverse().slice(0, 6));
-	const pendentes = $derived($pedidos.filter((p) => p.status === 'Registrado').slice(0, 3));
+	const pendentes = $derived($pedidos.filter((p) => p.status === 'Registrado' && !p.autorizacao).slice(0, 3));
 </script>
 
 <PageHeader titulo="Painel" uc="Visão geral" />

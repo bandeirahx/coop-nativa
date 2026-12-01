@@ -80,7 +80,7 @@
 	}
 </script>
 
-<PageHeader titulo={editando ? `Editar ${r.singular.toLowerCase()}` : rotuloNovo(r)} uc="{r.rf} · {uc}" />
+<PageHeader titulo={editando ? `Editar ${r.singular.toLowerCase()}` : rotuloNovo(r)} uc={r.semUc ? r.rf : `${r.rf} · ${uc}`} />
 
 <form onsubmit={enviar} novalidate>
 	<Card class="max-w-3xl">

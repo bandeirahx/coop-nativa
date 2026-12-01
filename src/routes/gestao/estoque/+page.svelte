@@ -36,7 +36,9 @@
 	}
 </script>
 
-<PageHeader titulo="Estoque" uc="RF09: Gerenciar Estoque · UC09.2 · UC09.3" />
+<PageHeader titulo="Estoque" uc="RF09: Gerenciar Estoque · UC09.2 · UC09.3">
+	{#snippet acoes()}<Button href="/gestao/estoque/entrada"><ArrowDownToLine size={18} aria-hidden="true" />Registrar entrada</Button>{/snippet}
+</PageHeader>
 <div class="mb-4 flex flex-wrap gap-x-6 border-b border-borda" role="group" aria-label="Visão do estoque">
 	{#each [['saldos', 'Saldos', Warehouse], ['mov', 'Movimentações (RN11)', History]] as const as [id, texto, Icone] (id)}
 		<button type="button" aria-pressed={aba === id} class="-mb-px inline-flex min-h-11 items-center gap-2 border-b-4 px-1 font-semibold {aba === id ? 'border-verde-escuro text-verde-escuro' : 'border-transparent text-marrom'}" onclick={() => (aba = id)}><Icone size={18} aria-hidden="true" />{texto}</button>
@@ -52,7 +54,7 @@
 				<td data-label="Ações"><Button variante="contorno" class="!min-h-9" onclick={() => abrirAjuste(e.insumoId, e.qtd)}><Pencil size={16} aria-hidden="true" />Atualizar quantidade<span class="sr-only"> de {nomeInsumo(e.insumoId)}</span></Button></td></tr>
 		{/each}
 	</Table>
-	<p class="mt-3 text-xs text-marrom">Entradas ocorrem pelo recebimento de insumos (UC09.1) e saídas pela distribuição (UC10.2).</p>
+	<p class="mt-3 text-xs text-marrom">Entradas ocorrem depois da conferência do recebimento (UC09.1) e saídas pela distribuição (UC10.2).</p>
 {:else}
 	<Filtros class="sm:grid-cols-3" ativos={[tipoF, insF].filter(Boolean).length}>
 		<Select id="mt" icone={ArrowUpDown} label="Tipo" placeholder="Todos" bind:value={tipoF} opcoes={[{ valor: 'entrada', texto: 'Entrada' }, { valor: 'saida', texto: 'Saída' }]} />

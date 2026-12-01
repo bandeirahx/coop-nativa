@@ -1,37 +1,67 @@
 import { get } from 'svelte/store';
 import { pedidos, campanhas, consolidacoes } from '#lib/stores/dados.ts';
-import type { Consolidacao } from '#lib/mock/tipos.ts';
+import type { Consolidacao, ItemConsolidado } from '#lib/mock/tipos.ts';
 
-export type GrupoInsumo = { insumoId: number; total: number; precoUnit: number; pedidos: { pedidoId: number; cooperadoId: number; quantidade: number; excluido: boolean }[] };
+export type LinhaPendente = { chave: string; pedidoId: number; cooperadoId: number; insumoId: number; solicitada: number; pendente: number };
+export type GrupoInsumo = { insumoId: number; total: number; precoUnit: number; pedidos: { pedidoId: number; cooperadoId: number; quantidade: number }[] };
 
-/** Pedidos que já fazem parte de alguma consolidação (ignorando a informada). */
-export function idsConsolidados(ignorarId?: number): Set<number> {
-	return new Set(get(consolidacoes).filter((c) => c.id !== ignorarId).flatMap((c) => c.candidatos.filter((id) => !c.excluidos.includes(id))));
+export const chaveItem = (pedidoId: number, insumoId: number) => `${pedidoId}-${insumoId}`;
+
+/** Quantidade de um item de pedido já consolidada (ignorando a consolidação informada). */
+function consolidada(pedidoId: number, insumoId: number, ignorarId?: number) {
+	return get(consolidacoes)
+		.filter((c) => c.id !== ignorarId)
+		.flatMap((c) => c.itens)
+		.filter((i) => i.pedidoId === pedidoId && i.insumoId === insumoId)
+		.reduce((s, i) => s + i.quantidade, 0);
 }
 
-/** Pedidos da campanha que ainda podem entrar numa nova consolidação. */
-export function pendentesDeConsolidar(campanhaId: number): number[] {
-	const usados = idsConsolidados();
-	return get(pedidos).filter((p) => p.campanhaId === campanhaId && p.status !== 'Cancelado' && !usados.has(p.id)).map((p) => p.id);
+/** Pedidos com alguma quantidade consolidada: não podem mais ser editados (UC05.3). */
+export const idsConsolidados = () => new Set(get(consolidacoes).flatMap((c) => c.itens.map((i) => i.pedidoId)));
+
+/** Itens de pedidos da campanha com saldo pendente de consolidação (UC06.1.1). */
+export function linhasPendentes(campanhaId: number, ignorarId?: number): LinhaPendente[] {
+	return get(pedidos)
+		.filter((p) => p.campanhaId === campanhaId && p.status !== 'Cancelado')
+		.flatMap((p) =>
+			p.itens.map((i) => ({
+				chave: chaveItem(p.id, i.insumoId), pedidoId: p.id, cooperadoId: p.cooperadoId, insumoId: i.insumoId,
+				solicitada: i.quantidade, pendente: i.quantidade - consolidada(p.id, i.insumoId, ignorarId)
+			}))
+		)
+		.filter((l) => l.pendente > 0);
 }
 
-/** UC06.1.1 e UC06.1.2: agrupa por insumo os pedidos informados. */
-export function agrupar(campanhaId: number, candidatos: number[], excluidos: number[], fechada = false): GrupoInsumo[] {
+/** RN06: soma por insumo (código e unidade) os itens informados. */
+export function agrupar(campanhaId: number, itens: ItemConsolidado[]): GrupoInsumo[] {
 	const camp = get(campanhas).find((c) => c.id === campanhaId);
 	const mapa = new Map<number, GrupoInsumo>();
-	for (const p of get(pedidos).filter((p) => candidatos.includes(p.id) && (fechada || p.status !== 'Cancelado')))
-		for (const i of p.itens) {
-			const g = mapa.get(i.insumoId) ?? { insumoId: i.insumoId, total: 0, precoUnit: camp?.itens.find((x) => x.insumoId === i.insumoId)?.precoUnit ?? i.valorUnit, pedidos: [] };
-			const excluido = excluidos.includes(p.id);
-			if (!excluido) g.total += i.quantidade;
-			g.pedidos.push({ pedidoId: p.id, cooperadoId: p.cooperadoId, quantidade: i.quantidade, excluido });
-			mapa.set(i.insumoId, g);
-		}
+	for (const i of itens) {
+		const pedido = get(pedidos).find((p) => p.id === i.pedidoId);
+		const g = mapa.get(i.insumoId) ?? { insumoId: i.insumoId, total: 0, precoUnit: camp?.itens.find((x) => x.insumoId === i.insumoId)?.precoUnit ?? 0, pedidos: [] };
+		g.total += i.quantidade;
+		g.pedidos.push({ pedidoId: i.pedidoId, cooperadoId: pedido?.cooperadoId ?? 0, quantidade: i.quantidade });
+		mapa.set(i.insumoId, g);
+	}
 	return [...mapa.values()];
 }
-/** Itens de uma consolidação já registrada. */
-export function gruposDe(c: Consolidacao): GrupoInsumo[] {
-	const outras = idsConsolidados(c.id);
-	return agrupar(c.campanhaId, c.candidatos.filter((id) => !outras.has(id)), c.excluidos, c.status === 'Fechada');
-}
+export const gruposDe = (c: Consolidacao) => agrupar(c.campanhaId, c.itens);
 export const valorGrupos = (g: GrupoInsumo[]) => g.reduce((s, x) => s + x.total * x.precoUnit, 0);
+
+/**
+ * Converte os campos digitados em itens consolidados. Campo vazio = não incluir;
+ * zero, negativo ou acima do saldo pendente é erro (UC06.1).
+ */
+export function validarQuantidades(linhas: LinhaPendente[], qtds: Record<string, number | '' | null | undefined>) {
+	const erros: Record<string, string> = {};
+	const itens: ItemConsolidado[] = [];
+	for (const l of linhas) {
+		const bruto = qtds[l.chave];
+		if (bruto === '' || bruto === null || bruto === undefined) continue;
+		const q = Number(bruto);
+		if (!(q > 0)) erros[l.chave] = 'Informe um valor maior que zero ou deixe vazio.';
+		else if (q > l.pendente) erros[l.chave] = `Acima do saldo pendente (${l.pendente}).`;
+		else itens.push({ pedidoId: l.pedidoId, insumoId: l.insumoId, quantidade: q });
+	}
+	return { erros, itens };
+}

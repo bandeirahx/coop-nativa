@@ -32,7 +32,7 @@
 	const limpar = () => { busca = ''; filtros = Object.fromEntries((r.filtros ?? []).map((f) => [f.chave, ''])); de = ate = ''; };
 </script>
 
-<PageHeader titulo={r.titulo} uc="{r.rf} · {r.uc.consultar}">
+<PageHeader titulo={r.titulo} uc={r.semUc ? r.rf : `${r.rf} · ${r.uc.consultar}`}>
 	{#snippet acoes()}{#if escreve && r.uc.cadastrar}<Button href="/gestao/{r.slug}/nova"><Plus size={18} aria-hidden="true" />{rotuloNovo(r)}</Button>{/if}{/snippet}
 </PageHeader>
 

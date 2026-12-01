@@ -16,6 +16,8 @@ export type Coluna = { rotulo: string; v: (x: any) => string | number; badge?: b
 export type Recurso = {
 	slug: string; titulo: string; singular: string; rf: string;
 	uc: { cadastrar?: string; editar?: string; consultar: string };
+	/** Tela de apoio, sem caso de uso próprio no documento: não exibe código UC. */
+	semUc?: boolean;
 	store: any; campos: Campo[]; colunas: Coluna[];
 	filtros?: { chave: string; rotulo: string; opcoes: () => Opcao[] }[];
 	periodo?: string;
@@ -216,7 +218,7 @@ export const recursos: Record<string, Recurso> = {
 		}
 	}),
 	compradores: criar({
-		slug: 'compradores', titulo: 'Compradores', singular: 'Comprador', rf: 'RF13: Gerenciar Pedidos de Comercialização',
+		slug: 'compradores', semUc: true, titulo: 'Compradores', singular: 'Comprador', rf: 'RF13: Gerenciar Pedidos de Comercialização',
 		uc: { cadastrar: 'UC13.1', editar: 'UC13.3', consultar: 'UC13.2' }, store: d.compradores,
 		nome: (x) => x.nome,
 		campos: [

@@ -8,7 +8,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { distribuicoes, pedidos, cooperados, campanhas, estoque } from '#lib/stores/dados.ts';
 	import { movimentar } from '#lib/utils/estoque.ts';
-	import { limiteCotas, faltaEntregar } from '#lib/utils/regras.ts';
+	import { limiteCotas, faltaEntregar, autorizado, situacaoPedido } from '#lib/utils/regras.ts';
 	import { nomeCoop, nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { ArrowLeft, PackageCheck, X, Scale } from 'lucide-svelte';
@@ -19,7 +19,7 @@
 	const coop = $derived($cooperados.find((c) => c.id === d?.cooperadoId));
 	const camp = $derived($campanhas.find((c) => c.id === pedido?.campanhaId));
 	const disponivel = $derived($estoque.find((e) => e.insumoId === item?.insumoId)?.qtd ?? 0);
-	const limite = $derived(coop && camp && item ? limiteCotas(coop, camp, item.insumoId) : 0);
+	const limite = $derived(camp && d && item ? limiteCotas(camp, d.cooperadoId, item.insumoId, unidadeInsumo(item.insumoId)) : 0);
 	const jaEntregue = $derived(
 		$distribuicoes.filter((x) => x.id !== d?.id && x.status === 'Distribuído' && x.cooperadoId === d?.cooperadoId && $pedidos.find((p) => p.id === x.pedidoId)?.campanhaId === camp?.id)
 			.flatMap((x) => x.itens).filter((i) => i.insumoId === item?.insumoId).reduce((s, i) => s + i.distribuida, 0)
@@ -35,7 +35,7 @@
 		e.preventDefault();
 		erro = '';
 		if (!d || !item || confirmado) return;
-		if (pedido?.status !== 'Aprovado/Pago') return (erro = 'Pedido não autorizado para entrega: pagamento não confirmado (RN09).');
+		if (!autorizado(pedido)) return (erro = 'Pedido não autorizado para entrega: pagamento não confirmado (RN09).');
 		const q = Number(qtd);
 		if (qtd === '' || !(q > 0)) return (erro = 'Quantidade inválida: informe um valor maior que zero.');
 		if (q > disponivel) return (erro = `Quantidade acima do estoque disponível (${disponivel}).`);
@@ -69,7 +69,7 @@
 					<div><dt class="text-sm font-semibold text-marrom">Cooperado</dt><dd>{nomeCoop(d.cooperadoId)} · {coop?.qtdCotas} cotas</dd></div>
 					<div><dt class="text-sm font-semibold text-marrom">Insumo</dt><dd>{nomeInsumo(item.insumoId)}</dd></div>
 					<div><dt class="text-sm font-semibold text-marrom">Quantidade prevista</dt><dd>{item.prevista} {unidadeInsumo(item.insumoId)}</dd></div>
-					<div><dt class="text-sm font-semibold text-marrom">Pedido</dt><dd>#{d.pedidoId} · {pedido?.status}</dd></div>
+					<div><dt class="text-sm font-semibold text-marrom">Pedido</dt><dd>#{d.pedidoId} · {pedido ? situacaoPedido(pedido) : ''}</dd></div>
 				</dl>
 				<div class="mt-5 grid gap-3 sm:grid-cols-3">
 					<div class="rounded-md bg-verde-claro p-4"><p class="text-sm font-semibold text-marrom">Estoque disponível</p><p class="font-titulo text-3xl font-extrabold text-verde-escuro">{disponivel}</p></div>

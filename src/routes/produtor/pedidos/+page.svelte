@@ -3,7 +3,7 @@
 	import { pedidos } from '#lib/stores/dados.ts';
 	import { meuCoop } from '#lib/stores/produtor.ts';
 	import StatusGrande from '#lib/components/ui/StatusGrande.svelte';
-	import { totalPedido } from '#lib/utils/regras.ts';
+	import { totalPedido, situacaoPedido } from '#lib/utils/regras.ts';
 	import { nomeCampanha } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
 	const meus = $derived($pedidos.filter((p) => p.cooperadoId === $meuCoop?.id).reverse());
@@ -18,7 +18,7 @@
 			<p class="flex items-center gap-2 text-xl font-bold"><ClipboardList size={24} class="text-verde-escuro" aria-hidden="true" />Pedido #{p.id}</p>
 			<p class="mt-1 flex items-start gap-2 text-marrom"><Megaphone size={18} class="mt-1.5 shrink-0" aria-hidden="true" />{nomeCampanha(p.campanhaId)}</p>
 			<p class="flex items-center gap-2 text-marrom"><Calendar size={18} class="shrink-0" aria-hidden="true" />{data(p.data)}</p>
-			<p class="my-2 font-titulo text-2xl font-extrabold">{moeda(totalPedido(p))}</p><StatusGrande status={p.status} />
+			<p class="my-2 font-titulo text-2xl font-extrabold">{moeda(totalPedido(p))}</p><StatusGrande status={situacaoPedido(p)} />
 			<span class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-md border border-controle font-bold text-verde-escuro"><Eye size={22} aria-hidden="true" />Ver detalhes</span></a></li>
 	{/each}
 </ul>

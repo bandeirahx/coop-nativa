@@ -15,6 +15,14 @@ export const usuariosDemo: Record<Perfil, Usuario> = {
 	agricultor: { nome: 'José Almeida', perfil: 'agricultor', cooperadoId: 1 }
 };
 
+/** Contas do protótipo para o formulário de login (não há autenticação real). */
+export const SENHA_DEMO = 'demo123';
+export const loginsDemo: Record<Perfil, string> = {
+	gestor: 'gestor@nativacoop.example',
+	operacional: 'operacional@nativacoop.example',
+	agricultor: '529.982.247-25'
+};
+
 export const areaDoPerfil = (p: Perfil) => (p === 'agricultor' ? '/produtor' : '/gestao');
 
 const CHAVE = 'nativa:usuario';

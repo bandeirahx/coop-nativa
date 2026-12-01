@@ -6,8 +6,8 @@
 	import Card from '#lib/components/ui/Card.svelte';
 	import Select from '#lib/components/ui/Select.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
-	import { consolidacoes, fornecedores, compras } from '#lib/stores/dados.ts';
-	import { gruposDe, valorGrupos } from '#lib/utils/consolidacao.ts';
+	import { consolidacoes, fornecedores, compras, campanhas } from '#lib/stores/dados.ts';
+	import { gruposDe, valorGrupos, linhasPendentes } from '#lib/utils/consolidacao.ts';
 	import { nomeCampanha, nomeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { moeda } from '#lib/utils/formato.ts';
@@ -24,6 +24,8 @@
 		if (Object.keys(erros).length) return toast('Corrija os campos destacados.', 'erro');
 		const id = compras.adicionar({ consolidacaoId: +cons, fornecedorId: +forn, data: new Date().toISOString().slice(0, 10), status: 'Pendente', valorTotal: valorGrupos(grupos) });
 		consolidacoes.alterar(+cons, { status: 'Fechada' });
+		// sem saldo pendente, a campanha segue para compra; com saldo, continua em consolidação
+		if (c && !linhasPendentes(c.campanhaId).length) campanhas.alterar(c.campanhaId, { status: 'Em compra' });
 		toast('Compra coletiva registrada com sucesso.');
 		goto(`/gestao/compras/${id}`);
 	}

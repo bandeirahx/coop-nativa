@@ -53,14 +53,14 @@
 </svelte:head>
 
 <header class="sticky top-0 z-30 border-b border-borda bg-branco">
-	<div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-1 sm:px-6">
+	<div class="mx-auto flex min-h-16 max-w-[100rem] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-1 sm:px-6 lg:px-10">
 		<a href="/" class="shrink-0"><Logo rotulo="Nativa Coop – página inicial" class="h-6 min-[400px]:h-7 sm:h-9" /></a>
 		<nav aria-label="Seções da página" class="hidden xl:block">
 			<ul class="flex gap-6 text-[0.9375rem] font-medium">
 				{#each secoes as s (s.href)}<li><a href={s.href} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{s.texto}</a></li>{/each}
 			</ul>
 		</nav>
-		<div class="flex items-center gap-1 sm:gap-2">
+		<div class="ml-auto flex items-center gap-1 sm:gap-2 xl:ml-0">
 			<AccessibilityBar />
 			<button type="button" popovertarget="menu-site" class="btn-barra xl:!hidden"><Menu size={20} aria-hidden="true" /><span>Menu</span></button>
 			<Button href="/login" class="max-sm:!hidden"><LogIn size={18} aria-hidden="true" />Entrar</Button>
@@ -81,7 +81,7 @@
 </div>
 
 <main id="conteudo" tabindex="-1">
-	<section class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:py-16">
+	<section class="mx-auto grid max-w-[100rem] items-center gap-8 px-4 py-8 sm:px-6 lg:px-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:py-16">
 		<div>
 			<p class="mb-4 flex items-center gap-2 font-semibold text-verde-escuro"><MapPin size={18} class="shrink-0" aria-hidden="true" />Cooperativa agrícola do Tocantins</p>
 			<h1 class="text-[2.125rem] font-extrabold sm:text-5xl lg:text-[3.5rem]">Juntos, plantamos mais e compramos melhor.</h1>
@@ -97,7 +97,7 @@
 	</section>
 
 	<section class="fundo-escuro bg-marrom text-branco" aria-label="Números da cooperativa">
-		<ul class="mx-auto grid max-w-6xl gap-5 px-4 py-8 sm:grid-cols-3 sm:px-6">
+		<ul class="mx-auto grid max-w-[100rem] gap-5 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-10">
 			{#each numeros as item (item.t)}
 				<li class="flex items-center gap-4">
 					<item.icone size={36} class="shrink-0" aria-hidden="true" />
@@ -107,7 +107,7 @@
 		</ul>
 	</section>
 
-	<section id="o-que-fazemos" class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="oque">
+	<section id="o-que-fazemos" class="mx-auto max-w-[100rem] px-4 py-16 sm:px-6 lg:px-10" aria-labelledby="oque">
 		<div class="max-w-2xl">
 			<h2 id="oque" class="text-3xl sm:text-4xl">O que a cooperativa faz</h2>
 			<p class="mt-3 text-lg text-marrom">Do cadastro do produtor à venda da safra, em um só lugar.</p>
@@ -124,7 +124,7 @@
 	</section>
 
 	<section id="vantagens" class="border-y border-borda bg-marrom-claro" aria-labelledby="vant">
-		<div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-14">
+		<div class="mx-auto grid max-w-[100rem] items-center gap-10 px-4 py-16 sm:px-6 lg:px-10 lg:grid-cols-2 lg:gap-14">
 			<img src="/images/lavoura.webp" alt="Folhas verdes iluminadas pelo sol em uma plantação" width="1200" height="800" loading="lazy" class="aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover" />
 			<div>
 				<h2 id="vant" class="text-3xl sm:text-4xl">Por que ser cooperado</h2>
@@ -141,7 +141,7 @@
 		</div>
 	</section>
 
-	<section id="como-participar" class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:gap-14" aria-labelledby="como">
+	<section id="como-participar" class="mx-auto grid max-w-[100rem] items-start gap-10 px-4 py-16 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-14" aria-labelledby="como">
 		<div>
 			<h2 id="como" class="text-3xl sm:text-4xl">Como se tornar cooperado</h2>
 			<ol class="mt-8">
@@ -159,7 +159,7 @@
 	</section>
 
 	<section id="duvidas" class="border-t border-borda" aria-labelledby="faq">
-		<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+		<div class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
 			<h2 id="faq" class="flex items-center gap-3 text-3xl sm:text-4xl"><CircleHelp size={32} class="shrink-0 text-verde-escuro" aria-hidden="true" />Dúvidas frequentes</h2>
 			<div class="mt-8 border-t border-controle">
 				{#each duvidas as [pergunta, resposta] (pergunta)}
@@ -175,7 +175,7 @@
 	</section>
 
 	<section class="fundo-escuro bg-marrom text-branco" aria-labelledby="chamada">
-		<div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
+		<div class="mx-auto flex max-w-[100rem] flex-col items-start gap-6 px-4 py-12 sm:px-6 lg:px-10 md:flex-row md:items-center md:justify-between">
 			<div>
 				<h2 id="chamada" class="text-2xl !text-branco sm:text-3xl">Vamos plantar juntos?</h2>
 				<p class="mt-2">Fale com a equipe e saiba como entrar para a cooperativa.</p>
@@ -189,7 +189,7 @@
 </main>
 
 <footer id="contato" class="fundo-escuro bg-marrom-escuro text-branco">
-	<div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr]">
+	<div class="mx-auto grid max-w-[100rem] gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:px-10 lg:grid-cols-[1.4fr_1fr_1fr]">
 		<div><Logo sobreEscuro class="h-8" /><p class="mt-4 max-w-xs text-sm">Cooperativa agrícola do Tocantins. Produtores comprando, produzindo e vendendo em conjunto.</p></div>
 		<nav aria-labelledby="rodape-nav">
 			<h2 id="rodape-nav" class="mb-3 text-base !text-branco">Navegue</h2>
@@ -207,5 +207,5 @@
 			</ul>
 		</div>
 	</div>
-	<p class="mx-auto flex max-w-6xl items-center gap-2 border-t border-branco/20 px-4 py-5 text-sm sm:px-6"><FileText size={16} class="shrink-0" aria-hidden="true" />Protótipo acadêmico · dados fictícios</p>
+	<p class="mx-auto flex max-w-[100rem] items-center gap-2 border-t border-branco/20 px-4 py-5 text-sm sm:px-6 lg:px-10"><FileText size={16} class="shrink-0" aria-hidden="true" />Protótipo acadêmico · dados fictícios</p>
 </footer>

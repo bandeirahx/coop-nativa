@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Logo from '#lib/components/ui/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Input from '#lib/components/ui/Input.svelte';
 	import Select from '#lib/components/ui/Select.svelte';
@@ -26,7 +27,7 @@
 
 <main class="mx-auto flex max-w-5xl flex-col gap-8 p-6">
 	<header class="flex flex-wrap items-center justify-between gap-4">
-		<img src="/logo.svg" alt="Nativa Coop" class="h-14 w-auto" />
+		<Logo class="h-12 w-auto" />
 		<AccessibilityBar />
 	</header>
 	<h1 class="text-3xl">Design System</h1>

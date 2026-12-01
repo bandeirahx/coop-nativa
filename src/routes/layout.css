@@ -66,6 +66,48 @@ html.alto-contraste :focus-visible {
 	outline-color: #b26a00;
 }
 
+/* Logo (SVG inline): cores por variável, trocam com o tema */
+:root {
+	--logo-texto: #2e1a17; --logo-solo: #3a221e;
+	--fe1: #7cb90f; --fe2: #2d7a05; --fd1: #3bb30a; --fd2: #007a00;
+}
+html.escuro, .logo-escuro {
+	--logo-texto: #f4ece9; --logo-solo: #d6b49c;
+	--fe1: #a3e635; --fe2: #4d9a0e; --fd1: #6fd01c; --fd2: #2f9a12;
+}
+
+/* Modo escuro */
+html.escuro {
+	color-scheme: dark;
+	--color-branco: #171112;
+	--color-marrom: #e9dedb;
+	--color-marrom-escuro: #f4ece9;
+	--color-marrom-claro: #261e1f;
+	--color-borda: #43373a;
+	--color-verde: #5fae12;
+	--color-verde-escuro: #9fdc5a;
+	--color-verde-claro: #1e2c12;
+	--color-erro: #ff8a80;
+	--color-erro-claro: #3a1a1a;
+	--color-aviso: #ffb74d;
+	--color-aviso-claro: #3a2a0d;
+	--color-aviso-texto: #ffd08a;
+	--shadow-suave: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+/* Superfícies sólidas que levam texto branco continuam escuras no tema escuro */
+html.escuro .text-branco, html.escuro .focus\:text-branco:focus { color: #ffffff; }
+html.escuro .\!text-branco, html.escuro .text-branco\! { --color-branco: #ffffff; }
+html.escuro [class*='text-branco/'] { color: rgb(255 255 255 / 0.75); }
+html.escuro .bg-verde { background-color: #3f7a06; }
+html.escuro .bg-verde-escuro, html.escuro .hover\:bg-verde-escuro:hover, html.escuro .focus-visible\:bg-verde-escuro:focus-visible { background-color: #2f5e04; }
+html.escuro .bg-marrom { background-color: #3a2c2f; }
+html.escuro .bg-marrom-escuro, html.escuro .hover\:bg-marrom-escuro:hover, html.escuro .focus\:bg-marrom-escuro:focus { background-color: #0b0707; }
+html.escuro [class*='bg-marrom-escuro/'], html.escuro dialog::backdrop { background-color: rgb(0 0 0 / 0.65); }
+html.escuro.alto-contraste {
+	--color-branco: #000000; --color-marrom: #ffffff; --color-marrom-escuro: #ffffff; --color-borda: #ffffff;
+	--color-verde-claro: #000000; --color-marrom-claro: #000000; --color-verde: #6fd01c; --color-verde-escuro: #b6f06a;
+}
+
 /* Tabelas viram cards empilhados no celular, cada linha em um bloco com borda */
 @media (max-width: 639px) {
 	table.resp thead { display: none; }

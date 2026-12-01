@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Logo from '#lib/components/ui/Logo.svelte';
 	import { telas } from '#lib/telas.ts';
 	import { entrar, type Perfil } from '#lib/stores/auth.ts';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -9,7 +10,7 @@
 
 <svelte:head><title>Índice de telas · Nativa Coop</title></svelte:head>
 <main class="mx-auto max-w-4xl p-6">
-	<img src="/logo.svg" alt="Nativa Coop" class="mb-4 h-14 w-auto" />
+	<Logo class="mb-4 h-12 w-auto" />
 	<h1 class="text-3xl">Índice de telas</h1>
 	<p class="mt-1 text-marrom">Para tirar os prints do documento. Escolha o perfil e abra cada tela.</p>
 	<div class="my-4 flex flex-wrap gap-2">

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import Logo from '#lib/components/ui/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Input from '#lib/components/ui/Input.svelte';
 	import { entrar, areaDoPerfil, nomesPerfil, usuariosDemo, type Perfil } from '#lib/stores/auth.ts';
@@ -46,7 +47,7 @@
 	</aside>
 
 	<main class="flex min-w-0 flex-col justify-center gap-6 px-6 py-10 sm:px-16">
-		<div class="flex flex-wrap items-center justify-between gap-3"><a href="/"><img src="/logo.svg" alt="Nativa Coop – página inicial" class="h-14 w-auto" /></a><AccessibilityBar /></div>
+		<div class="flex flex-wrap items-center justify-between gap-3"><a href="/"><Logo rotulo="Nativa Coop – página inicial" class="h-12 w-auto" /></a><AccessibilityBar /></div>
 		<h1 class="text-3xl">Entrar</h1>
 
 		<form onsubmit={enviar} class="flex flex-col gap-4" novalidate>

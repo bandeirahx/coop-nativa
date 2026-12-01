@@ -3,6 +3,7 @@
 	import { usuario, sair, nomesPerfil } from '#lib/stores/auth.ts';
 	import AccessibilityBar from './AccessibilityBar.svelte';
 	import { Menu, LogOut } from 'lucide-svelte';
+	import Logo from '#lib/components/ui/Logo.svelte';
 	let { aoAbrirMenu }: { aoAbrirMenu: () => void } = $props();
 	const sairAgora = () => { sair(); goto('/login'); };
 </script>
@@ -10,7 +11,7 @@
 <header class="flex h-16 items-center justify-between gap-3 border-b border-borda bg-branco px-3 lg:px-4">
 	<div class="flex items-center gap-2 lg:pl-1">
 		<button class="rounded-lg border border-borda p-2 lg:hidden" onclick={aoAbrirMenu} aria-label="Abrir menu"><Menu size={22} aria-hidden="true" /></button>
-		<img src="/logo.svg" alt="Nativa Coop" class="h-10 w-auto hidden md:flex" />
+		<Logo class="hidden h-8 w-auto md:block" />
 	</div>
 	<div class="flex items-center gap-2">
 		<AccessibilityBar />

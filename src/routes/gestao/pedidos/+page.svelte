@@ -21,7 +21,7 @@
 <Filtros class="sm:grid-cols-3" ativos={[camp, coop, st].filter(Boolean).length}>
 	<Select id="fc" icone={Megaphone} label="Campanha" placeholder="Todas" bind:value={camp} opcoes={$campanhas.map((c) => ({ valor: c.id, texto: c.nome }))} />
 	<Select id="fo" icone={Users} label="Cooperado" placeholder="Todos" bind:value={coop} opcoes={$cooperados.map((c) => ({ valor: c.id, texto: c.nome }))} />
-	<Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={st} opcoes={['Pendente', 'Aprovado/Pago', 'Distribuído', 'Cancelado'].map((s) => ({ valor: s, texto: s }))} />
+	<Select id="fs" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={st} opcoes={['Registrado', 'Aprovado/Pago', 'Distribuído', 'Cancelado'].map((s) => ({ valor: s, texto: s }))} />
 </Filtros>
 <Table colunas={['Nº', 'Cooperado', 'Campanha', 'Data', 'Valor total', 'Situação', 'Ações']} vazia={lista.length === 0}>
 	{#each lista as p}

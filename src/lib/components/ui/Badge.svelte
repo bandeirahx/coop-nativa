@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { DoorOpen, DoorClosed, Clock, BadgeCheck, PackageCheck, Ban, CircleCheck, CircleMinus, Bookmark, ClipboardCheck, Lock } from 'lucide-svelte';
-	export type Status = 'Aberta' | 'Encerrada' | 'Pendente' | 'Aprovado/Pago' | 'Distribuído' | 'Cancelado';
+	export type Status = 'Aberta' | 'Encerrada' | 'Registrado' | 'Pendente' | 'Aprovado/Pago' | 'Distribuído' | 'Cancelado';
 	let { status }: { status: Status | string } = $props();
 	const ok = 'bg-verde-claro text-verde-escuro border-verde';
 	const neutro = 'bg-marrom-claro text-marrom border-borda';
@@ -9,6 +9,7 @@
 	const estilos: Record<string, { c: string; i: typeof Clock }> = {
 		Aberta: { c: ok, i: DoorOpen },
 		Encerrada: { c: neutro, i: DoorClosed },
+		Registrado: { c: espera, i: Clock },
 		Pendente: { c: espera, i: Clock },
 		'Aprovado/Pago': { c: ok, i: BadgeCheck },
 		Distribuído: { c: 'bg-marrom text-branco border-transparent', i: PackageCheck },

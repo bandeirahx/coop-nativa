@@ -7,21 +7,21 @@
 	import Select from '#lib/components/ui/Select.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { campanhas, consolidacoes, pedidos } from '#lib/stores/dados.ts';
-	import { agrupar, valorGrupos } from '#lib/utils/consolidacao.ts';
+	import { agrupar, pendentesDeConsolidar, valorGrupos } from '#lib/utils/consolidacao.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { moeda } from '#lib/utils/formato.ts';
 	let campId = $state('');
 	let excluidos = $state<number[]>([]);
 	let erro = $state('');
-	const grupos = $derived(campId ? agrupar(+campId, excluidos) : []);
+	const candidatos = $derived((void $pedidos, void $consolidacoes, campId ? pendentesDeConsolidar(+campId) : []));
+	const grupos = $derived(campId ? agrupar(+campId, candidatos, excluidos) : []);
 	$effect(() => { campId; excluidos = []; erro = ''; });
 	const alternar = (id: number) => (excluidos = excluidos.includes(id) ? excluidos.filter((x) => x !== id) : [...excluidos, id]);
 	function consolidar() {
 		if (!campId) return (erro = 'Escolha a campanha que será consolidada.');
-		void $pedidos;
 		if (!grupos.length) return (erro = 'Não há pedidos para consolidar nesta campanha.');
 		if (!grupos.some((g) => g.total > 0)) return (erro = 'Todos os pedidos foram removidos. Inclua ao menos um pedido.');
-		const id = consolidacoes.adicionar({ campanhaId: +campId, data: new Date().toISOString().slice(0, 10), status: 'Aberta', excluidos });
+		const id = consolidacoes.adicionar({ campanhaId: +campId, data: new Date().toISOString().slice(0, 10), status: 'Aberta', candidatos, excluidos });
 		toast('Solicitações consolidadas com sucesso.');
 		goto(`/gestao/consolidacao/${id}`);
 	}

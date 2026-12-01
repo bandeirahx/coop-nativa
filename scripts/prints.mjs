@@ -34,7 +34,7 @@ const variantes = {
 		preenchido: async (p) => { await preencher(p, { '#camp': 1, '#coop': 2 }); await preencher(p, { '#q1': 5, '#q2': 8 }); },
 		excecao: async (p) => { await preencher(p, { '#camp': 1, '#coop': 5 }); await preencher(p, { '#q1': 999 }); await enviar(p); } // acima do limite por cotas (RN10)
 	},
-	'/gestao/consolidacao/nova': { preenchido: (p) => preencher(p, { '#camp': 1 }) },
+	'/gestao/consolidacao/nova': { preenchido: (p) => preencher(p, { '#camp': 2 }) },
 	'/gestao/fornecedores/nova': { preenchido: (p) => preencher(p, { '#c-nome': 'Sementes do Planalto Ltda', '#c-cnpj': '11444777000161', '#c-telefone': '63932155500', '#c-email': 'vendas@sementesplanalto.example' }) },
 	'/gestao/recebimento/nova?compra=2': { preenchido: (p) => preencher(p, { '#obs': 'Carga conferida na chegada, sem avarias.' }) },
 	'/gestao/distribuicao/nova': {
@@ -51,11 +51,7 @@ const variantes = {
 	},
 	'/gestao/catalogo/nova': { preenchido: (p) => preencher(p, { '#c-nome': 'Farinha de mandioca', '#c-descricao': 'Farinha artesanal torrada', '#c-unidade': 'kg', '#c-preco': 7.5 }) },
 	'/gestao/compradores/nova': { preenchido: (p) => preencher(p, { '#c-nome': 'Feira Livre de Palmas', '#c-documento': '11444777000161', '#c-telefone': '63932100000', '#c-email': 'feira@palmas.example' }) },
-	'/gestao/comercializacao/nova': { preenchido: (p) => preencher(p, { '#comp': 1, '#q1': 50 }) },
-	'/produtor/pedido?campanha=1': {
-		preenchido: async (p) => { for (let i = 0; i < 5; i++) await p.click('[aria-label="Aumentar Semente de soja"]'); for (let i = 0; i < 8; i++) await p.click('[aria-label="Aumentar Adubo NPK 04-14-08"]'); },
-		excecao: async (p) => { for (let i = 0; i < 21; i++) await p.click('[aria-label="Aumentar Semente de soja"]'); } // acima do limite (RN10)
-	}
+	'/gestao/comercializacao/nova': { preenchido: (p) => preencher(p, { '#comp': 1, '#q1': 50 }) }
 };
 
 rmSync('prints', { recursive: true, force: true });

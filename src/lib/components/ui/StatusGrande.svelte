@@ -2,6 +2,7 @@
 	import { Clock, BadgeCheck, PackageCheck, Ban, DoorOpen, DoorClosed } from 'lucide-svelte';
 	let { status }: { status: string } = $props();
 	const mapa: Record<string, { i: any; t: string; c: string }> = {
+		Registrado: { i: Clock, t: 'Aguardando pagamento', c: 'bg-aviso-claro text-aviso-texto border-aviso' },
 		Pendente: { i: Clock, t: 'Aguardando pagamento', c: 'bg-aviso-claro text-aviso-texto border-aviso' },
 		'Aprovado/Pago': { i: BadgeCheck, t: 'Aprovado e pago', c: 'bg-verde-claro text-verde-escuro border-verde' },
 		Distribuído: { i: PackageCheck, t: 'Entregue', c: 'bg-marrom text-branco border-marrom' },

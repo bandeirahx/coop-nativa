@@ -24,10 +24,10 @@ export const telas: Tela[] = [
 	...rf('RF05', 'Gerenciar Pedidos de Insumos', [
 		['UC05.1', 'Registrar Pedido de Insumo', '/gestao/pedidos/nova'],
 		['UC05.2', 'Consultar Pedido de Insumo', '/gestao/pedidos'], ['UC05.2', 'Detalhe do Pedido', '/gestao/pedidos/3'], ['UC05.2', 'Meus pedidos (produtor)', '/produtor/pedidos', A],
-		['UC05.3', 'Editar Pedido de Insumo', '/gestao/pedidos/3/editar']]),
+		['UC05.3', 'Editar Pedido de Insumo', '/gestao/pedidos/12/editar']]),
 	...rf('RF06', 'Gerenciar Compras Coletivas', [
 		['UC06.1', 'Consolidar Solicitações', '/gestao/consolidacao/nova'], ['UC06.2', 'Consultar Solicitações Consolidadas', '/gestao/consolidacao'],
-		['UC06.3', 'Atualizar Consolidação', '/gestao/consolidacao/2'], ['UC06.1.1', 'Identificar Produto / Lista de Pedidos (RF06.1)', '/gestao/consolidacao/2'],
+		['UC06.3', 'Atualizar Consolidação', '/gestao/consolidacao/3'], ['UC06.1.1', 'Identificar Produto / Lista de Pedidos (RF06.1)', '/gestao/consolidacao/3'],
 		['—', 'Compras coletivas', '/gestao/compras'], ['—', 'Nova compra coletiva', '/gestao/compras/nova']]),
 	...rf('RF07', 'Gerenciar Fornecedores', [
 		['UC07.1', 'Cadastrar Fornecedor', '/gestao/fornecedores/nova'], ['UC07.2', 'Editar Fornecedor', '/gestao/fornecedores/1/editar'], ['UC07.3', 'Consultar Fornecedor', '/gestao/fornecedores']]),

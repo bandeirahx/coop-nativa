@@ -6,17 +6,17 @@
 	import Button from '#lib/components/ui/Button.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { consolidacoes, pedidos } from '#lib/stores/dados.ts';
-	import { agrupar, valorGrupos } from '#lib/utils/consolidacao.ts';
+	import { gruposDe, valorGrupos } from '#lib/utils/consolidacao.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { nomeCampanha } from '#lib/utils/nomes.ts';
 	import { moeda, data } from '#lib/utils/formato.ts';
 	import { ArrowLeft, ShoppingCart } from 'lucide-svelte';
 	const c = $derived($consolidacoes.find((x) => x.id === Number(page.params.id)));
-	const grupos = $derived((void $pedidos, c ? agrupar(c.campanhaId, c.excluidos) : []));
+	const grupos = $derived((void $pedidos, c ? gruposDe(c) : []));
 	function alternar(pid: number) {
 		if (!c) return;
 		const novo = c.excluidos.includes(pid) ? c.excluidos.filter((x) => x !== pid) : [...c.excluidos, pid];
-		const g = agrupar(c.campanhaId, novo);
+		const g = gruposDe({ ...c, excluidos: novo });
 		if (!g.some((x) => x.total > 0)) return toast('A consolidação precisa ter ao menos um pedido.', 'erro');
 		consolidacoes.alterar(c.id, { excluidos: novo });
 		toast('Lista de pedidos atualizada.');

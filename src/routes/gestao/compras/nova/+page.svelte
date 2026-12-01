@@ -7,7 +7,7 @@
 	import Select from '#lib/components/ui/Select.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { consolidacoes, fornecedores, compras } from '#lib/stores/dados.ts';
-	import { agrupar, valorGrupos } from '#lib/utils/consolidacao.ts';
+	import { gruposDe, valorGrupos } from '#lib/utils/consolidacao.ts';
 	import { nomeCampanha, nomeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { moeda } from '#lib/utils/formato.ts';
@@ -15,7 +15,7 @@
 	let forn = $state('');
 	let erros = $state<Record<string, string>>({});
 	const c = $derived($consolidacoes.find((x) => x.id === +cons));
-	const grupos = $derived(c ? agrupar(c.campanhaId, c.excluidos) : []);
+	const grupos = $derived(c ? gruposDe(c) : []);
 	function salvar(e: SubmitEvent) {
 		e.preventDefault();
 		erros = {};

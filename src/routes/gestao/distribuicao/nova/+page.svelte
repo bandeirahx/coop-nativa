@@ -6,6 +6,7 @@
 	import Button from '#lib/components/ui/Button.svelte';
 	import { distribuicoes, cooperados, pedidos, insumos } from '#lib/stores/dados.ts';
 	import { saldo } from '#lib/utils/estoque.ts';
+	import { faltaEntregar } from '#lib/utils/regras.ts';
 	import { nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { CircleCheck, CircleX, CircleAlert, ArrowLeft, ArrowRight, Check, List, Scale, X, ClipboardList, ShieldCheck, Calendar, Sprout, Users } from 'lucide-svelte';
@@ -42,28 +43,32 @@
 		v.push(insumo ? { rotulo: 'Insumo cadastrado', ok: true, msg: insumo.nome } : { rotulo: 'Insumo cadastrado', ok: false, msg: 'Insumo não encontrado.' });
 
 		const doCoop = $pedidos.filter((p) => p.cooperadoId === +coopId && p.itens.some((i) => i.insumoId === +insId));
-		const jaDist = (pid: number) => $distribuicoes.some((d) => d.pedidoId === pid && d.itens.some((i) => i.insumoId === +insId));
-		const aprovado = doCoop.find((p) => p.status === 'Aprovado/Pago' && !jaDist(p.id));
-		let item = aprovado?.itens.find((i) => i.insumoId === +insId);
-		if (aprovado && item) {
-			v.push({ rotulo: 'Pedido autorizado com pagamento confirmado', ok: true, msg: `Pedido #${aprovado.id} · Aprovado/Pago · ${item.quantidade} ${unidadeInsumo(item.insumoId)}` });
-		} else if (doCoop.some((p) => p.status === 'Aprovado/Pago' && jaDist(p.id))) {
-			v.push({ rotulo: 'Pedido autorizado com pagamento confirmado', ok: false, msg: 'Já existe distribuição registrada para este insumo no pedido aprovado do cooperado.' });
+		const emAberto = (pid: number) => $distribuicoes.some((d) => d.pedidoId === pid && d.status === 'Registrada' && d.itens.some((i) => i.insumoId === +insId));
+		const pagos = doCoop.filter((p) => p.status === 'Aprovado/Pago');
+		const aprovado = pagos.find((p) => !emAberto(p.id) && faltaEntregar(p, +insId, $distribuicoes) > 0);
+		const falta = aprovado ? faltaEntregar(aprovado, +insId, $distribuicoes) : 0;
+		const rotulo = 'Pedido autorizado com pagamento confirmado';
+		if (aprovado) {
+			v.push({ rotulo, ok: true, msg: `Pedido #${aprovado.id} · Aprovado/Pago · falta entregar ${falta} ${unidadeInsumo(+insId)}` });
+		} else if (pagos.some((p) => emAberto(p.id))) {
+			v.push({ rotulo, ok: false, msg: 'Já existe distribuição deste insumo aguardando a entrega. Registre a quantidade dela primeiro.' });
+		} else if (pagos.length) {
+			v.push({ rotulo, ok: false, msg: 'Este insumo já foi entregue por completo.' });
 		} else if (doCoop.length) {
-			v.push({ rotulo: 'Pedido autorizado com pagamento confirmado', ok: false, msg: `Pedido #${doCoop[0].id} não autorizado para entrega: situação "${doCoop[0].status}". Exige pedido Aprovado/Pago (RN09).` });
+			v.push({ rotulo, ok: false, msg: `Pedido #${doCoop[0].id} não autorizado para entrega: situação "${doCoop[0].status}". Exige pedido Aprovado/Pago (RN09).` });
 		} else {
-			v.push({ rotulo: 'Pedido autorizado com pagamento confirmado', ok: false, msg: 'Este cooperado não possui pedido deste insumo.' });
+			v.push({ rotulo, ok: false, msg: 'Este cooperado não possui pedido deste insumo.' });
 		}
-		if (aprovado && item) {
-			const s = saldo(item.insumoId);
-			v.push(s >= item.quantidade
-				? { rotulo: 'Estoque disponível', ok: true, msg: `${s} em estoque (necessário ${item.quantidade})` }
-				: { rotulo: 'Estoque disponível', ok: false, msg: `Estoque insuficiente de ${nomeInsumo(item.insumoId)}: disponível ${s}, necessário ${item.quantidade}.` });
+		if (aprovado) {
+			const s = saldo(+insId);
+			v.push(s > 0
+				? { rotulo: 'Estoque disponível', ok: true, msg: `${s} em estoque (falta entregar ${falta})` }
+				: { rotulo: 'Estoque disponível', ok: false, msg: `Sem estoque de ${nomeInsumo(+insId)}.` });
 		} else v.push({ rotulo: 'Estoque disponível', ok: false, msg: 'Não verificado: pedido não identificado.' });
 
 		verificacao = v;
 		pedidoId = aprovado?.id ?? null;
-		prevista = item?.quantidade ?? 0;
+		prevista = falta;
 	}
 
 	/** Etapa 2: confirma o registro (sem baixa de estoque). */

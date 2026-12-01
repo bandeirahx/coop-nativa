@@ -4,13 +4,13 @@ import { writable, get } from 'svelte/store';
 export function tabela<T extends { id: number | string }>(chave: string, inicial: T[]) {
 	let valor = inicial;
 	try {
-		const salvo = localStorage.getItem('nativa:' + chave);
+		const salvo = localStorage.getItem('nativa:v2:' + chave);
 		if (salvo) valor = JSON.parse(salvo);
 	} catch {}
 	const { subscribe, set, update } = writable<T[]>(valor);
 	subscribe((v) => {
 		try {
-			localStorage.setItem('nativa:' + chave, JSON.stringify(v));
+			localStorage.setItem('nativa:v2:' + chave, JSON.stringify(v));
 		} catch {}
 	});
 	return {

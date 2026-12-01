@@ -7,13 +7,13 @@
 	import Table from '#lib/components/ui/Table.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import { compras, consolidacoes } from '#lib/stores/dados.ts';
-	import { agrupar } from '#lib/utils/consolidacao.ts';
+	import { gruposDe } from '#lib/utils/consolidacao.ts';
 	import { nomeFornecedor, nomeInsumo, nomeCampanha } from '#lib/utils/nomes.ts';
 	import { data, moeda } from '#lib/utils/formato.ts';
 	import { ArrowLeft, PackageCheck } from 'lucide-svelte';
 	const c = $derived($compras.find((x) => x.id === Number(page.params.id)));
 	const cons = $derived($consolidacoes.find((x) => x.id === c?.consolidacaoId));
-	const grupos = $derived(cons ? agrupar(cons.campanhaId, cons.excluidos) : []);
+	const grupos = $derived(cons ? gruposDe(cons) : []);
 </script>
 
 {#if !c}<EmptyState titulo="Compra não encontrada" />{:else}

@@ -7,7 +7,7 @@
 	import Input from '#lib/components/ui/Input.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import { compras, consolidacoes, recebimentos } from '#lib/stores/dados.ts';
-	import { agrupar } from '#lib/utils/consolidacao.ts';
+	import { gruposDe } from '#lib/utils/consolidacao.ts';
 	import { movimentar } from '#lib/utils/estoque.ts';
 	import { nomeFornecedor, nomeInsumo, unidadeInsumo } from '#lib/utils/nomes.ts';
 	import { toast } from '#lib/stores/toast.ts';
@@ -20,7 +20,7 @@
 	let salvando = $state(false);
 	const compra = $derived($compras.find((c) => c.id === +compraId));
 	const cons = $derived($consolidacoes.find((c) => c.id === compra?.consolidacaoId));
-	const previstas = $derived(cons ? agrupar(cons.campanhaId, cons.excluidos) : []);
+	const previstas = $derived(cons ? gruposDe(cons) : []);
 	$effect(() => { recebidas = Object.fromEntries(previstas.map((g) => [g.insumoId, g.total])); });
 
 	function salvar(e: SubmitEvent) {

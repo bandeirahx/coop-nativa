@@ -4,8 +4,9 @@
 	import { nomeInsumo } from '#lib/utils/nomes.ts';
 	import { data } from '#lib/utils/formato.ts';
 	import { CalendarClock, Megaphone, Sprout, Info } from 'lucide-svelte';
-	const hojeMs = new Date('2026-11-17').getTime();
+	const hojeMs = new Date(new Date().toLocaleDateString('en-CA')).getTime();
 	const dias = (fim: string) => Math.ceil((new Date(fim).getTime() - hojeMs) / 86400000);
+	const prazo = (n: number) => (n < 0 ? 'prazo encerrado' : n === 0 ? 'último dia' : n === 1 ? 'falta 1 dia' : `faltam ${n} dias`);
 	const abertas = $derived($campanhas.filter((c) => c.status === 'Aberta'));
 </script>
 
@@ -17,7 +18,7 @@
 	{#each abertas as c}
 		<li class="rounded-[var(--radius-card)] border border-borda bg-branco p-5">
 			<div class="mb-3 flex flex-wrap items-start justify-between gap-2"><h2 class="text-xl">{c.nome}</h2><StatusGrande status={c.status} /></div>
-			<p class="mb-3 flex items-center gap-2 rounded-md bg-aviso-claro p-3 font-bold text-aviso-texto"><CalendarClock size={24} aria-hidden="true" />Pedidos até {data(c.dataFim)} ({dias(c.dataFim) === 1 ? '1 dia' : `${dias(c.dataFim)} dias`})</p>
+			<p class="mb-3 flex items-center gap-2 rounded-md bg-aviso-claro p-3 font-bold text-aviso-texto"><CalendarClock size={24} aria-hidden="true" />Pedidos até {data(c.dataFim)} ({prazo(dias(c.dataFim))})</p>
 			<p class="mb-4 flex items-start gap-2 text-marrom"><Sprout size={22} class="mt-1 shrink-0" aria-hidden="true" /><span>Insumos: {c.itens.map((i) => nomeInsumo(i.insumoId)).join(', ')}</span></p>
 			<p class="flex items-start gap-2 text-base text-marrom"><Info size={20} class="mt-1 shrink-0" aria-hidden="true" /><span>Solicite estes insumos ao Administrador/Gestor, que registrará o pedido em seu nome.</span></p>
 		</li>

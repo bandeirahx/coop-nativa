@@ -42,13 +42,13 @@ UC05.1: Registrar Pedido de Insumo — rota /gestao/pedidos/nova
 UC05.2: Consultar Pedido de Insumo — rota /gestao/pedidos
 UC05.2: Detalhe do Pedido — rota /gestao/pedidos/3
 UC05.2: Meus pedidos (produtor) — rota /produtor/pedidos
-UC05.3: Editar Pedido de Insumo — rota /gestao/pedidos/3/editar
+UC05.3: Editar Pedido de Insumo — rota /gestao/pedidos/12/editar
 
 RF06: Gerenciar Compras Coletivas
 UC06.1: Consolidar Solicitações — rota /gestao/consolidacao/nova
 UC06.2: Consultar Solicitações Consolidadas — rota /gestao/consolidacao
-UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/2
-UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/2
+UC06.3: Atualizar Consolidação — rota /gestao/consolidacao/3
+UC06.1.1: Identificar Produto / Lista de Pedidos (RF06.1) — rota /gestao/consolidacao/3
 —: Compras coletivas — rota /gestao/compras
 —: Nova compra coletiva — rota /gestao/compras/nova
 

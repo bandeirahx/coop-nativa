@@ -85,3 +85,12 @@ Exceções com mensagem na tela: documento inválido/duplicado, cotas inválidas
 - Ícones (sempre com texto) em botões, títulos, campos, status e cartões.
 - Landing: novas seções de vantagens, dúvidas frequentes e chamada final, só com informações que o sistema já tem (o grupo deve revisar os textos).
 - Os arquivos em `prints/` são anteriores a esta revisão (gerar de novo com `npm run prints`).
+
+## Correções de regras (01/12)
+- Pedido de insumo nasce "Registrado" em todo o sistema (filtro, painel e área do produtor).
+- Consolidação guarda os pedidos incluídos: não repete pedidos e pedido consolidado não é editado (UC05.3). A consolidação parcial por quantidade (RF06) continua pendente.
+- RF10: entrega parcial permite registrar o restante; o pedido só vira "Distribuído" com todos os insumos entregues; não aceita entrega acima do pedido.
+- RF11: exige capacidade produtiva no cadastro; não permite reduzir abaixo do reservado.
+- Área do produtor usa a data de hoje nos prazos.
+- Dados de exemplo refeitos para ficarem coerentes; a chave do localStorage mudou (`nativa:v2:`), então os dados de teste antigos são ignorados.
+- Pendências em relação ao documento: etapas separadas de recebimento/conferência/entrada (RF08/09), estados "Em consolidação"/"Em compra", RN09 separado do status, edição do pedido de comercialização (UC13.3).

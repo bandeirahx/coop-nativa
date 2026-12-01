@@ -30,7 +30,9 @@ export const capacidades: T.Capacidade[] = [
 	{ id: 5, propriedadeId: 3, produto: 'Leite', quantidade: 900, unidade: 'litros', periodo: 'Mensal' },
 	{ id: 6, propriedadeId: 4, produto: 'Soja', quantidade: 6000, unidade: 'sacas', periodo: 'Safra 2025/2026' },
 	{ id: 7, propriedadeId: 5, produto: 'Soja', quantidade: 18000, unidade: 'sacas', periodo: 'Safra 2025/2026' },
-	{ id: 8, propriedadeId: 8, produto: 'Mel', quantidade: 600, unidade: 'kg', periodo: 'Anual' }
+	{ id: 8, propriedadeId: 8, produto: 'Mel', quantidade: 600, unidade: 'kg', periodo: 'Anual' },
+	{ id: 9, propriedadeId: 6, produto: 'Mandioca', quantidade: 7, unidade: 'toneladas', periodo: 'Anual' },
+	{ id: 10, propriedadeId: 7, produto: 'Milho', quantidade: 3000, unidade: 'sacas', periodo: 'Safra 2025/2026' }
 ];
 
 export const insumos: T.Insumo[] = [
@@ -54,19 +56,22 @@ export const campanhas: T.Campanha[] = [
 export const pedidos: T.PedidoInsumo[] = [
 	{ id: 1, cooperadoId: 1, campanhaId: 1, data: '2026-10-05', status: 'Aprovado/Pago', itens: [{ insumoId: 1, quantidade: 20, valorUnit: 480 }, { insumoId: 2, quantidade: 30, valorUnit: 215 }] },
 	{ id: 2, cooperadoId: 2, campanhaId: 1, data: '2026-10-06', status: 'Aprovado/Pago', itens: [{ insumoId: 1, quantidade: 12, valorUnit: 480 }] },
-	{ id: 3, cooperadoId: 3, campanhaId: 1, data: '2026-10-08', status: 'Pendente', itens: [{ insumoId: 1, quantidade: 50, valorUnit: 480 }, { insumoId: 3, quantidade: 20, valorUnit: 160 }] },
+	{ id: 3, cooperadoId: 3, campanhaId: 1, data: '2026-10-08', status: 'Registrado', itens: [{ insumoId: 1, quantidade: 50, valorUnit: 480 }, { insumoId: 3, quantidade: 20, valorUnit: 160 }] },
 	{ id: 4, cooperadoId: 4, campanhaId: 1, data: '2026-10-09', status: 'Aprovado/Pago', itens: [{ insumoId: 2, quantidade: 150, valorUnit: 215 }, { insumoId: 4, quantidade: 20, valorUnit: 390 }] },
-	{ id: 5, cooperadoId: 5, campanhaId: 1, data: '2026-10-12', status: 'Pendente', itens: [{ insumoId: 2, quantidade: 15, valorUnit: 215 }] },
+	{ id: 5, cooperadoId: 5, campanhaId: 1, data: '2026-10-12', status: 'Registrado', itens: [{ insumoId: 2, quantidade: 15, valorUnit: 215 }] },
 	{ id: 6, cooperadoId: 6, campanhaId: 1, data: '2026-10-14', status: 'Cancelado', itens: [{ insumoId: 1, quantidade: 40, valorUnit: 480 }] },
 	{ id: 7, cooperadoId: 2, campanhaId: 2, data: '2026-11-07', status: 'Aprovado/Pago', itens: [{ insumoId: 5, quantidade: 40, valorUnit: 98 }] },
-	{ id: 8, cooperadoId: 3, campanhaId: 2, data: '2026-11-08', status: 'Pendente', itens: [{ insumoId: 5, quantidade: 100, valorUnit: 98 }] },
+	{ id: 8, cooperadoId: 3, campanhaId: 2, data: '2026-11-08', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 100, valorUnit: 98 }] },
 	{ id: 9, cooperadoId: 1, campanhaId: 3, data: '2026-02-10', status: 'Distribuído', itens: [{ insumoId: 6, quantidade: 25, valorUnit: 310 }] },
-	{ id: 10, cooperadoId: 6, campanhaId: 3, data: '2026-02-12', status: 'Distribuído', itens: [{ insumoId: 6, quantidade: 55, valorUnit: 310 }, { insumoId: 2, quantidade: 80, valorUnit: 205 }] }
+	{ id: 10, cooperadoId: 6, campanhaId: 3, data: '2026-02-12', status: 'Distribuído', itens: [{ insumoId: 6, quantidade: 55, valorUnit: 310 }, { insumoId: 2, quantidade: 80, valorUnit: 205 }] },
+	{ id: 11, cooperadoId: 1, campanhaId: 2, data: '2026-11-15', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 30, valorUnit: 98 }] },
+	{ id: 12, cooperadoId: 6, campanhaId: 2, data: '2026-11-24', status: 'Registrado', itens: [{ insumoId: 5, quantidade: 20, valorUnit: 98 }] }
 ];
 
 export const consolidacoes: T.Consolidacao[] = [
-	{ id: 1, campanhaId: 1, data: '2026-10-15', status: 'Fechada', excluidos: [] },
-	{ id: 2, campanhaId: 2, data: '2026-11-10', status: 'Aberta', excluidos: [] }
+	{ id: 1, campanhaId: 1, data: '2026-10-15', status: 'Fechada', candidatos: [1, 2, 3, 4, 5], excluidos: [] },
+	{ id: 2, campanhaId: 2, data: '2026-11-10', status: 'Fechada', candidatos: [7, 8], excluidos: [] },
+	{ id: 3, campanhaId: 2, data: '2026-11-20', status: 'Aberta', candidatos: [11], excluidos: [] }
 ];
 
 export const fornecedores: T.Fornecedor[] = [
@@ -76,24 +81,27 @@ export const fornecedores: T.Fornecedor[] = [
 ];
 
 export const compras: T.CompraColetiva[] = [
-	{ id: 1, consolidacaoId: 1, fornecedorId: 1, data: '2026-10-20', status: 'Recebida', valorTotal: 74850 },
+	{ id: 1, consolidacaoId: 1, fornecedorId: 1, data: '2026-10-20', status: 'Recebida', valorTotal: 92285 },
 	{ id: 2, consolidacaoId: 2, fornecedorId: 3, data: '2026-11-12', status: 'Pendente', valorTotal: 13720 }
 ];
 
 export const recebimentos: T.Recebimento[] = [
-	{ id: 1, compraId: 1, data: '2026-10-22', observacao: '5 sacos de adubo avariados no transporte.', itens: [{ insumoId: 1, prevista: 100, recebida: 100 }, { insumoId: 2, prevista: 90, recebida: 85 }] }
+	{ id: 1, compraId: 1, data: '2026-10-22', observacao: '5 sacos de adubo avariados no transporte.', itens: [{ insumoId: 1, prevista: 82, recebida: 82 }, { insumoId: 2, prevista: 195, recebida: 190 }, { insumoId: 3, prevista: 20, recebida: 20 }, { insumoId: 4, prevista: 20, recebida: 20 }] }
 ];
 
 export const estoque: T.EstoqueItem[] = [
-	{ insumoId: 1, qtd: 60, minimo: 40 }, { insumoId: 2, qtd: 35, minimo: 50 }, { insumoId: 3, qtd: 18, minimo: 10 },
-	{ insumoId: 4, qtd: 12, minimo: 15 }, { insumoId: 5, qtd: 140, minimo: 60 }, { insumoId: 6, qtd: 30, minimo: 20 }
+	{ insumoId: 1, qtd: 62, minimo: 40 }, { insumoId: 2, qtd: 190, minimo: 200 }, { insumoId: 3, qtd: 20, minimo: 10 },
+	{ insumoId: 4, qtd: 20, minimo: 25 }, { insumoId: 5, qtd: 140, minimo: 60 }, { insumoId: 6, qtd: 30, minimo: 20 }
 ];
 
 export const movimentacoes: T.Movimentacao[] = [
-	{ id: 'MOV-0001', data: '2026-10-22', tipo: 'entrada', insumoId: 1, quantidade: 100, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
-	{ id: 'MOV-0002', data: '2026-10-22', tipo: 'entrada', insumoId: 2, quantidade: 85, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
-	{ id: 'MOV-0003', data: '2026-10-25', tipo: 'saida', insumoId: 1, quantidade: 40, descricao: 'Distribuição ao cooperado José Almeida', origem: 'Distribuição #1' },
-	{ id: 'MOV-0004', data: '2026-10-26', tipo: 'saida', insumoId: 2, quantidade: 50, descricao: 'Distribuição ao cooperado Francisco Nunes', origem: 'Distribuição #2' }
+	{ id: 'MOV-0001', data: '2026-10-01', tipo: 'entrada', insumoId: 5, quantidade: 140, descricao: 'Saldo inicial de inventário', origem: 'Inventário' },
+	{ id: 'MOV-0002', data: '2026-10-01', tipo: 'entrada', insumoId: 6, quantidade: 30, descricao: 'Saldo inicial de inventário', origem: 'Inventário' },
+	{ id: 'MOV-0003', data: '2026-10-22', tipo: 'entrada', insumoId: 1, quantidade: 82, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
+	{ id: 'MOV-0004', data: '2026-10-22', tipo: 'entrada', insumoId: 2, quantidade: 190, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
+	{ id: 'MOV-0005', data: '2026-10-22', tipo: 'entrada', insumoId: 3, quantidade: 20, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
+	{ id: 'MOV-0006', data: '2026-10-22', tipo: 'entrada', insumoId: 4, quantidade: 20, descricao: 'Recebimento da compra #1', origem: 'Compra coletiva #1' },
+	{ id: 'MOV-0007', data: '2026-10-25', tipo: 'saida', insumoId: 1, quantidade: 20, descricao: 'Distribuição ao cooperado José Almeida', origem: 'Distribuição #1' }
 ];
 
 export const distribuicoes: T.Distribuicao[] = [

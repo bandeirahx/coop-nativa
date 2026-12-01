@@ -6,7 +6,7 @@
 	const hora = new Date().getHours();
 	const saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
 	const abertas = $derived($campanhas.filter((c) => c.status === 'Aberta').length);
-	const meus = $derived($pedidos.filter((p) => p.cooperadoId === $meuCoop?.id && p.status === 'Pendente').length);
+	const meus = $derived($pedidos.filter((p) => p.cooperadoId === $meuCoop?.id && p.status === 'Registrado').length);
 	const botoes = $derived([
 		{ h: '/produtor/pedidos', t: 'Meus pedidos', s: meus ? `${meus} aguardando pagamento` : 'Ver o que já pedi', i: ClipboardList },
 		{ h: '/produtor/campanhas', t: 'Campanhas abertas', s: abertas === 1 ? '1 campanha aberta' : `${abertas} campanhas abertas`, i: Megaphone },

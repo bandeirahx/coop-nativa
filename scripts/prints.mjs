@@ -65,7 +65,7 @@ mkdirSync('prints', { recursive: true });
 const browser = await chromium.launch({ args: ['--lang=pt-BR'], channel: process.env.BROWSER_CHANNEL });
 
 /** Telas mais altas que a janela, capturadas inteiras (chave `UC|rota`). */
-const paginaInteira = new Set(['UC13.3|/gestao/comercializacao/2/editar']);
+const paginaInteira = new Set(['UC13.3|/gestao/comercializacao/2/editar', 'UC06.2|/gestao/consolidacao/1']);
 
 /** Telas que só aparecem depois de uma ação (chave `UC|rota`); a captura fica no tamanho da janela. */
 const acoesBase = {

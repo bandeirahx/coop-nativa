@@ -26,7 +26,7 @@ export const telas: Tela[] = [
 		['UC05.2', 'Consultar Pedido de Insumo', '/gestao/pedidos'], ['UC05.2', 'Detalhe do Pedido', '/gestao/pedidos/3'], ['UC05.2', 'Meus pedidos (produtor)', '/produtor/pedidos', A],
 		['UC05.3', 'Editar Pedido de Insumo', '/gestao/pedidos/13/editar']]),
 	...rf('RF06', 'Gerenciar Compras Coletivas', [
-		['UC06.1', 'Consolidar Solicitações', '/gestao/consolidacao/nova'], ['UC06.2', 'Consultar Solicitações Consolidadas', '/gestao/consolidacao'],
+		['UC06.1', 'Consolidar Solicitações', '/gestao/consolidacao/nova'], ['UC06.2', 'Consultar Solicitações Consolidadas', '/gestao/consolidacao'], ['UC06.2', 'Detalhe da Consolidação', '/gestao/consolidacao/1'],
 		['UC06.3', 'Atualizar Consolidação', '/gestao/consolidacao/3'], ['UC06.1.1', 'Identificar Produto / Lista de Pedidos (RF06.1)', '/gestao/consolidacao/3'],
 		['UC06.1.2', 'Identificar Lista de Pedidos', '/gestao/consolidacao/3'], ['UC06.1.3', 'Atualizar Lista de Pedidos', '/gestao/consolidacao/3'],
 		['—', 'Compras coletivas', '/gestao/compras'], ['—', 'Nova compra coletiva', '/gestao/compras/nova']]),

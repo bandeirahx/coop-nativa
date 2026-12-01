@@ -22,7 +22,7 @@
 	const lista = $derived(
 		($itens as any[]).filter((x) => {
 			if (busca && !r.colunas.some((c) => String(c.v(x)).toLowerCase().includes(busca.toLowerCase()))) return false;
-			for (const [k, v] of Object.entries(filtros)) if (v && String(x[k]) !== v) return false;
+			for (const f of r.filtros ?? []) if (filtros[f.chave] && (f.valor ? f.valor(x) : String(x[f.chave])) !== filtros[f.chave]) return false;
 			if (r.periodo && de && x[r.periodo] < de) return false;
 			if (r.periodo && ate && x[r.periodo] > ate) return false;
 			return true;

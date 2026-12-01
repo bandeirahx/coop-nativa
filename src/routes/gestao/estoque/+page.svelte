@@ -11,14 +11,20 @@
 	import { movimentar } from '#lib/utils/estoque.ts';
 	import { toast } from '#lib/stores/toast.ts';
 	import { data } from '#lib/utils/formato.ts';
-	import { TriangleAlert, CircleCheck, ArrowDownToLine, ArrowUpFromLine, Save, X, History, Pencil, Warehouse, ArrowUpDown, MessageSquare, Scale, Sprout } from 'lucide-svelte';
+	import { Search, Eraser, Calendar, TriangleAlert, CircleCheck, ArrowDownToLine, ArrowUpFromLine, Save, X, History, Pencil, Warehouse, ArrowUpDown, MessageSquare, Scale, Sprout } from 'lucide-svelte';
 
 	let aba = $state<'saldos' | 'mov'>('saldos');
-	let tipoF = $state(''), insF = $state('');
+	let tipoF = $state(''), insF = $state(''), busca = $state(''), stF = $state(''), de = $state(''), ate = $state('');
+	const limparSaldos = () => { busca = stF = ''; };
+	const limparMov = () => { tipoF = insF = de = ate = ''; };
+	const saldos = $derived($estoque.filter((e) => {
+		const baixo = e.qtd < e.minimo;
+		return (!busca || nomeInsumo(e.insumoId).toLowerCase().includes(busca.trim().toLowerCase())) && (!stF || (stF === 'baixo' ? baixo : !baixo));
+	}));
 	let modal = $state(false);
 	let ajuste = $state({ insumoId: '' as string | number, novaQtd: '' as string | number, motivo: '' });
 	let erros = $state<Record<string, string>>({});
-	const movs = $derived([...$movimentacoes].reverse().filter((m) => (!tipoF || m.tipo === tipoF) && (!insF || m.insumoId === +insF)));
+	const movs = $derived([...$movimentacoes].reverse().filter((m) => (!tipoF || m.tipo === tipoF) && (!insF || m.insumoId === +insF) && (!de || m.data >= de) && (!ate || m.data <= ate)));
 
 	function abrirAjuste(id: number, qtd: number) { ajuste = { insumoId: id, novaQtd: qtd, motivo: '' }; erros = {}; modal = true; }
 	function salvarAjuste(e: SubmitEvent) {
@@ -46,27 +52,37 @@
 </div>
 
 {#if aba === 'saldos'}
-	<Table colunas={['Insumo', 'Saldo', 'Mínimo', 'Situação', 'Ações']} vazia={$estoque.length === 0}>
-		{#each $estoque as e}
+	<Filtros class="sm:grid-cols-3" ativos={[busca, stF].filter(Boolean).length}>
+		<Input id="sb" icone={Search} label="Buscar insumo" placeholder="Digite o nome do insumo" bind:value={busca} />
+		<Select id="ss" icone={CircleCheck} label="Situação" placeholder="Todas" bind:value={stF} opcoes={[{ valor: 'adequado', texto: 'Adequado' }, { valor: 'baixo', texto: 'Estoque baixo' }]} />
+		<div class="flex items-end"><Button variante="contorno" onclick={limparSaldos}><Eraser size={18} aria-hidden="true" />Limpar filtros</Button></div>
+	</Filtros>
+	<Table colunas={['Insumo', 'Saldo', 'Mínimo', 'Situação', 'Ações']} vazia={saldos.length === 0} vazio="Nenhum insumo encontrado para os filtros informados.">
+		{#each saldos as e}
 			{@const baixo = e.qtd < e.minimo}
 			<tr><td data-label="Insumo">{nomeInsumo(e.insumoId)}</td><td data-label="Saldo"><span><strong>{e.qtd}</strong> {unidadeInsumo(e.insumoId)}</span></td><td data-label="Mínimo">{e.minimo}</td>
 				<td data-label="Situação">{#if baixo}<span class="inline-flex items-center gap-1 font-semibold text-aviso-texto"><TriangleAlert size={16} aria-hidden="true" />Estoque baixo</span>{:else}<span class="inline-flex items-center gap-1 font-semibold text-verde-escuro"><CircleCheck size={16} aria-hidden="true" />Adequado</span>{/if}</td>
 				<td data-label="Ações"><Button variante="contorno" class="!min-h-9" onclick={() => abrirAjuste(e.insumoId, e.qtd)}><Pencil size={16} aria-hidden="true" />Atualizar quantidade<span class="sr-only"> de {nomeInsumo(e.insumoId)}</span></Button></td></tr>
 		{/each}
 	</Table>
-	<p class="mt-3 text-xs text-marrom">Entradas ocorrem depois da conferência do recebimento (UC09.1) e saídas pela distribuição (UC10.2).</p>
+	<p class="mt-3 text-sm text-marrom" role="status">{saldos.length === 1 ? '1 registro' : `${saldos.length} registros`}</p>
+	<p class="mt-1 text-xs text-marrom">Entradas ocorrem depois da conferência do recebimento (UC09.1) e saídas pela distribuição (UC10.2).</p>
 {:else}
-	<Filtros class="sm:grid-cols-3" ativos={[tipoF, insF].filter(Boolean).length}>
+	<Filtros class="sm:grid-cols-2 lg:grid-cols-5" ativos={[tipoF, insF, de, ate].filter(Boolean).length}>
 		<Select id="mt" icone={ArrowUpDown} label="Tipo" placeholder="Todos" bind:value={tipoF} opcoes={[{ valor: 'entrada', texto: 'Entrada' }, { valor: 'saida', texto: 'Saída' }]} />
 		<Select id="mi" icone={Sprout} label="Insumo" placeholder="Todos" bind:value={insF} opcoes={$insumos.map((i) => ({ valor: i.id, texto: i.nome }))} />
+		<Input id="mde" icone={Calendar} label="Período – de" type="date" bind:value={de} />
+		<Input id="mate" icone={Calendar} label="Período – até" type="date" bind:value={ate} />
+		<div class="flex items-end"><Button variante="contorno" onclick={limparMov}><Eraser size={18} aria-hidden="true" />Limpar filtros</Button></div>
 	</Filtros>
-	<Table colunas={['Identificador', 'Data', 'Tipo', 'Insumo', 'Quantidade', 'Descrição']} vazia={movs.length === 0}>
+	<Table colunas={['Identificador', 'Data', 'Tipo', 'Insumo', 'Quantidade', 'Descrição']} vazia={movs.length === 0} vazio="Nenhuma movimentação encontrada para os filtros informados.">
 		{#each movs as m}
 			<tr><td data-label="Identificador" class="font-mono">{m.id}</td><td data-label="Data">{data(m.data)}</td>
 				<td data-label="Tipo"><span class="inline-flex items-center gap-1 font-semibold {m.tipo === 'entrada' ? 'text-verde-escuro' : 'text-aviso-texto'}">{#if m.tipo === 'entrada'}<ArrowDownToLine size={16} aria-hidden="true" />Entrada{:else}<ArrowUpFromLine size={16} aria-hidden="true" />Saída{/if}</span></td>
 				<td data-label="Insumo">{nomeInsumo(m.insumoId)}</td><td data-label="Quantidade">{m.quantidade}</td><td data-label="Descrição">{m.descricao}</td></tr>
 		{/each}
 	</Table>
+	<p class="mt-3 text-sm text-marrom" role="status">{movs.length === 1 ? '1 registro' : `${movs.length} registros`}</p>
 {/if}
 
 <Modal bind:aberto={modal} titulo="Atualizar quantidade em estoque">

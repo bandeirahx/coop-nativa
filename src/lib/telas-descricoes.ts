@@ -22,12 +22,12 @@ export const descricoes: Record<string, string> = {
 
 	'UC03.1|/gestao/capacidade/nova': 'Registro de capacidade produtiva: propriedade, produto, quantidade, unidade de medida e período.',
 	'UC03.2|/gestao/capacidade/1/editar': 'Edição de um registro de capacidade produtiva (Soja – Sítio Esperança).',
-	'UC03.3|/gestao/capacidade': 'Consulta de capacidade produtiva: busca e filtro por unidade, e tabela com propriedade, produto, quantidade e período.',
+	'UC03.3|/gestao/capacidade': 'Consulta de capacidade produtiva: busca e filtros por cooperado, propriedade e unidade, botão "Limpar filtros", tabela com propriedade, produto, quantidade e período e contador de registros.',
 	'UC03.3|/produtor/capacidade': 'O que posso produzir (produtor, celular): lista de produtos, quantidades, propriedade e período do próprio produtor, somente leitura.',
 
 	'UC04.1|/gestao/campanhas/nova': 'Criação de campanha de compras: nome, datas de início e término, insumos com quantidade de referência e preço, e participantes.',
 	'UC04.2|/gestao/campanhas/4/editar': 'Edição de uma campanha existente: dados, insumos e quantidade de referência.',
-	'UC04.3|/gestao/campanhas': 'Consulta de campanhas: filtro por situação (aberta, em consolidação, em compra, encerrada, cancelada) e tabela com período, número de insumos e situação.',
+	'UC04.3|/gestao/campanhas': 'Consulta de campanhas: busca por nome, filtro por situação (aberta, em consolidação, em compra, encerrada, cancelada) e por período (de/até, campanhas cujo intervalo cruza o período), botão "Limpar filtros", tabela com período, número de insumos e situação e contador de registros; sem resultados, mostra "Nenhuma campanha encontrada para os filtros informados.".',
 	'UC04.3|/gestao/campanhas/1': 'Detalhe da campanha Safra 2025/2026 – Plantio: período, situação (em compra) e insumos ofertados com preço unitário e quantidade de referência; ações Editar e Encerrar campanha.',
 	'UC04.3|/produtor/campanhas': 'Campanhas abertas (produtor, celular): campanhas disponíveis para consulta, com prazo e insumos; o pedido é registrado pela cooperativa.',
 
@@ -39,11 +39,12 @@ export const descricoes: Record<string, string> = {
 
 	'UC06.1|/gestao/consolidacao/nova': 'Consolidar solicitações (Equipe Operacional ou Gestor): escolhe a campanha em consolidação e vê, por insumo, o código, a descrição, a unidade de medida e os pedidos com quantidade solicitada e saldo pendente; as quantidades vêm preenchidas e podem ser reduzidas ou esvaziadas. Se não houver pedidos ou saldo, mostra o aviso correspondente.',
 	'UC06.2|/gestao/consolidacao': 'Consulta de consolidações: filtros por campanha, situação (Aberta/Fechada) e período (de/até), botão "Limpar filtros", tabela com número, campanha, data, quantidade de insumos, valor estimado e situação, link "Ver" e contador de registros; sem resultados, mostra "Nenhuma consolidação encontrada para os filtros informados.".',
+	'UC06.2|/gestao/consolidacao/1': 'Detalhe da consolidação #1 (página inteira): cada insumo com código, descrição, unidade, total consolidado e valor, e os pedidos (cooperado e quantidade) que compõem o total; mostra o valor estimado ao final.',
 	'UC06.3|/gestao/consolidacao/3': 'Consolidação #3 (Pecuária leiteira – Ração): produtos somados, com código, descrição, unidade e valor estimado, e botões Atualizar quantidades e Gerar compra coletiva (disponível à Equipe Operacional e ao Gestor).',
 	'UC06.1.1|/gestao/consolidacao/3': 'Identificação do produto e lista de pedidos na consolidação #3: Ração para gado leiteiro (código INS-005, unidade saco), total consolidado e os pedidos que compõem a quantidade.',
 	'UC06.1.2|/gestao/consolidacao/3': 'Identificação da lista de pedidos de cada produto na consolidação #3: cada pedido (cooperado e quantidade) que compõe o total consolidado.',
 	'UC06.1.3|/gestao/consolidacao/3': 'Atualização da lista de pedidos: ao clicar em "Atualizar quantidades", a consolidação #3 mostra, por insumo (código, descrição e unidade), cada pedido com a quantidade solicitada, a pendente e um campo para informar quanto consolidar (campo vazio retira o item); botões Cancelar e "Salvar consolidação".',
-	'—|/gestao/compras': 'Compras coletivas: número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva".',
+	'—|/gestao/compras': 'Compras coletivas: filtros por fornecedor e situação, número, consolidação de origem, fornecedor, data, valor total e situação, com botão "Nova compra coletiva" e contador de registros.',
 	'—|/gestao/compras/nova': 'Nova compra coletiva: escolhe a consolidação e o fornecedor e registra a compra.',
 
 	'UC07.1|/gestao/fornecedores/nova': 'Cadastro de fornecedor: razão social, CNPJ, telefone e e-mail.',
@@ -51,11 +52,11 @@ export const descricoes: Record<string, string> = {
 	'UC07.3|/gestao/fornecedores': 'Consulta de fornecedores: busca e tabela com fornecedor, CNPJ, telefone e e-mail.',
 
 	'UC08.1|/gestao/recebimento/nova': 'Registro de recebimento: compra aguardando entrega, data, itens entregues (pendente de entrega ou entregue) e observação sobre avarias ou problemas.',
-	'UC08.2|/gestao/recebimento': 'Consulta de recebimentos: número, compra, fornecedor, data e situação (pendente, conferido, lançado no estoque).',
+	'UC08.2|/gestao/recebimento': 'Consulta de recebimentos: filtros por situação (pendente de conferência, conferido, lançado no estoque), fornecedor e período (de/até), botão "Limpar filtros", tabela com número, compra, fornecedor, data e situação e contador de registros; sem resultados, mostra "Nenhum recebimento encontrado para os filtros informados.".',
 	'UC08.3|/gestao/recebimento/3/conferir': 'Conferência do recebimento #3 (perfil operacional): confronta a quantidade prevista com a aceita, item a item, e exige descrição se houver divergência.',
 
 	'UC09.1|/gestao/estoque/entrada': 'Entrada no estoque: escolhe um recebimento conferido e mostra, por insumo, o saldo atual, a quantidade de entrada e o saldo após a entrada.',
-	'UC09.2|/gestao/estoque': 'Consulta de estoque: aba Saldos (insumo, saldo, mínimo e situação adequado ou estoque baixo) e aba Movimentações.',
+	'UC09.2|/gestao/estoque': 'Consulta de estoque: aba Saldos com busca de insumo pelo nome e filtro de situação (adequado ou estoque baixo), tabela com insumo, saldo, mínimo e situação; a aba Movimentações filtra por tipo, insumo e período (de/até). Ambas têm "Limpar filtros" e contador de registros; sem resultados, mostra "Nenhum insumo encontrado para os filtros informados.".',
 	'UC09.3|/gestao/estoque': 'Processamento de movimentações de estoque: aba "Movimentações (RN11)" com o histórico de entradas e saídas, cada uma com identificador único, data, tipo, insumo, quantidade e descrição.',
 
 	'UC10.1|/gestao/distribuicao/nova': 'Registro de distribuição: dados (cooperado, insumo, data) e verificação do sistema (cooperado ativo, insumo cadastrado, pedido autorizado com pagamento confirmado e estoque disponível).',
@@ -71,7 +72,7 @@ export const descricoes: Record<string, string> = {
 	'UC12.3|/gestao/catalogo': 'Consulta do catálogo: busca e filtro por situação, e tabela com produto, unidade, preço e situação.',
 
 	'UC13.1|/gestao/comercializacao/nova': 'Registro de pedido do comprador: escolhe o comprador e as quantidades dos produtos do catálogo, com preço, disponibilidade (produção menos reservado) e subtotal.',
-	'UC13.2|/gestao/comercializacao': 'Consulta de pedidos de comercialização: filtros por comprador e situação, e tabela com número, comprador, data, itens, valor total e situação.',
+	'UC13.2|/gestao/comercializacao': 'Consulta de pedidos de comercialização: filtros por comprador, situação e período (de/até, data do pedido), botão "Limpar filtros", tabela com número, comprador, data, itens, valor total e situação e contador de registros.',
 	'UC13.3|/gestao/comercializacao/2/editar': 'Atualização do pedido de comercialização #2: comprador e quantidades dos produtos do catálogo.',
 	'—|/gestao/compradores': 'Compradores: busca e tabela com comprador, CPF/CNPJ, telefone e e-mail.'
 };

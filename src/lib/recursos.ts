@@ -19,7 +19,7 @@ export type Recurso = {
 	/** Tela de apoio, sem caso de uso próprio no documento: não exibe código UC. */
 	semUc?: boolean;
 	store: any; campos: Campo[]; colunas: Coluna[];
-	filtros?: { chave: string; rotulo: string; opcoes: () => Opcao[] }[];
+	filtros?: { chave: string; rotulo: string; opcoes: () => Opcao[]; /** valor do registro usado na comparação; padrão: x[chave] */ valor?: (x: any) => string }[];
 	periodo?: string;
 	nome: (x: any) => string;
 	padrao: () => Record<string, any>;
@@ -126,7 +126,11 @@ export const recursos: Record<string, Recurso> = {
 			{ rotulo: 'Propriedade', v: (x) => nomeProp(x.propriedadeId) }, { rotulo: 'Produto', v: (x) => x.produto },
 			{ rotulo: 'Quantidade', v: (x) => `${x.quantidade.toLocaleString('pt-BR')} ${x.unidade}` }, { rotulo: 'Período', v: (x) => x.periodo }
 		],
-		filtros: [{ chave: 'unidade', rotulo: 'Unidade', opcoes: () => unidades }],
+		filtros: [
+			{ chave: 'cooperadoId', rotulo: 'Cooperado', opcoes: coopOpcoes(), valor: (x) => String(get(d.propriedades).find((p) => p.id === x.propriedadeId)?.cooperadoId) },
+			{ chave: 'propriedadeId', rotulo: 'Propriedade', opcoes: () => get(d.propriedades).map((p) => ({ valor: p.id, texto: p.nome })) },
+			{ chave: 'unidade', rotulo: 'Unidade', opcoes: () => unidades }
+		],
 		padrao: () => ({ propriedadeId: '', produto: '', quantidade: '', unidade: '', periodo: '' }),
 		regras: (v) => { const e: Record<string, string> = {}; positivo(v, 'quantidade', 'A quantidade', e); return e; }
 	}),
